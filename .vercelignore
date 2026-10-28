@@ -1,2 +1,3 @@
 backend/
+local-server.js
 server.js
