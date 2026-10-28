@@ -1,0 +1,8 @@
+{
+  "name": "agrivanta",
+  "version": "1.0.0",
+  "description": "AgriVanta Smart Agriculture Platform",
+  "scripts": {
+    "start": "node local-server.js"
+  }
+}
