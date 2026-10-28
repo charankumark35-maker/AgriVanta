@@ -2,8 +2,8 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 
-const PORT = 3000;
-const ROOT_DIR = __dirname;
+const PORT = process.env.PORT || 3000;
+const ROOT_DIR = process.cwd();
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -22,7 +22,7 @@ const MIME_TYPES = {
   '.ttf': 'font/ttf'
 };
 
-const server = http.createServer((req, res) => {
+function handler(req, res) {
   // CORS Headers
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
@@ -35,7 +35,7 @@ const server = http.createServer((req, res) => {
   }
 
   // Normalize URL
-  let parsedUrl = req.url.split('?')[0];
+  let parsedUrl = (req.url || '/').split('?')[0];
   if (parsedUrl === '/' || parsedUrl === '') {
     parsedUrl = '/index.html';
   }
@@ -77,21 +77,28 @@ const server = http.createServer((req, res) => {
     res.writeHead(200, { 'Content-Type': contentType });
     res.end(content);
   });
-});
+}
 
-server.listen(PORT, '0.0.0.0', () => {
-  console.log(`=======================================================`);
-  console.log(`🌾 AgriVanta Platform Live Server Running!`);
-  console.log(`📡 Local:   http://localhost:${PORT}`);
-  console.log(`📡 Network: http://127.0.0.1:${PORT}`);
-  console.log(`=======================================================`);
-  console.log(`Explore Portals:`);
-  console.log(` - Landing Page:        http://localhost:${PORT}/index.html`);
-  console.log(` - Farmer Dashboard:    http://localhost:${PORT}/farmer-dashboard.html`);
-  console.log(` - Farm Finance Hub:    http://localhost:${PORT}/farm-finance.html`);
-  console.log(` - AI Crop Advisor:     http://localhost:${PORT}/crop-recommendation.html`);
-  console.log(` - AI Disease Lab:      http://localhost:${PORT}/disease-detection.html`);
-  console.log(` - Farmer Login:        http://localhost:${PORT}/login.html`);
-  console.log(` - Farmer Register:     http://localhost:${PORT}/register.html`);
-  console.log(`=======================================================`);
-});
+const server = http.createServer(handler);
+
+// Only listen on port when executed directly (e.g. node server.js locally)
+if (require.main === module) {
+  server.listen(PORT, '0.0.0.0', () => {
+    console.log(`=======================================================`);
+    console.log(`🌾 AgriVanta Platform Live Server Running!`);
+    console.log(`📡 Local:   http://localhost:${PORT}`);
+    console.log(`📡 Network: http://127.0.0.1:${PORT}`);
+    console.log(`=======================================================`);
+    console.log(`Explore Portals:`);
+    console.log(` - Landing Page:        http://localhost:${PORT}/index.html`);
+    console.log(` - Farmer Dashboard:    http://localhost:${PORT}/farmer-dashboard.html`);
+    console.log(` - Farm Finance Hub:    http://localhost:${PORT}/farm-finance.html`);
+    console.log(` - AI Crop Advisor:     http://localhost:${PORT}/crop-recommendation.html`);
+    console.log(` - AI Disease Lab:      http://localhost:${PORT}/disease-detection.html`);
+    console.log(` - Farmer Login:        http://localhost:${PORT}/login.html`);
+    console.log(` - Farmer Register:     http://localhost:${PORT}/register.html`);
+    console.log(`=======================================================`);
+  });
+}
+
+module.exports = handler;
