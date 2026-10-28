@@ -1,0 +1,568 @@
+/* ============================================================
+   AgriVanta Marketplace Upgrade Stylesheet
+   Modern eCommerce Styles, Cart Drawer, Farmer Sell & Track Modals
+   ============================================================ */
+
+/* Marketplace Toolbar Improvements */
+.market-actions-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.market-track-btn,
+.market-sell-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  border-radius: 30px;
+  padding: 8px 18px;
+  transition: all 0.25s ease;
+}
+
+.market-sell-btn {
+  background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 100%);
+  color: #fff !important;
+  box-shadow: 0 4px 14px rgba(27,67,50,0.2);
+}
+.market-sell-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(27,67,50,0.3);
+}
+
+.market-track-btn {
+  border-color: #2d6a4f;
+  color: #2d6a4f;
+  background: #ffffff;
+}
+.market-track-btn:hover {
+  background: #eef7f1;
+}
+
+/* Modal Backdrop */
+.market-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 18, 0.65);
+  backdrop-filter: blur(6px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeInBackdrop 0.25s ease-out;
+}
+@keyframes fadeInBackdrop {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Center Modals (Checkout, Sell, Track) */
+.market-center-modal {
+  background: #ffffff;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 580px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+  animation: scaleUpModal 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  padding: 28px;
+}
+@keyframes scaleUpModal {
+  from { transform: scale(0.92); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e8f0ea;
+}
+.modal-header-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.modal-header-title i {
+  font-size: 1.4rem;
+  color: #2d6a4f;
+}
+.modal-header-title h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.45rem;
+  color: #1b4332;
+  margin: 0;
+}
+.modal-close-btn {
+  background: #f1f5f2;
+  border: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: #526658;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.modal-close-btn:hover {
+  background: #dc2626;
+  color: #fff;
+}
+
+/* Cart Drawer (Slides in from Right) */
+.market-drawer-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 440px;
+  max-width: 95vw;
+  background: #ffffff;
+  box-shadow: -10px 0 35px rgba(0,0,0,0.18);
+  display: flex;
+  flex-direction: column;
+  z-index: 10000;
+  animation: slideInDrawer 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes slideInDrawer {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.drawer-header {
+  padding: 22px 24px;
+  border-bottom: 1px solid #e8f0ea;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.drawer-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.drawer-title i {
+  color: #2d6a4f;
+  font-size: 1.3rem;
+}
+.drawer-title h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.35rem;
+  color: #1b4332;
+  margin: 0;
+}
+.drawer-count-badge {
+  background: #2d6a4f;
+  color: #fff;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 24px;
+}
+
+/* Cart Items */
+.cart-items-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.cart-item-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  background: #f9fbf9;
+  border: 1px solid #e2eee6;
+  border-radius: 14px;
+  transition: all 0.2s;
+}
+.cart-item-row:hover {
+  background: #f0f7f3;
+}
+.ci-thumb {
+  width: 60px;
+  height: 60px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #e0ece3;
+}
+.ci-details {
+  flex: 1;
+  min-width: 0;
+}
+.ci-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #1b4332;
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ci-price {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #2d6a4f;
+}
+.ci-qty-ctrl {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+.qty-btn {
+  width: 24px;
+  height: 24px;
+  border: 1px solid #c2dcce;
+  background: #fff;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  cursor: pointer;
+  color: #1b4332;
+}
+.qty-btn:hover {
+  background: #2d6a4f;
+  color: #fff;
+}
+.qty-val {
+  font-size: 0.85rem;
+  font-weight: 700;
+  min-width: 18px;
+  text-align: center;
+}
+.ci-delete-btn {
+  background: none;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 6px;
+  font-size: 0.95rem;
+  transition: color 0.2s;
+}
+.ci-delete-btn:hover {
+  color: #dc2626;
+}
+
+/* Empty Cart View */
+.empty-cart-state {
+  text-align: center;
+  padding: 60px 20px;
+}
+.empty-cart-state i {
+  font-size: 3.5rem;
+  color: #cbd5e1;
+  margin-bottom: 14px;
+}
+.empty-cart-state h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  color: #1b4332;
+  margin-bottom: 6px;
+}
+.empty-cart-state p {
+  color: #64748b;
+  font-size: 0.88rem;
+}
+
+/* Drawer Footer */
+.drawer-footer {
+  padding: 20px 24px;
+  border-top: 1px solid #e8f0ea;
+  background: #fcfdfc;
+}
+.drawer-subtotal-row,
+.drawer-shipping-row,
+.drawer-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.88rem;
+  margin-bottom: 8px;
+  color: #526658;
+}
+.free-shipping-tag {
+  color: #16a34a;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.drawer-total-row {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed #d1e3d7;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1b4332;
+}
+.drawer-total-amount {
+  font-size: 1.4rem;
+  color: #2d6a4f;
+  font-weight: 800;
+}
+.checkout-btn {
+  margin-top: 14px;
+  padding: 14px;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+/* Form Styles inside Modals */
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.form-group label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #1b4332;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.form-group label i {
+  color: #2d6a4f;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid #d2e4d8;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-family: inherit;
+  color: #1b4332;
+  background: #fff;
+  transition: border-color 0.2s;
+  outline: none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #2d6a4f;
+  box-shadow: 0 0 0 3px rgba(45,106,79,0.1);
+}
+.form-group .req {
+  color: #dc2626;
+}
+
+.checkout-summary-bar {
+  background: #edf7f1;
+  border: 1px solid #cce5d6;
+  border-radius: 12px;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  font-size: 0.95rem;
+  color: #1b4332;
+}
+.checkout-summary-bar strong {
+  font-size: 1.25rem;
+  color: #2d6a4f;
+}
+.checkout-summary-bar small {
+  color: #526658;
+}
+
+/* Payment Radio Options */
+.payment-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.payment-card {
+  border: 1.5px solid #d2e4d8;
+  border-radius: 12px;
+  padding: 12px;
+  cursor: pointer;
+  background: #fff;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+}
+.payment-card input {
+  display: none;
+}
+.payment-card.active {
+  border-color: #2d6a4f;
+  background: #f0f8f3;
+  box-shadow: 0 0 0 2px rgba(45,106,79,0.15);
+}
+.pc-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pc-content i {
+  font-size: 1.4rem;
+  color: #2d6a4f;
+}
+.pc-content strong {
+  display: block;
+  font-size: 0.82rem;
+  color: #1b4332;
+}
+.pc-content small {
+  font-size: 0.72rem;
+  color: #526658;
+}
+
+/* Order Tracking Modal Styles */
+.track-modal {
+  max-width: 650px;
+}
+.order-search-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.order-search-row input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1.5px solid #d2e4d8;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  outline: none;
+}
+.orders-list-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: 55vh;
+  overflow-y: auto;
+}
+.order-tracking-card {
+  background: #f8faf9;
+  border: 1px solid #dbeae0;
+  border-radius: 14px;
+  padding: 16px 20px;
+  transition: all 0.2s;
+}
+.order-tracking-card:hover {
+  border-color: #40916c;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+}
+.otc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e7efe9;
+}
+.otc-id {
+  font-weight: 700;
+  color: #1b4332;
+  font-size: 0.92rem;
+}
+.otc-status-badge {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.otc-status-badge.pending {
+  background: #fef3c7;
+  color: #b45309;
+}
+.otc-status-badge.confirmed {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+.otc-status-badge.shipped {
+  background: #f3e8ff;
+  color: #7e22ce;
+}
+.otc-status-badge.delivered {
+  background: #dcfce7;
+  color: #15803d;
+}
+.otc-body {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: #526658;
+}
+.otc-items-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.otc-total {
+  font-weight: 800;
+  font-size: 1rem;
+  color: #2d6a4f;
+  text-align: right;
+}
+
+/* Timeline Indicator */
+.otc-timeline {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px dashed #d1e3d7;
+  position: relative;
+}
+.timeline-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.68rem;
+  color: #94a3b8;
+  font-weight: 600;
+}
+.timeline-step.active {
+  color: #2d6a4f;
+}
+.timeline-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #e2e8f0;
+}
+.timeline-step.active .timeline-dot {
+  background: #2d6a4f;
+  box-shadow: 0 0 0 3px rgba(45,106,79,0.2);
+}
+
+@media (max-width: 640px) {
+  .form-grid-2 {
+    grid-template-columns: 1fr;
+  }
+  .payment-options {
+    grid-template-columns: 1fr;
+  }
+  .market-drawer-panel {
+    width: 100vw;
+  }
+}

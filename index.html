@@ -1,0 +1,2307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgriVanta — Smart Farming & Agriculture Technology Platform | Precision AgriTech</title>
+  
+  <!-- SEO & Social Meta Tags -->
+  <meta name="description" content="AgriVanta is the leading AI-powered smart agriculture platform connecting farmers with real-time soil intelligence, hyper-local weather forecasting, crop guides, and an verified agricultural marketplace." />
+  <meta name="keywords" content="smart agriculture, AgriTech startup, crop recommendation, weather intelligence, IoT farming, precision irrigation, crop guide, farmer hub, agriculture marketplace, organic farming" />
+  <meta name="author" content="AgriVanta Technologies Pvt. Ltd." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://www.agrivanta.com/" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.agrivanta.com/" />
+  <meta property="og:title" content="AgriVanta — Smart Farming For A Better Tomorrow" />
+  <meta property="og:description" content="Empowering 50,000+ growers across 15 countries with AI soil telemetry, climate radars, autonomous drone insights, and direct-to-buyer farm produce." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1200&q=80" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AgriVanta — Next-Gen Smart Agriculture Platform" />
+  <meta name="twitter:description" content="AI Crop Recommendations, Live Weather Telemetry, IoT Solenoids, and Verified Seed Marketplace." />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1200&q=80" />
+
+  <!-- Schema.org JSON-LD Structured Data for Startup SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "AgriVanta",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web, Android, iOS",
+    "description": "Leading AI-powered precision agriculture operating system and farmer marketplace providing crop recommendations, disease detection, weather forecasts, and agronomy advice.",
+    "url": "https://www.agrivanta.com/",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AgriVanta Technologies Pvt. Ltd.",
+      "url": "https://www.agrivanta.com/",
+      "logo": "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=300&q=80"
+    }
+  }
+  </script>
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/disease-detection.css" />
+  <link rel="stylesheet" href="css/marketplace-upgrade.css" />
+  <link rel="stylesheet" href="css/mockup-theme.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- ─── UPGRADED STARTUP PRELOADER ────────────────────────────── -->
+  <div id="preloader">
+    <div class="preloader-backdrop-glow"></div>
+    <div class="preloader-inner">
+      <div class="leaf-spinner-wrapper">
+        <div class="spinner-ring"></div>
+        <div class="leaf-spinner">
+          <i class="fa-solid fa-seedling"></i>
+        </div>
+      </div>
+      <div class="preloader-brand">
+        <span>Agri<strong>Vanta</strong></span>
+        <small>Smart Agriculture OS</small>
+      </div>
+      <div class="preloader-progress-track">
+        <div class="preloader-progress-bar" id="preloaderBar"></div>
+      </div>
+      <div class="preloader-status" id="preloaderStatus">Calibrating Agronomic Sensors…</div>
+    </div>
+  </div>
+
+  <!-- ─── NAVBAR ────────────────────────────────────────────────── -->
+  <nav id="navbar">
+    <!-- Scroll progress indicator -->
+    <div class="nav-progress-wrap">
+      <div class="nav-progress" id="navProgress"></div>
+    </div>
+
+    <div class="nav-container">
+      <!-- Logo -->
+      <a class="nav-logo" href="#home">
+        <div class="logo-icon-wrap">
+          <i class="fa-solid fa-seedling"></i>
+          <div class="logo-pulse"></div>
+        </div>
+        <div class="logo-text-wrap">
+          <span class="logo-name">Agri<strong>Vanta</strong></span>
+          <span class="logo-tag">Smart Agriculture</span>
+        </div>
+      </a>
+
+      <!-- Desktop nav links -->
+      <ul class="nav-links" id="navLinks">
+        <li>
+          <a href="#home"         class="nav-link active" data-section="home">
+            <span class="nav-link-inner">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="#about"        class="nav-link" data-section="about">
+            <span class="nav-link-inner">About</span>
+          </a>
+        </li>
+        <li>
+          <a href="#cropguide"    class="nav-link" data-section="cropguide">
+            <span class="nav-link-inner">Crops</span>
+          </a>
+        </li>
+        <li>
+          <a href="crop-recommendation.html" class="nav-link">
+            <span class="nav-link-inner">AI Advisor</span>
+          </a>
+        </li>
+        <li>
+          <a href="disease-detection.html" class="nav-link">
+            <span class="nav-link-inner">AI Disease Lab</span>
+          </a>
+        </li>
+        <li>
+          <a href="#smartfarming" class="nav-link" data-section="smartfarming">
+            <span class="nav-link-inner">Smart Farming</span>
+          </a>
+        </li>
+        <li>
+          <a href="farmer-dashboard.html" class="nav-link">
+            <span class="nav-link-inner">Dashboard</span>
+          </a>
+        </li>
+        <li>
+          <a href="farm-finance.html" class="nav-link">
+            <span class="nav-link-inner">Finance</span>
+          </a>
+        </li>
+        <li>
+          <a href="#marketplace"  class="nav-link" data-section="marketplace">
+            <span class="nav-link-inner">Marketplace</span>
+          </a>
+        </li>
+        <li>
+          <a href="login.html" class="nav-link">
+            <span class="nav-link-inner">Login</span>
+          </a>
+        </li>
+      </ul>
+
+      <!-- Desktop actions -->
+      <div class="nav-actions">
+        <a href="tel:+918045678900" class="nav-phone-btn" aria-label="Call Us">
+          <i class="fa-solid fa-phone"></i>
+        </a>
+        <a href="#contact" class="btn btn-primary nav-cta-btn">
+          Get Started <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+
+      <!-- Hamburger -->
+      <button class="hamburger" id="hamburger" aria-label="Toggle Menu" aria-expanded="false">
+        <span class="ham-line"></span>
+        <span class="ham-line"></span>
+        <span class="ham-line"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ─── MOBILE DRAWER ─────────────────────────────────────────── -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true" role="dialog" aria-label="Navigation Menu">
+    <!-- Slide-in drawer panel -->
+    <div class="mob-drawer">
+      <!-- Drawer header -->
+      <div class="mob-drawer-header">
+        <a class="nav-logo mob-logo" href="#home">
+          <div class="logo-icon-wrap sm">
+            <i class="fa-solid fa-seedling"></i>
+          </div>
+          <span class="logo-name">Agri<strong>Vanta</strong></span>
+        </a>
+        <button class="mob-close-btn" id="mobClose" aria-label="Close Menu">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Divider -->
+      <div class="mob-divider"></div>
+
+      <!-- Nav links with icons -->
+      <nav class="mob-nav" aria-label="Mobile Navigation">
+        <a href="#home"         class="mob-link mob-stagger">
+          <div class="mob-link-icon"><i class="fa-solid fa-house-chimney"></i></div>
+          <span class="mob-link-label">Home</span>
+          <i class="fa-solid fa-chevron-right mob-chevron"></i>
+        </a>
+        <a href="crop-recommendation.html" class="mob-link mob-stagger">
+          <div class="mob-link-icon"><i class="fa-solid fa-seedling"></i></div>
+          <span class="mob-link-label">AI Crop Advisor</span>
+          <i class="fa-solid fa-chevron-right mob-chevron"></i>
+        </a>
+        <a href="disease-detection.html" class="mob-link mob-stagger">
+          <div class="mob-link-icon"><i class="fa-solid fa-microscope"></i></div>
+          <span class="mob-link-label">AI Disease Lab</span>
+          <i class="fa-solid fa-chevron-right mob-chevron"></i>
+        </a>
+        <a href="farmer-dashboard.html" class="mob-link mob-stagger">
+          <div class="mob-link-icon"><i class="fa-solid fa-chart-line"></i></div>
+          <span class="mob-link-label">Farmer Dashboard</span>
+          <i class="fa-solid fa-chevron-right mob-chevron"></i>
+        </a>
+        <a href="farm-finance.html" class="mob-link mob-stagger">
+          <div class="mob-link-icon"><i class="fa-solid fa-wallet"></i></div>
+          <span class="mob-link-label">Farm Finance & Expenses</span>
+          <i class="fa-solid fa-chevron-right mob-chevron"></i>
+        </a>
+        <a href="#smartfarming" class="mob-link mob-stagger">
+          <div class="mob-link-icon"><i class="fa-solid fa-cloud-sun-rain"></i></div>
+          <span class="mob-link-label">Smart Weather & IoT</span>
+          <i class="fa-solid fa-chevron-right mob-chevron"></i>
+        </a>
+        <a href="#marketplace"  class="mob-link mob-stagger">
+          <div class="mob-link-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+          <span class="mob-link-label">Marketplace</span>
+          <i class="fa-solid fa-chevron-right mob-chevron"></i>
+        </a>
+        <a href="login.html"    class="mob-link mob-stagger">
+          <div class="mob-link-icon"><i class="fa-solid fa-user-lock"></i></div>
+          <span class="mob-link-label">Login / Register</span>
+          <i class="fa-solid fa-chevron-right mob-chevron"></i>
+        </a>
+        <a href="#contact"      class="mob-link mob-stagger">
+          <div class="mob-link-icon"><i class="fa-solid fa-envelope"></i></div>
+          <span class="mob-link-label">Contact</span>
+          <i class="fa-solid fa-chevron-right mob-chevron"></i>
+        </a>
+      </nav>
+
+      <!-- Drawer footer -->
+      <div class="mob-drawer-footer">
+        <a href="#contact" class="btn btn-primary btn-full mob-cta">
+          <i class="fa-solid fa-rocket"></i> Get Started — It's Free
+        </a>
+        <div class="mob-contact-row">
+          <a href="tel:+918045678900" class="mob-contact-item">
+            <i class="fa-solid fa-phone"></i> +91 80 4567 8900
+          </a>
+          <a href="mailto:hello@agrivanta.com" class="mob-contact-item">
+            <i class="fa-solid fa-envelope"></i> hello@agrivanta.com
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Backdrop overlay -->
+    <div class="mob-backdrop" id="mobBackdrop"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       SECTION 1 — HERO SECTION (MATCHING SCREENSHOT MOCKUP)
+  ════════════════════════════════════════════════════════════════ -->
+  <section id="home" class="ref-hero-wrapper">
+    <!-- Big Main Hero Card -->
+    <div class="ref-hero-main">
+      <div class="ref-hero-main-bg"></div>
+      
+      <!-- Drone Floating Sticker -->
+      <div class="drone-sticker">
+        <i class="fa-solid fa-helicopter"></i>
+        <span>Technology for Better Harvest</span>
+      </div>
+
+      <div class="ref-hero-content">
+        <span class="ref-tag">Sustainable Agriculture</span>
+        <h1 class="ref-hero-title">
+          Smart Farming<br />
+          For A <span>Better Tomorrow</span>
+        </h1>
+        <p class="ref-hero-subtitle">
+          Empowering farmers with technology, knowledge and sustainable agriculture solutions.
+        </p>
+
+        <div class="ref-hero-btns">
+          <a href="#cropguide" class="btn-ref-primary">
+            Explore Crops <i class="fa-solid fa-arrow-right"></i>
+          </a>
+          <a href="#contact" class="btn-ref-outline">
+            Join Farmers
+          </a>
+        </div>
+      </div>
+
+      <!-- 4 Stats Strip -->
+      <div class="ref-hero-stats">
+        <div class="ref-stat-box">
+          <div class="ref-stat-icon"><i class="fa-solid fa-users"></i></div>
+          <div class="ref-stat-info">
+            <strong>25K+</strong>
+            <small>Farmers Connected</small>
+          </div>
+        </div>
+        <div class="ref-stat-box">
+          <div class="ref-stat-icon"><i class="fa-solid fa-seedling"></i></div>
+          <div class="ref-stat-info">
+            <strong>120+</strong>
+            <small>Crops Supported</small>
+          </div>
+        </div>
+        <div class="ref-stat-box">
+          <div class="ref-stat-icon"><i class="fa-solid fa-circle-check"></i></div>
+          <div class="ref-stat-info">
+            <strong>98%</strong>
+            <small>Success Rate</small>
+          </div>
+        </div>
+        <div class="ref-stat-box">
+          <div class="ref-stat-icon"><i class="fa-solid fa-microchip"></i></div>
+          <div class="ref-stat-info">
+            <strong>50+</strong>
+            <small>Smart Solutions</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Sidebar Stacked Cards -->
+    <div class="ref-hero-sidebar">
+      <!-- 1. Green Highlight Card -->
+      <div class="ref-green-card">
+        <div>
+          <div class="rgc-icon"><i class="fa-solid fa-leaf"></i></div>
+          <h3 class="rgc-title">Healthy Crops<br />Brighter Futures</h3>
+        </div>
+        <div class="rgc-sub">
+          Sustainable Farming<br />
+          Sustainable Tomorrow
+        </div>
+      </div>
+
+      <!-- 2. AI Farmer Assistant Card -->
+      <div class="ref-ai-card">
+        <div>
+          <div class="rac-header">
+            <div class="rac-bot-icon"><i class="fa-solid fa-robot"></i></div>
+            <h3>AI Farmer Assistant</h3>
+          </div>
+          <p class="rac-p">Ask anything about crops, soil, weather or farming.</p>
+        </div>
+        <div>
+          <a href="#chatModal" class="btn-rac-chat" onclick="document.getElementById('chatLauncher')?.click(); return false;">
+            Chat Now <i class="fa-solid fa-arrow-right"></i>
+          </a>
+          <div class="rac-langs">
+            <span>Available in 3 languages</span>
+            <div class="rac-pills">
+              <span class="rac-pill">English</span>
+              <span class="rac-pill">తెలుగు</span>
+              <span class="rac-pill">हिंदी</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       SECTION 2 — EVERYTHING YOU NEED FOR SMART FARMING
+  ════════════════════════════════════════════════════════════════ -->
+  <section class="ref-features-section">
+    <div class="ref-section-header">
+      <div class="ref-section-tag"><i class="fa-solid fa-seedling"></i> Our Features</div>
+      <h2 class="ref-section-title">Everything You Need for Smart Farming</h2>
+      <p class="ref-section-desc">Innovative tools and resources to help you grow better, earn more and build a sustainable future.</p>
+    </div>
+
+    <div class="ref-features-grid">
+      <!-- Card 1: Crop Management -->
+      <div class="ref-feat-card">
+        <div>
+          <div class="rfc-icon green"><i class="fa-solid fa-seedling"></i></div>
+          <h4>Crop Management</h4>
+          <p>Advanced tools to manage your crops and improve productivity.</p>
+        </div>
+        <a href="#cropguide" class="rfc-arrow-btn"><i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <!-- Card 2: Weather Updates -->
+      <div class="ref-feat-card">
+        <div>
+          <div class="rfc-icon blue"><i class="fa-solid fa-cloud-sun"></i></div>
+          <h4>Weather Updates</h4>
+          <p>Real-time weather updates and agriculture recommendations.</p>
+        </div>
+        <a href="#smartfarming" class="rfc-arrow-btn"><i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <!-- Card 3: AI Farming Assistant -->
+      <div class="ref-feat-card">
+        <div>
+          <div class="rfc-icon teal"><i class="fa-solid fa-microchip"></i></div>
+          <h4>AI Farming Assistant</h4>
+          <p>Get AI powered insights and smart farming suggestions.</p>
+        </div>
+        <a href="crop-recommendation.html" class="rfc-arrow-btn"><i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <!-- Card 4: Agri Marketplace -->
+      <div class="ref-feat-card">
+        <div>
+          <div class="rfc-icon amber"><i class="fa-solid fa-cart-shopping"></i></div>
+          <h4>Agri Marketplace</h4>
+          <p>Buy quality products and sell your produce easily.</p>
+        </div>
+        <a href="#marketplace" class="rfc-arrow-btn"><i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <!-- Card 5: Farm Finance & Expense Tracker -->
+      <div class="ref-feat-card">
+        <div>
+          <div class="rfc-icon green"><i class="fa-solid fa-wallet"></i></div>
+          <h4>Farm Finance & Ledger</h4>
+          <p>Track crop costs, margins, budgets, and operational cash flow.</p>
+        </div>
+        <a href="farm-finance.html" class="rfc-arrow-btn"><i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <!-- Card 5: Better Farms Happier Lives Video Banner -->
+      <div class="ref-media-card">
+        <div class="ref-media-overlay"></div>
+        <h3>Better Farms,<br />Happier Lives.</h3>
+        <div class="ref-media-bottom">
+          <div class="ref-play-btn" onclick="alert('Playing AgriVanta Sustainable Farming documentary...')">
+            <i class="fa-solid fa-play"></i>
+          </div>
+          <span>Watch Our Story</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       SECTION 3 — POPULAR CROPS & SMART FARMING TECHNOLOGY (SPLIT)
+  ════════════════════════════════════════════════════════════════ -->
+  <section class="ref-two-col-section">
+    <!-- Left: Popular Crops -->
+    <div class="ref-col-left">
+      <div class="ref-col-header">
+        <div class="rch-left">
+          <span class="rch-tag">Crop Guide</span>
+          <h3 class="rch-title"><i class="fa-solid fa-seedling text-green"></i> Popular Crops</h3>
+        </div>
+        <a href="#cropguide" class="ref-see-all">View All Crops <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <div class="ref-crops-grid">
+        <!-- Crop 1: Rice -->
+        <div class="ref-crop-card">
+          <img class="rcc-img" src="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=300&q=80" alt="Rice">
+          <div class="rcc-body">
+            <div>
+              <h5>Rice</h5>
+              <p>Best for tropical climate<br>High yield</p>
+            </div>
+            <a href="#cropguide" class="btn-rcc-learn">Learn More</a>
+          </div>
+        </div>
+
+        <!-- Crop 2: Wheat -->
+        <div class="ref-crop-card">
+          <img class="rcc-img" src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=300&q=80" alt="Wheat">
+          <div class="rcc-body">
+            <div>
+              <h5>Wheat</h5>
+              <p>Suitable for winter season<br>High productivity</p>
+            </div>
+            <a href="#cropguide" class="btn-rcc-learn">Learn More</a>
+          </div>
+        </div>
+
+        <!-- Crop 3: Vegetables -->
+        <div class="ref-crop-card">
+          <img class="rcc-img" src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=300&q=80" alt="Vegetables">
+          <div class="rcc-body">
+            <div>
+              <h5>Vegetables</h5>
+              <p>Healthy & organic<br>Easy to grow</p>
+            </div>
+            <a href="#cropguide" class="btn-rcc-learn">Learn More</a>
+          </div>
+        </div>
+
+        <!-- Crop 4: Fruits -->
+        <div class="ref-crop-card">
+          <img class="rcc-img" src="https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=300&q=80" alt="Fruits">
+          <div class="rcc-body">
+            <div>
+              <h5>Fruits</h5>
+              <p>High nutrition value<br>Premium quality</p>
+            </div>
+            <a href="#cropguide" class="btn-rcc-learn">Learn More</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Smart Farming Technology -->
+    <div class="ref-col-right">
+      <div class="ref-col-header">
+        <div class="rch-left">
+          <span class="rch-tag">Innovation</span>
+          <h3 class="rch-title"><i class="fa-solid fa-microchip text-green"></i> Smart Farming Technology</h3>
+        </div>
+        <a href="#smartfarming" class="ref-see-all">See More <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <div class="ref-tech-grid">
+        <!-- Tech 1 -->
+        <div class="ref-tech-box">
+          <div class="rtb-icon"><i class="fa-solid fa-network-wired"></i></div>
+          <h5>IoT Sensors</h5>
+          <p>Real-time monitoring</p>
+        </div>
+
+        <!-- Tech 2 -->
+        <div class="ref-tech-box">
+          <div class="rtb-icon"><i class="fa-solid fa-helicopter"></i></div>
+          <h5>Drone Farming</h5>
+          <p>Aerial crop analysis</p>
+        </div>
+
+        <!-- Tech 3 -->
+        <div class="ref-tech-box">
+          <div class="rtb-icon"><i class="fa-solid fa-vial"></i></div>
+          <h5>Soil Analysis</h5>
+          <p>Know your soil health</p>
+        </div>
+
+        <!-- Tech 4 -->
+        <div class="ref-tech-box">
+          <div class="rtb-icon"><i class="fa-solid fa-brain"></i></div>
+          <h5>AI Insights</h5>
+          <p>Data driven decisions</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       SECTION 4 — JOIN FUTURE & DOWNLOAD APP (MOCKUP BOTTOM ROW)
+  ════════════════════════════════════════════════════════════════ -->
+  <section class="ref-banners-row">
+    <!-- Left: Join the Future -->
+    <div class="ref-join-banner">
+      <div class="rjb-left">
+        <div class="rjb-icon"><i class="fa-solid fa-seedling"></i></div>
+        <div class="rjb-text">
+          <h3>Join the Future of Agriculture</h3>
+          <p>Be part of a growing community of farmers using technology for a better tomorrow.</p>
+        </div>
+      </div>
+      <a href="#contact" class="btn-rjb">Get Started <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+
+    <!-- Right: Download Our App -->
+    <div class="ref-app-banner">
+      <div class="rab-left">
+        <div class="rab-top">
+          <i class="fa-solid fa-mobile-screen"></i>
+          <h4>Download Our App</h4>
+        </div>
+        <p>Smart farming solutions at your fingertips.</p>
+        <div class="rab-badges">
+          <a href="#" class="store-pill"><i class="fa-brands fa-google-play"></i> Google Play</a>
+          <a href="#" class="store-pill"><i class="fa-brands fa-apple"></i> App Store</a>
+        </div>
+      </div>
+      <div class="rab-mockup">
+        <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=200&q=80" alt="AgriVanta App">
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── TRUSTED BY ─────────────────────────────────────────────── -->
+  <section class="trust-band">
+    <div class="container">
+      <p class="trust-label">Trusted by farmers & agri-organizations worldwide</p>
+      <div class="trust-logos">
+        <div class="trust-logo"><i class="fa-solid fa-wheat-awn"></i> GreenField Co.</div>
+        <div class="trust-logo"><i class="fa-solid fa-tractor"></i> AgriForce</div>
+        <div class="trust-logo"><i class="fa-solid fa-globe"></i> FarmWorld</div>
+        <div class="trust-logo"><i class="fa-solid fa-flask"></i> CropLabs</div>
+        <div class="trust-logo"><i class="fa-solid fa-satellite-dish"></i> TerraNet</div>
+        <div class="trust-logo"><i class="fa-solid fa-cloud"></i> SkyFarm</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       SECTION 2 — ABOUT
+  ════════════════════════════════════════════════════════════════ -->
+  <section id="about" class="section about-section">
+    <div class="container">
+      <div class="section-tag reveal-up">Our Story</div>
+      <h2 class="section-title reveal-up">
+        Redefining Agriculture for the <span class="gradient-text">Digital Age</span>
+      </h2>
+      <p class="section-subtitle reveal-up">
+        Founded by farmers and technologists alike, AgriVanta bridges the gap between traditional farming wisdom and modern technology — making precision agriculture accessible to every grower.
+      </p>
+
+      <div class="about-grid">
+        <div class="about-visual reveal-left">
+          <div class="about-img-card">
+            <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=800&q=80" alt="Modern Farmer using Tablet in Crop Field" class="about-main-img" />
+            <div class="about-floating-badge">
+              <div class="afb-icon"><i class="fa-solid fa-satellite-dish"></i></div>
+              <div>
+                <strong>Live Telemetry</strong>
+                <small>4,800+ Active LoRa Sensors</small>
+              </div>
+            </div>
+            <div class="about-stats-overlay">
+              <div class="mini-stat">
+                <span class="mini-num">2018</span>
+                <span>Founded</span>
+              </div>
+              <div class="mini-stat">
+                <span class="mini-num">50K+</span>
+                <span>Farmers</span>
+              </div>
+              <div class="mini-stat">
+                <span class="mini-num">15</span>
+                <span>Countries</span>
+              </div>
+              <div class="mini-stat">
+                <span class="mini-num">98%</span>
+                <span>Satisfaction</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-content reveal-right">
+          <p class="about-body">
+            AgriVanta was born out of a simple question: <em>"Why can't farming be as smart as any other industry?"</em> We set out to answer that with a powerful platform combining AI, IoT sensor data, satellite imagery, and a thriving farmer community.
+          </p>
+          <p class="about-body">
+            Today, we serve over 50,000 farmers across 15 countries — helping them reduce input costs, increase crop yields, and make data-driven decisions, all from a single dashboard.
+          </p>
+          <div class="value-list">
+            <div class="value-item">
+              <div class="value-icon"><i class="fa-solid fa-microchip"></i></div>
+              <div>
+                <h4>AI-Powered Intelligence</h4>
+                <p>Machine learning models trained on decades of crop data give real-time recommendations.</p>
+              </div>
+            </div>
+            <div class="value-item">
+              <div class="value-icon"><i class="fa-solid fa-users"></i></div>
+              <div>
+                <h4>Community First</h4>
+                <p>A vibrant network of farmers, agronomists, and experts collaborating for better harvests.</p>
+              </div>
+            </div>
+            <div class="value-item">
+              <div class="value-icon"><i class="fa-solid fa-shield-halved"></i></div>
+              <div>
+                <h4>Sustainable Practices</h4>
+                <p>Every recommendation is designed to improve yield while protecting the environment.</p>
+              </div>
+            </div>
+          </div>
+          <a href="#contact" class="btn btn-primary">Join AgriVanta <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       SECTION 3 — CROP GUIDE
+  ════════════════════════════════════════════════════════════════ -->
+  <section id="cropguide" class="section cropguide-section">
+    <div class="section-bg-pattern"></div>
+    <div class="container">
+      <div class="section-tag reveal-up">Crop Knowledge Base</div>
+      <h2 class="section-title reveal-up">
+        Comprehensive <span class="gradient-text">Crop Guide</span>
+      </h2>
+      <p class="section-subtitle reveal-up">
+        Explore our extensive library of 200+ crops — complete with planting schedules, soil requirements, disease management, and harvest tips.
+      </p>
+
+      <div class="crop-search-bar reveal-up">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="cropSearch" placeholder="Search crops — wheat, rice, tomato…" />
+        <button class="btn btn-primary btn-sm">Search</button>
+      </div>
+
+      <div class="crop-filter reveal-up">
+        <button class="filter-btn active" data-filter="all"><i class="fa-solid fa-border-all"></i> All Crops</button>
+        <button class="filter-btn" data-filter="rice"><i class="fa-solid fa-bowl-rice"></i> Rice</button>
+        <button class="filter-btn" data-filter="wheat"><i class="fa-solid fa-wheat-awn"></i> Wheat</button>
+        <button class="filter-btn" data-filter="vegetables"><i class="fa-solid fa-carrot"></i> Vegetables</button>
+        <button class="filter-btn" data-filter="fruits"><i class="fa-solid fa-apple-whole"></i> Fruits</button>
+        <button class="filter-btn" data-filter="organic"><i class="fa-solid fa-leaf"></i> Organic Crops</button>
+      </div>
+
+      <div class="crop-grid" id="cropGrid">
+        <!-- Cards populated by JS -->
+      </div>
+
+      <div class="view-more reveal-up">
+        <a href="#contact" class="btn btn-outline">
+          View Full Crop Database <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       SECTION 4 — SMART FARMING (FUTURISTIC AGRITECH)
+  ════════════════════════════════════════════════════════════════ -->
+  <section id="smartfarming" class="section smartfarming-section futuristic-section">
+    <div class="cyber-grid-overlay"></div>
+    <div class="cyber-glow-orb orb-1"></div>
+    <div class="cyber-glow-orb orb-2"></div>
+
+    <div class="container relative-z">
+      <div class="section-tag futuristic-tag reveal-up">
+        <i class="fa-solid fa-atom fa-spin"></i> Next-Gen Agriculture 4.0
+      </div>
+      <h2 class="section-title text-light reveal-up">
+        Futuristic <span class="cyber-gradient-text">Smart Farming</span> Operating System
+      </h2>
+      <p class="section-subtitle text-muted-light reveal-up">
+        Harness deep-learning crop intelligence, satellite meteorology, and autonomous farm IoT networks for maximum agricultural yield.
+      </p>
+
+      <!-- ─── MODULE 1: AI CROP RECOMMENDATION ENGINE ─── -->
+      <div class="sf-card sf-ai-advisor reveal-up">
+        <div class="sf-card-glimmer"></div>
+        <div class="sf-card-header">
+          <div class="sf-title-group">
+            <span class="sf-chip ai-chip"><i class="fa-solid fa-brain"></i> Neural Agronomy Engine v4.2</span>
+            <h3>AI Crop Recommendation</h3>
+            <p>Select your soil type and current farming season to generate machine-learning optimized crop matches.</p>
+          </div>
+          <div class="ai-status-pulse">
+            <span class="pulse-dot"></span> AI Matrix Online
+          </div>
+        </div>
+
+        <div class="ai-input-grid">
+          <div class="ai-control-group">
+            <label><i class="fa-solid fa-layer-group"></i> Soil Type</label>
+            <div class="custom-select-wrap">
+              <select id="aiSoilType">
+                <option value="clayey">Deep Clay / Silty Clay (High Retention)</option>
+                <option value="loamy" selected>Rich Alluvial Loam (Balanced Porosity)</option>
+                <option value="sandy">Sandy Loam / Light Soil (High Aeration)</option>
+                <option value="black">Black Cotton Soil (Moisture Retentive)</option>
+                <option value="laterite">Laterite Soil (Acidic / Well Drained)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="ai-control-group">
+            <label><i class="fa-solid fa-cloud-sun"></i> Growing Season</label>
+            <div class="custom-select-wrap">
+              <select id="aiSeason">
+                <option value="kharif">Kharif Season (Monsoon / June - Oct)</option>
+                <option value="rabi" selected>Rabi Season (Winter / Nov - April)</option>
+                <option value="zaid">Zaid Season (Summer / March - June)</option>
+                <option value="perennial">Perennial Plantation (Year-round)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="ai-control-group action-group">
+            <label>&nbsp;</label>
+            <button class="btn btn-cyber" id="btnRunAiRecommend">
+              <i class="fa-solid fa-microchip"></i> Run AI Diagnosis
+            </button>
+          </div>
+        </div>
+
+        <!-- AI Output Result -->
+        <div class="ai-recommend-output" id="aiRecommendResult">
+          <div class="ai-result-header">
+            <div class="ai-accuracy-badge">
+              <i class="fa-solid fa-circle-check"></i> 98.4% Match Confidence
+            </div>
+            <span class="ai-rec-title" id="aiRecHeadline">Recommended for Rich Alluvial Loam in Rabi Season</span>
+          </div>
+
+          <div class="ai-crop-results-grid" id="aiCropGrid">
+            <!-- Dynamic Result Cards injected via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── MODULE 2: WEATHER MONITORING & CLIMATE INTELLIGENCE ─── -->
+      <div class="sf-section-divider">
+        <span><i class="fa-solid fa-satellite-dish"></i> Hyper-Local Weather Intelligence</span>
+      </div>
+
+      <div class="weather-dashboard-grid">
+        <!-- Weather Metric 1: Temperature -->
+        <div class="weather-dash-card reveal-up" style="--w-glow: #f59e0b;">
+          <div class="wdc-icon-wrap temp-glow">
+            <i class="fa-solid fa-temperature-three-quarters"></i>
+          </div>
+          <div class="wdc-meta">
+            <span class="wdc-label">Field Surface Temperature</span>
+            <div class="wdc-value-row">
+              <span class="wdc-number" id="liveTemp">26.4</span><span class="wdc-unit">°C</span>
+              <span class="wdc-badge good"><i class="fa-solid fa-circle"></i> Optimal Range</span>
+            </div>
+            <div class="wdc-submetrics">
+              <div><small>Day High</small> 31.0°C</div>
+              <div><small>Night Low</small> 19.2°C</div>
+              <div><small>Soil (10cm)</small> 24.1°C</div>
+            </div>
+          </div>
+          <div class="wdc-graph">
+            <div class="sparkline-bar" style="--h:55%"></div>
+            <div class="sparkline-bar" style="--h:65%"></div>
+            <div class="sparkline-bar" style="--h:78%"></div>
+            <div class="sparkline-bar" style="--h:86%"></div>
+            <div class="sparkline-bar" style="--h:72%"></div>
+            <div class="sparkline-bar active" style="--h:68%"></div>
+            <div class="sparkline-bar" style="--h:50%"></div>
+          </div>
+        </div>
+
+        <!-- Weather Metric 2: Rainfall -->
+        <div class="weather-dash-card reveal-up delay-1" style="--w-glow: #3b82f6;">
+          <div class="wdc-icon-wrap rain-glow">
+            <i class="fa-solid fa-cloud-showers-heavy"></i>
+          </div>
+          <div class="wdc-meta">
+            <span class="wdc-label">Precipitation & Rainfall</span>
+            <div class="wdc-value-row">
+              <span class="wdc-number" id="liveRain">14.2</span><span class="wdc-unit">mm</span>
+              <span class="wdc-badge info"><i class="fa-solid fa-droplet"></i> Expected in 48h</span>
+            </div>
+            <div class="wdc-submetrics">
+              <div><small>Cumulative MTD</small> 78.5 mm</div>
+              <div><small>Relative Humidity</small> 64%</div>
+              <div><small>Dew Point</small> 17°C</div>
+            </div>
+          </div>
+          <div class="wdc-graph">
+            <div class="sparkline-bar" style="--h:20%"></div>
+            <div class="sparkline-bar" style="--h:35%"></div>
+            <div class="sparkline-bar" style="--h:15%"></div>
+            <div class="sparkline-bar" style="--h:45%"></div>
+            <div class="sparkline-bar" style="--h:80%"></div>
+            <div class="sparkline-bar active" style="--h:90%"></div>
+            <div class="sparkline-bar" style="--h:30%"></div>
+          </div>
+        </div>
+
+        <!-- Weather Metric 3: Climate Alerts -->
+        <div class="weather-dash-card climate-alert-card reveal-up delay-2" style="--w-glow: #ef4444;">
+          <div class="wdc-icon-wrap alert-glow">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+          </div>
+          <div class="wdc-meta full-w">
+            <div class="flex-between">
+              <span class="wdc-label">Active Climate Alerts (Farm Coordinates: 12.97° N, 77.59° E)</span>
+              <span class="radar-ping"><i class="fa-solid fa-circle"></i> Radar Scanning</span>
+            </div>
+            <div class="climate-alerts-list">
+              <div class="alert-box alert-warn">
+                <i class="fa-solid fa-bolt"></i>
+                <div class="ab-content">
+                  <strong>Gusty Winds (38 km/h)</strong>
+                  <span>Halt drone spraying operations between 2:00 PM – 6:00 PM today.</span>
+                </div>
+              </div>
+              <div class="alert-box alert-safe">
+                <i class="fa-solid fa-circle-check"></i>
+                <div class="ab-content">
+                  <strong>Zero Frost Risk Detected</strong>
+                  <span>Overnight ambient air remains comfortably above 16°C.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── MODULE 3: MODERN TECHNOLOGY SHOWCASE ─── -->
+      <div class="sf-section-divider">
+        <span><i class="fa-solid fa-microchip"></i> Modern Autonomous Agriculture Technology</span>
+      </div>
+
+      <div class="modern-tech-grid">
+        <!-- Tech 1: IoT Farming -->
+        <div class="tech-box reveal-up">
+          <div class="tech-box-badge">Connected Farm</div>
+          <div class="tech-box-icon iot-tech">
+            <i class="fa-solid fa-network-wired"></i>
+          </div>
+          <h3>IoT Smart Irrigation & Actuators</h3>
+          <p>
+            Cellular-connected smart solenoid valves automate water flow based on threshold soil moisture telemetry. Save 40% water automatically.
+          </p>
+          <div class="tech-features">
+            <div class="tf-item"><i class="fa-solid fa-check"></i> Automated drip & sprinkler switching</div>
+            <div class="tf-item"><i class="fa-solid fa-check"></i> Mobile valve overrides & scheduling</div>
+            <div class="tf-item"><i class="fa-solid fa-check"></i> LoRaWAN mesh network (15km farm radius)</div>
+          </div>
+          <div class="tech-live-pill">
+            <span class="live-dot green"></span> 18 IoT Nodes Transmitting
+          </div>
+        </div>
+
+        <!-- Tech 2: Drone Monitoring -->
+        <div class="tech-box reveal-up delay-1">
+          <div class="tech-box-badge">Aerial Robotics</div>
+          <div class="tech-box-icon drone-tech">
+            <i class="fa-solid fa-helicopter"></i>
+          </div>
+          <h3>Autonomous Drone Crop Monitoring</h3>
+          <p>
+            Multispectral drone flights scan 100 acres in 20 minutes, calculating NDVI vegetation indices to spot pest infestations before human visibility.
+          </p>
+          <div class="tech-features">
+            <div class="tf-item"><i class="fa-solid fa-check"></i> NDVI & thermal crop canopy mapping</div>
+            <div class="tf-item"><i class="fa-solid fa-check"></i> Precision droplet micro-spraying</div>
+            <div class="tf-item"><i class="fa-solid fa-check"></i> GPS waypoint autonomous flight plan</div>
+          </div>
+          <div class="tech-live-pill">
+            <span class="live-dot blue"></span> 2 Flight Missions Scheduled Today
+          </div>
+        </div>
+
+        <!-- Tech 3: Soil Sensors -->
+        <div class="tech-box reveal-up delay-2">
+          <div class="tech-box-badge">Sub-Surface Telemetry</div>
+          <div class="tech-box-icon sensor-tech">
+            <i class="fa-solid fa-gauge-high"></i>
+          </div>
+          <h3>Multi-Depth Soil Health Sensors</h3>
+          <p>
+            Titanium probes measure soil volumetric water content (VWC), electrical conductivity (EC), and NPK nitrogen levels every 15 minutes.
+          </p>
+          <div class="tech-features">
+            <div class="tf-item"><i class="fa-solid fa-check"></i> 10cm, 30cm & 60cm root-zone depth probes</div>
+            <div class="tf-item"><i class="fa-solid fa-check"></i> Real-time salinity & fertilizer run-off alerts</div>
+            <div class="tf-item"><i class="fa-solid fa-check"></i> Solar-powered 5-year sensor lifespan</div>
+          </div>
+          <div class="tech-live-pill">
+            <span class="live-dot teal"></span> 32 Probes Active across 4 Zones
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── MODULE 4: AI PLANT DISEASE DETECTION & HEALTH SCANNER ─── -->
+      <div class="sf-section-divider" id="disease-scanner">
+        <span><i class="fa-solid fa-microscope"></i> AI Plant Pathology & Leaf Disease Detection</span>
+      </div>
+
+      <div class="inline-disease-container reveal-up">
+        <!-- Interactive Upload Panel -->
+        <div class="inline-upload-card">
+          <div class="iuc-header">
+            <div class="iuc-icon"><i class="fa-solid fa-camera"></i></div>
+            <div>
+              <h3>Crop Leaf Health Scanner</h3>
+              <p>Upload a clear leaf photo showing spots, blights, or lesions for instant AI pathology diagnosis</p>
+            </div>
+          </div>
+
+          <!-- Drag and Drop Zone -->
+          <div class="inline-drop-zone" id="inlineDropZone">
+            <input type="file" id="inlineFileInput" accept="image/jpeg,image/png,image/webp" hidden>
+            
+            <div class="inline-drop-prompt" id="inlineDropPrompt">
+              <div class="idp-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+              <h4>Drag & drop crop leaf image here</h4>
+              <p>or <button type="button" class="btn-link" onclick="document.getElementById('inlineFileInput').click()">browse files</button> from your phone or PC</p>
+              <div class="idp-specs">
+                <span><i class="fa-solid fa-check"></i> JPG, PNG, WEBP</span>
+                <span><i class="fa-solid fa-check"></i> Max 10 MB</span>
+                <span><i class="fa-solid fa-check"></i> High-res leaf surface</span>
+              </div>
+            </div>
+
+            <!-- Preview box -->
+            <div class="inline-preview-box" id="inlinePreviewBox" style="display:none;">
+              <div class="ipb-img-wrap">
+                <img id="inlinePreviewImg" alt="Selected leaf preview">
+                <button type="button" class="ipb-remove-btn" id="inlineRemoveBtn" title="Remove image">
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
+              </div>
+              <div class="ipb-meta">
+                <strong id="inlineFileName">leaf-photo.jpg</strong>
+                <span id="inlineFileSize">1.4 MB</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Test Samples -->
+          <div class="inline-samples-bar">
+            <span><i class="fa-solid fa-flask"></i> Quick Demo Leaf Samples:</span>
+            <div class="inline-sample-buttons">
+              <button type="button" class="sample-btn" data-sample="tomato"><i class="fa-solid fa-seedling"></i> Tomato Blight</button>
+              <button type="button" class="sample-btn" data-sample="rice"><i class="fa-solid fa-wheat-awn"></i> Rice Blast</button>
+              <button type="button" class="sample-btn" data-sample="potato"><i class="fa-solid fa-circle-dot"></i> Potato Late Blight</button>
+              <button type="button" class="sample-btn" data-sample="cotton"><i class="fa-solid fa-cloud"></i> Cotton Leaf Spot</button>
+            </div>
+          </div>
+
+          <!-- Run Diagnose Button -->
+          <div class="inline-action-row">
+            <button type="button" class="btn btn-primary btn-lg" id="inlineDiagnoseBtn" disabled>
+              <i class="fa-solid fa-wand-magic-sparkles"></i> Analyze Plant Health
+            </button>
+            <a href="disease-detection.html" class="btn btn-outline btn-lg" target="_blank">
+              <i class="fa-solid fa-up-right-from-square"></i> Open Full Diagnostic Lab
+            </a>
+          </div>
+        </div>
+
+        <!-- Laser Scanner Animation Screen -->
+        <div class="inline-scanner-screen" id="inlineScannerScreen" style="display:none;">
+          <div class="iss-viewport">
+            <img id="inlineScanningImg" src="" alt="Scanning leaf">
+            <div class="iss-laser"></div>
+            <div class="iss-grid"></div>
+          </div>
+          <div class="iss-status">
+            <h4><i class="fa-solid fa-spinner fa-spin"></i> Neural Network Scanning in Progress...</h4>
+            <p id="inlineScanStep">Preprocessing foliage contours and leaf coloration...</p>
+            <div class="iss-progress"><div class="iss-progress-bar" id="inlineProgressBar"></div></div>
+          </div>
+        </div>
+
+        <!-- Full Results Dashboard -->
+        <div class="inline-result-dashboard" id="inlineResultDashboard" style="display:none;">
+          <div class="ird-top-banner">
+            <div class="ird-diag-summary">
+              <span class="ird-crop-tag" id="irdCropTag"><i class="fa-solid fa-leaf"></i> Tomato (Solanum lycopersicum)</span>
+              <h2 class="ird-disease-name" id="irdDiseaseName">Early Blight (Alternaria solani)</h2>
+              <span class="ird-severity-badge" id="irdSeverityBadge"><i class="fa-solid fa-triangle-exclamation"></i> High Severity Detected</span>
+            </div>
+            <div class="ird-confidence-box">
+              <div class="ird-conf-ring">
+                <svg viewBox="0 0 36 36">
+                  <path class="ird-ring-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                  <path class="ird-ring-bar" id="irdRingBar" stroke-dasharray="94.6, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                </svg>
+                <div class="ird-conf-text">
+                  <strong id="irdConfPercent">94.6%</strong>
+                  <small>Confidence</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quad Diagnostic Cards -->
+          <div class="ird-grid">
+            <!-- 1. Symptoms -->
+            <div class="ird-card symptoms-box">
+              <div class="ird-card-head"><i class="fa-solid fa-virus"></i> <h4>Symptoms Observed</h4></div>
+              <ul class="ird-list" id="irdSymptomsList"></ul>
+            </div>
+
+            <!-- 2. Chemical Treatments -->
+            <div class="ird-card treatment-box">
+              <div class="ird-card-head"><i class="fa-solid fa-prescription-bottle-medical"></i> <h4>Recommended Chemical Treatment</h4></div>
+              <ul class="ird-list" id="irdTreatmentList"></ul>
+            </div>
+
+            <!-- 3. Organic Alternatives -->
+            <div class="ird-card organic-box">
+              <div class="ird-card-head"><i class="fa-solid fa-seedling"></i> <h4>Organic & Bio-Control Remedies</h4></div>
+              <ul class="ird-list" id="irdOrganicList"></ul>
+            </div>
+
+            <!-- 4. Preventive Measures -->
+            <div class="ird-card prevention-box">
+              <div class="ird-card-head"><i class="fa-solid fa-shield-halved"></i> <h4>Preventive Farming Measures</h4></div>
+              <ul class="ird-list" id="irdPreventionList"></ul>
+            </div>
+          </div>
+
+          <!-- Agronomist Advisory Note -->
+          <div class="ird-expert-advisory">
+            <div class="iea-icon"><i class="fa-solid fa-user-doctor"></i></div>
+            <div>
+              <strong>Agronomist Expert Advisory</strong>
+              <p id="irdExpertAdvice">Apply recommended fungicides early in the morning when wind velocity is under 10 km/h. Destroy heavily infected leaves off-site.</p>
+            </div>
+          </div>
+
+          <div class="ird-actions">
+            <button type="button" class="btn btn-outline" id="irdResetBtn">
+              <i class="fa-solid fa-camera-rotate"></i> Scan Another Crop Leaf
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       SECTION 5 — FARMER HUB
+  ════════════════════════════════════════════════════════════════ -->
+  <section id="farmerhub" class="section farmerhub-section">
+    <div class="container">
+      <div class="section-tag reveal-up">Community</div>
+      <h2 class="section-title reveal-up">
+        The <span class="gradient-text">Farmer Hub</span> — Where Growers Connect
+      </h2>
+      <p class="section-subtitle reveal-up">
+        Join a thriving community of 50,000+ farmers, agronomists, and agricultural experts. Share knowledge, ask questions, and grow together.
+      </p>
+
+      <!-- ─── FARMER DASHBOARD CONSOLE ─── -->
+      <div class="farmer-dashboard-board reveal-up">
+
+        <!-- Top Dashboard Status Bar -->
+        <div class="fdb-top-bar">
+          <div class="fdb-user-profile">
+            <div class="fdb-avatar">
+              <i class="fa-solid fa-user-check"></i>
+            </div>
+            <div>
+              <div class="fdb-welcome">Grower Central Dashboard <span class="badge-active">Online</span></div>
+              <small>Empowering 50,000+ registered progressive farmers</small>
+            </div>
+          </div>
+          <div class="fdb-quick-metrics">
+            <div class="fdb-qm-item">
+              <span class="fdb-qm-val">42+</span>
+              <span class="fdb-qm-lbl">Tutorials</span>
+            </div>
+            <div class="fdb-qm-item">
+              <span class="fdb-qm-val">100%</span>
+              <span class="fdb-qm-lbl">Organic Solutions</span>
+            </div>
+            <div class="fdb-qm-item">
+              <span class="fdb-qm-val">₹2.4L+</span>
+              <span class="fdb-qm-lbl">Subsidies Cataloged</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dashboard Category Filter Tabs -->
+        <div class="fdb-tabs-nav">
+          <button class="fdb-tab-btn active" data-tab="all">
+            <i class="fa-solid fa-grid-2"></i> All Hub Resources
+          </button>
+          <button class="fdb-tab-btn" data-tab="tutorials">
+            <i class="fa-solid fa-play"></i> Farming Tutorials
+          </button>
+          <button class="fdb-tab-btn" data-tab="pest">
+            <i class="fa-solid fa-bug-slash"></i> Pest Control Tips
+          </button>
+          <button class="fdb-tab-btn" data-tab="fertilizer">
+            <i class="fa-solid fa-flask-round-potion"></i> Fertilizer Guide
+          </button>
+          <button class="fdb-tab-btn" data-tab="schemes">
+            <i class="fa-solid fa-landmark"></i> Govt Schemes
+          </button>
+          <button class="fdb-tab-btn" data-tab="community">
+            <i class="fa-solid fa-users-rays"></i> Community Support
+          </button>
+        </div>
+
+        <!-- Main Cards Grid -->
+        <div class="fdb-cards-grid" id="fdbCardsGrid">
+
+          <!-- 1. FARMING TUTORIALS -->
+          <div class="fdb-card" data-cat="tutorials">
+            <div class="fdb-card-banner tut-banner">
+              <div class="fdb-card-tag"><i class="fa-solid fa-video"></i> Video Masterclass</div>
+              <div class="fdb-icon-circle"><i class="fa-solid fa-book-open-reader"></i></div>
+            </div>
+            <div class="fdb-card-content">
+              <h3>Farming Tutorials & Masterclasses</h3>
+              <p>Step-by-step practical guides on modern propagation, raised bed preparation, mulching, drip irrigation layout, and harvest curing.</p>
+              
+              <div class="fdb-list-box">
+                <div class="fdb-list-row">
+                  <span class="fl-bullet"><i class="fa-solid fa-circle-play"></i></span>
+                  <div>
+                    <strong>Precision Drip Setup & Fertigation</strong>
+                    <small>18 mins • Zero-waste water distribution</small>
+                  </div>
+                </div>
+                <div class="fdb-list-row">
+                  <span class="fl-bullet"><i class="fa-solid fa-circle-play"></i></span>
+                  <div>
+                    <strong>Soil Solarization & Weed Shielding</strong>
+                    <small>12 mins • Chemical-free nursery treatment</small>
+                  </div>
+                </div>
+                <div class="fdb-list-row">
+                  <span class="fl-bullet"><i class="fa-solid fa-circle-play"></i></span>
+                  <div>
+                    <strong>Post-Harvest Storage & Cold Chain</strong>
+                    <small>22 mins • Prevent grain moisture rotting</small>
+                  </div>
+                </div>
+              </div>
+
+              <div class="fdb-card-bottom">
+                <span class="fdb-stat"><i class="fa-solid fa-graduation-cap"></i> 45+ Guided Modules</span>
+                <a href="#contact" class="btn btn-outline btn-sm">Watch Tutorials</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. PEST CONTROL TIPS -->
+          <div class="fdb-card" data-cat="pest">
+            <div class="fdb-card-banner pest-banner">
+              <div class="fdb-card-tag"><i class="fa-solid fa-shield-virus"></i> Integrated Pest Mgmt</div>
+              <div class="fdb-icon-circle"><i class="fa-solid fa-bug-slash"></i></div>
+            </div>
+            <div class="fdb-card-content">
+              <h3>Pest & Disease Control Protocols</h3>
+              <p>Identify symptoms early and implement bio-friendly, low-toxicity deterrents to safeguard yield without ruining beneficial predators.</p>
+              
+              <div class="fdb-list-box">
+                <div class="fdb-list-row">
+                  <span class="fl-bullet danger"><i class="fa-solid fa-triangle-exclamation"></i></span>
+                  <div>
+                    <strong>Fall Armyworm & Stem Borers</strong>
+                    <small>Deploy pheromone traps + Trichogramma wasps</small>
+                  </div>
+                </div>
+                <div class="fdb-list-row">
+                  <span class="fl-bullet danger"><i class="fa-solid fa-triangle-exclamation"></i></span>
+                  <div>
+                    <strong>Sucking Pests (Aphids & Whiteflies)</strong>
+                    <small>Neem oil extract (10,000 ppm) + yellow sticky traps</small>
+                  </div>
+                </div>
+                <div class="fdb-list-row">
+                  <span class="fl-bullet danger"><i class="fa-solid fa-triangle-exclamation"></i></span>
+                  <div>
+                    <strong>Fungal Leaf Blight & Downy Mildew</strong>
+                    <small>Trichoderma viride spray; improve canopy airflow</small>
+                  </div>
+                </div>
+              </div>
+
+              <div class="fdb-card-bottom">
+                <span class="fdb-stat"><i class="fa-solid fa-leaf"></i> 100% Eco-Safe Bio-Solns</span>
+                <a href="#contact" class="btn btn-outline btn-sm">Diagnosis Tool</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. FERTILIZER INFORMATION -->
+          <div class="fdb-card" data-cat="fertilizer">
+            <div class="fdb-card-banner fert-banner">
+              <div class="fdb-card-tag"><i class="fa-solid fa-flask"></i> Balanced Crop Nutrition</div>
+              <div class="fdb-icon-circle"><i class="fa-solid fa-atom"></i></div>
+            </div>
+            <div class="fdb-card-content">
+              <h3>Fertilizer Dosage & Nutrition Guides</h3>
+              <p>Scientifically balanced NPK macro-nutrients, secondary elements (Ca-Mg-S), and micronutrients tailored to avoid chemical over-fertilization.</p>
+              
+              <div class="fdb-list-box">
+                <div class="fdb-list-row">
+                  <span class="fl-bullet info"><i class="fa-solid fa-circle-info"></i></span>
+                  <div>
+                    <strong>NPK 4:2:1 Basal & Foliar Timing</strong>
+                    <small>Split nitrogen applications avoid leaching loss</small>
+                  </div>
+                </div>
+                <div class="fdb-list-row">
+                  <span class="fl-bullet info"><i class="fa-solid fa-circle-info"></i></span>
+                  <div>
+                    <strong>Organic Vermicompost & Biochar</strong>
+                    <small>Enhance cation exchange capacity (CEC) by 40%</small>
+                  </div>
+                </div>
+                <div class="fdb-list-row">
+                  <span class="fl-bullet info"><i class="fa-solid fa-circle-info"></i></span>
+                  <div>
+                    <strong>Zinc & Boron Micronutrient Foliar</strong>
+                    <small>Prevent leaf chlorosis & boost fruit setting</small>
+                  </div>
+                </div>
+              </div>
+
+              <div class="fdb-card-bottom">
+                <span class="fdb-stat"><i class="fa-solid fa-calculator"></i> Custom Dosage Calc</span>
+                <a href="#contact" class="btn btn-outline btn-sm">Calculate NPK</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. GOVERNMENT AGRICULTURE SCHEMES -->
+          <div class="fdb-card" data-cat="schemes">
+            <div class="fdb-card-banner scheme-banner">
+              <div class="fdb-card-tag"><i class="fa-solid fa-building-columns"></i> Verified Subsidies</div>
+              <div class="fdb-icon-circle"><i class="fa-solid fa-landmark"></i></div>
+            </div>
+            <div class="fdb-card-content">
+              <h3>Government Agriculture Schemes</h3>
+              <p>Direct assistance navigator for government subsidies, crop insurance schemes, solar pump grants, and interest subvention loans.</p>
+              
+              <div class="fdb-list-box">
+                <div class="fdb-list-row">
+                  <span class="fl-bullet success"><i class="fa-solid fa-check"></i></span>
+                  <div>
+                    <strong>PM-Kisan & Direct Income Support</strong>
+                    <small>₹6,000/yr assured cash transfer eligibility verification</small>
+                  </div>
+                </div>
+                <div class="fdb-list-row">
+                  <span class="fl-bullet success"><i class="fa-solid fa-check"></i></span>
+                  <div>
+                    <strong>Micro-Irrigation Subsidy (Per Drop More Crop)</strong>
+                    <small>Up to 55% - 70% grant for drip & sprinkler systems</small>
+                  </div>
+                </div>
+                <div class="fdb-list-row">
+                  <span class="fl-bullet success"><i class="fa-solid fa-check"></i></span>
+                  <div>
+                    <strong>PM Fasal Bima Yojana (Crop Insurance)</strong>
+                    <small>Comprehensive cover against drought, flood, and pests</small>
+                  </div>
+                </div>
+              </div>
+
+              <div class="fdb-card-bottom">
+                <span class="fdb-stat"><i class="fa-solid fa-file-signature"></i> Instant Eligibility Check</span>
+                <a href="#contact" class="btn btn-outline btn-sm">Apply Scheme</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. FARMER COMMUNITY SUPPORT -->
+          <div class="fdb-card fdb-wide-card" data-cat="community">
+            <div class="fdb-card-banner comm-banner">
+              <div class="fdb-card-tag"><i class="fa-solid fa-comments"></i> 24/7 Farmer Helpdesk</div>
+              <div class="fdb-icon-circle"><i class="fa-solid fa-handshake-angle"></i></div>
+            </div>
+            <div class="fdb-card-content">
+              <h3>Farmer Community & Peer Helpline</h3>
+              <p>Connect instantly with verified local growers, certified agronomists, and university extension specialists. Ask questions, share harvest photos, and trade regional wisdom.</p>
+              
+              <div class="fdb-community-strip">
+                <div class="comm-feature">
+                  <i class="fa-solid fa-phone-volume"></i>
+                  <div>
+                    <strong>Toll-Free Agri Helpline</strong>
+                    <span>1800-AGRI-VANTA (8 AM - 8 PM IST)</span>
+                  </div>
+                </div>
+                <div class="comm-feature">
+                  <i class="fa-brands fa-whatsapp"></i>
+                  <div>
+                    <strong>WhatsApp Crop Doctor</strong>
+                    <span>Send leaf photos for instant diagnosis</span>
+                  </div>
+                </div>
+                <div class="comm-feature">
+                  <i class="fa-solid fa-users"></i>
+                  <div>
+                    <strong>500+ Regional Circles</strong>
+                    <span>Join state & crop-specific farmer groups</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="fdb-card-bottom">
+                <span class="fdb-stat"><i class="fa-solid fa-message-dots"></i> 1,420 Discussions Active Today</span>
+                <a href="#contact" class="btn btn-primary btn-sm">Join Farmer Forum</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Testimonials -->
+      <div class="testimonials-wrap">
+        <h3 class="process-title reveal-up">What Farmers Say</h3>
+        <div class="testimonials-slider" id="testimonialsSlider">
+          <div class="testimonial-card active">
+            <div class="testi-quote"><i class="fa-solid fa-quote-left"></i></div>
+            <p>"AgriVanta helped me reduce water usage by 35% while increasing my wheat yield by 28%. The AI recommendations are spot-on!"</p>
+            <div class="testi-author">
+              <div class="author-avatar"><i class="fa-solid fa-user"></i></div>
+              <div>
+                <strong>Rajan Mehta</strong>
+                <span>Wheat Farmer, Punjab, India</span>
+              </div>
+              <div class="testi-stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testi-quote"><i class="fa-solid fa-quote-left"></i></div>
+            <p>"The satellite field mapping feature is incredible. I caught a pest outbreak before it spread and saved my entire crop."</p>
+            <div class="testi-author">
+              <div class="author-avatar"><i class="fa-solid fa-user"></i></div>
+              <div>
+                <strong>Maria Santos</strong>
+                <span>Soy Farmer, Mato Grosso, Brazil</span>
+              </div>
+              <div class="testi-stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testi-quote"><i class="fa-solid fa-quote-left"></i></div>
+            <p>"The Farmer Hub community is amazing. I connected with experts who helped me transition to organic farming successfully."</p>
+            <div class="testi-author">
+              <div class="author-avatar"><i class="fa-solid fa-user"></i></div>
+              <div>
+                <strong>James Okoye</strong>
+                <span>Organic Farmer, Ogun State, Nigeria</span>
+              </div>
+              <div class="testi-stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-dots" id="testiDots">
+          <span class="dot active" data-i="0"></span>
+          <span class="dot" data-i="1"></span>
+          <span class="dot" data-i="2"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       SECTION 6 — MARKETPLACE
+  ════════════════════════════════════════════════════════════════ -->
+  <section id="marketplace" class="section marketplace-section">
+    <div class="section-bg-pattern"></div>
+    <div class="container">
+      <div class="section-tag reveal-up">AgriMarket</div>
+      <h2 class="section-title reveal-up">
+        The Agriculture <span class="gradient-text">Marketplace</span>
+      </h2>
+      <p class="section-subtitle reveal-up">
+        Buy and sell seeds, fertilizers, equipment, and farm produce — all in one trusted marketplace with quality-verified sellers.
+      </p>
+
+      <div class="market-toolbar-wrap reveal-up">
+        <!-- Search bar -->
+        <div class="market-search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="marketSearch" placeholder="Search seeds, fertilizers, tractors, organic inputs…" />
+          <button class="market-clear-btn" id="marketClearBtn" aria-label="Clear Search"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <!-- Marketplace Action Buttons -->
+        <div class="market-actions-group">
+          <button class="btn btn-outline btn-sm market-track-btn" id="openTrackOrdersBtn">
+            <i class="fa-solid fa-truck-fast"></i> Track Orders
+          </button>
+          <button class="btn btn-primary btn-sm market-sell-btn" id="openSellModalBtn">
+            <i class="fa-solid fa-plus-circle"></i> Sell on AgriVanta
+          </button>
+          
+          <!-- Floating Cart Trigger -->
+          <div class="market-cart-pill" id="cartPill">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span>Cart</span>
+            <span class="cart-count" id="cartCount">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Categories matching prompt: Seeds, Fertilizers, Farming equipment, Organic products -->
+      <div class="market-cats reveal-up">
+        <button class="market-cat active" data-cat="all">
+          <i class="fa-solid fa-border-all"></i> All Products
+        </button>
+        <button class="market-cat" data-cat="seeds">
+          <i class="fa-solid fa-seedling"></i> Seeds
+        </button>
+        <button class="market-cat" data-cat="fertilizers">
+          <i class="fa-solid fa-flask-vial"></i> Fertilizers
+        </button>
+        <button class="market-cat" data-cat="equipment">
+          <i class="fa-solid fa-tractor"></i> Farming Equipment
+        </button>
+        <button class="market-cat" data-cat="organic">
+          <i class="fa-solid fa-leaf"></i> Organic Products
+        </button>
+      </div>
+
+      <!-- Notification Toast for Add to Cart -->
+      <div class="cart-toast" id="cartToast">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toastMsg">Added to cart!</span>
+      </div>
+
+      <div class="market-grid" id="marketGrid">
+        <!-- Market items populated by JS -->
+      </div>
+
+      <div class="market-cta reveal-up">
+        <div class="market-cta-card">
+          <div class="market-cta-text">
+            <h3>Sell Your Farm Products</h3>
+            <p>Join thousands of farmers reaching buyers across the country. Zero listing commissions for the first 6 months.</p>
+          </div>
+          <div class="market-cta-actions">
+            <button type="button" class="btn btn-primary" onclick="document.getElementById('openSellModalBtn').click()">Start Selling Now</button>
+            <button type="button" class="btn btn-outline" onclick="document.getElementById('openTrackOrdersBtn').click()">Track My Orders</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── SHOPPING CART DRAWER MODAL ──────────────────────────────── -->
+    <div class="market-modal-backdrop" id="cartModalBackdrop" style="display:none;">
+      <div class="market-drawer-panel" id="cartDrawer">
+        <div class="drawer-header">
+          <div class="drawer-title">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <h3>Your Shopping Cart</h3>
+            <span class="drawer-count-badge" id="drawerCartCount">0</span>
+          </div>
+          <button type="button" class="modal-close-btn" id="closeCartBtn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <div class="drawer-body">
+          <div class="cart-items-wrap" id="cartItemsWrap">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <div class="drawer-footer">
+          <div class="drawer-subtotal-row">
+            <span>Subtotal</span>
+            <strong id="drawerSubtotal">₹0</strong>
+          </div>
+          <div class="drawer-shipping-row">
+            <span>Shipping / Mandi Logistics</span>
+            <span class="free-shipping-tag"><i class="fa-solid fa-truck"></i> Free Delivery</span>
+          </div>
+          <div class="drawer-total-row">
+            <span>Total Payable</span>
+            <span class="drawer-total-amount" id="drawerTotalAmount">₹0</span>
+          </div>
+          <button type="button" class="btn btn-primary btn-block checkout-btn" id="checkoutBtn" disabled>
+            <i class="fa-solid fa-lock"></i> Proceed to Checkout
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── CHECKOUT MODAL ─────────────────────────────────────────── -->
+    <div class="market-modal-backdrop" id="checkoutModalBackdrop" style="display:none;">
+      <div class="market-center-modal">
+        <div class="modal-header">
+          <div class="modal-header-title">
+            <i class="fa-solid fa-shield-halved"></i>
+            <h3>Secure Order Checkout</h3>
+          </div>
+          <button type="button" class="modal-close-btn" id="closeCheckoutBtn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <form class="checkout-form" id="checkoutForm">
+          <div class="checkout-summary-bar">
+            <span>Order Total:</span>
+            <strong id="checkoutTotalDisplay">₹0</strong>
+            <small id="checkoutItemsDisplay">(0 items)</small>
+          </div>
+          <div class="form-group">
+            <label for="coAddress"><i class="fa-solid fa-location-dot"></i> Delivery Address / Farm Village <span class="req">*</span></label>
+            <textarea id="coAddress" rows="2" placeholder="House/Farm No., Village, Mandal, District, Pincode" required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="coPhone"><i class="fa-solid fa-phone"></i> Contact Mobile Number <span class="req">*</span></label>
+            <input type="tel" id="coPhone" placeholder="10-digit mobile number" maxlength="10" required />
+          </div>
+          <div class="form-group">
+            <label><i class="fa-solid fa-wallet"></i> Payment Method</label>
+            <div class="payment-options">
+              <label class="payment-card active">
+                <input type="radio" name="coPayment" value="cash_on_delivery" checked />
+                <div class="pc-content">
+                  <i class="fa-solid fa-hand-holding-dollar"></i>
+                  <div>
+                    <strong>Cash on Delivery (COD)</strong>
+                    <small>Pay upon farm delivery</small>
+                  </div>
+                </div>
+              </label>
+              <label class="payment-card">
+                <input type="radio" name="coPayment" value="upi" />
+                <div class="pc-content">
+                  <i class="fa-solid fa-qrcode"></i>
+                  <div>
+                    <strong>UPI / QR Code</strong>
+                    <small>Google Pay, PhonePe, Paytm</small>
+                  </div>
+                </div>
+              </label>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" id="confirmOrderBtn">
+            <i class="fa-solid fa-circle-check"></i> Place AgriVanta Order
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ─── FARMER PRODUCT SELLING MODAL ────────────────────────────── -->
+    <div class="market-modal-backdrop" id="sellModalBackdrop" style="display:none;">
+      <div class="market-center-modal">
+        <div class="modal-header">
+          <div class="modal-header-title">
+            <i class="fa-solid fa-store"></i>
+            <h3>Farmer Listing: Sell Your Products</h3>
+          </div>
+          <button type="button" class="modal-close-btn" id="closeSellBtn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <form class="sell-product-form" id="sellProductForm">
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="sellName"><i class="fa-solid fa-tag"></i> Product Name <span class="req">*</span></label>
+              <input type="text" id="sellName" placeholder="e.g. Organic Desi Cow Ghee / Wheat Seeds" required />
+            </div>
+            <div class="form-group">
+              <label for="sellCategory"><i class="fa-solid fa-layer-group"></i> Category <span class="req">*</span></label>
+              <select id="sellCategory" required>
+                <option value="seeds">Seeds</option>
+                <option value="fertilizers">Fertilizers</option>
+                <option value="equipment">Farming Tools & Equipment</option>
+                <option value="organic">Organic Farm Products</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="sellPrice"><i class="fa-solid fa-indian-rupee-sign"></i> Price (₹) <span class="req">*</span></label>
+              <input type="number" id="sellPrice" min="1" step="0.5" placeholder="e.g. 650" required />
+            </div>
+            <div class="form-group">
+              <label for="sellUnit"><i class="fa-solid fa-box-archive"></i> Unit / Packaging</label>
+              <input type="text" id="sellUnit" placeholder="e.g. per 25 kg bag, per liter" value="per unit" />
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="sellStock"><i class="fa-solid fa-cubes-stacked"></i> Stock Quantity</label>
+              <input type="number" id="sellStock" min="1" value="25" />
+            </div>
+            <div class="form-group">
+              <label for="sellSeller"><i class="fa-solid fa-user-check"></i> Farmer / Producer Name</label>
+              <input type="text" id="sellSeller" placeholder="e.g. Ramesh Reddy (Farmer)" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="sellDesc"><i class="fa-solid fa-align-left"></i> Description & Agronomic Quality</label>
+            <textarea id="sellDesc" rows="2" placeholder="Certified purity, germination rate, harvest date, usage tips..."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="sellImage"><i class="fa-solid fa-image"></i> Product Image URL (Optional)</label>
+            <input type="url" id="sellImage" placeholder="https://images.unsplash.com/..." />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" id="submitSellBtn">
+            <i class="fa-solid fa-cloud-arrow-up"></i> List Product on Marketplace
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ─── ORDER TRACKING MODAL ────────────────────────────────────── -->
+    <div class="market-modal-backdrop" id="trackModalBackdrop" style="display:none;">
+      <div class="market-center-modal track-modal">
+        <div class="modal-header">
+          <div class="modal-header-title">
+            <i class="fa-solid fa-truck-ramp-box"></i>
+            <h3>Track Your Farm Deliveries</h3>
+          </div>
+          <button type="button" class="modal-close-btn" id="closeTrackBtn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="track-modal-body">
+          <div class="order-search-row">
+            <input type="text" id="trackSearchInput" placeholder="Enter Order ID (e.g. #101) or Mobile Number" />
+            <button type="button" class="btn btn-primary btn-sm" id="trackSearchBtn">
+              <i class="fa-solid fa-magnifying-glass"></i> Track
+            </button>
+          </div>
+          <div class="orders-list-wrap" id="ordersListWrap">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── STATS BAND ──────────────────────────────────────────────── -->
+  <section class="stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card reveal-up">
+          <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+          <div class="stat-num counter" data-target="50000">0</div>
+          <div class="stat-label">Active Farmers</div>
+        </div>
+        <div class="stat-card reveal-up delay-1">
+          <div class="stat-icon"><i class="fa-solid fa-seedling"></i></div>
+          <div class="stat-num counter" data-target="200">0</div>
+          <div class="stat-label">Crop Varieties</div>
+        </div>
+        <div class="stat-card reveal-up delay-2">
+          <div class="stat-icon"><i class="fa-solid fa-globe"></i></div>
+          <div class="stat-num counter" data-target="15">0</div>
+          <div class="stat-label">Countries Served</div>
+        </div>
+        <div class="stat-card reveal-up delay-3">
+          <div class="stat-icon"><i class="fa-solid fa-arrow-trend-up"></i></div>
+          <div class="stat-num"><span class="counter" data-target="30">0</span>%</div>
+          <div class="stat-label">Avg Yield Increase</div>
+        </div>
+        <div class="stat-card reveal-up delay-1">
+          <div class="stat-icon"><i class="fa-solid fa-droplet-slash"></i></div>
+          <div class="stat-num"><span class="counter" data-target="40">0</span>%</div>
+          <div class="stat-label">Water Saved</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       SECTION 7 — CONTACT & FARMER ONBOARDING
+  ════════════════════════════════════════════════════════════════ -->
+  <section id="contact" class="section contact-section">
+    <div class="container">
+      <div class="contact-header-wrap text-center">
+        <div class="section-tag reveal-up">Contact & Onboarding</div>
+        <h2 class="section-title reveal-up">
+          Connect With <span class="gradient-text">AgriVanta</span>
+        </h2>
+        <p class="section-subtitle mx-auto reveal-up">
+          Have questions or ready to onboard your farm? Reach our regional agronomists directly or register your farmland for personalized advisory.
+        </p>
+      </div>
+
+      <!-- Trust Badges Strip -->
+      <div class="contact-trust-bar reveal-up">
+        <div class="ctb-item">
+          <i class="fa-solid fa-certificate"></i>
+          <div>
+            <strong>Government Certified</strong>
+            <small>Recognized AgriTech Platform</small>
+          </div>
+        </div>
+        <div class="ctb-item">
+          <i class="fa-solid fa-lock"></i>
+          <div>
+            <strong>Data Privacy Guaranteed</strong>
+            <small>Your farm data is 100% secure</small>
+          </div>
+        </div>
+        <div class="ctb-item">
+          <i class="fa-solid fa-headset"></i>
+          <div>
+            <strong>24/7 Priority Support</strong>
+            <small>Multi-lingual agronomist assistance</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-layout-grid">
+        
+        <!-- LEFT: Contact Cards & Location -->
+        <div class="contact-left-column reveal-left">
+
+          <!-- Location & Headquarters Section -->
+          <div class="cl-box location-box">
+            <div class="cl-box-header">
+              <div class="cl-icon loc-ico"><i class="fa-solid fa-location-dot"></i></div>
+              <div>
+                <h3>Global & Regional Headquarters</h3>
+                <span>Visit our AgriTech Innovation Campus</span>
+              </div>
+            </div>
+            
+            <div class="cl-address">
+              <p><strong>AgriVanta Technology Tower</strong></p>
+              <p>Plot 42, Electronic City Phase 1, Bangalore, Karnataka 560100, India</p>
+              <p class="sub-loc"><i class="fa-solid fa-globe"></i> Regional Field Offices: Punjab, Maharashtra, Texas (USA), São Paulo (Brazil)</p>
+            </div>
+
+            <!-- Stylized Map Mockup -->
+            <div class="map-embed-mockup">
+              <div class="map-pin">
+                <i class="fa-solid fa-seedling"></i>
+                <span>AgriVanta HQ</span>
+              </div>
+              <div class="map-radar"></div>
+              <div class="map-overlay-info">
+                <span><i class="fa-solid fa-route"></i> Easily accessible via Expressway • Visitor parking available</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Email & Phone Contact Section -->
+          <div class="cl-box comms-box">
+            <div class="cl-box-header">
+              <div class="cl-icon phone-ico"><i class="fa-solid fa-phone-volume"></i></div>
+              <div>
+                <h3>Direct Phone & Email Channels</h3>
+                <span>Guaranteed response within 2 hours</span>
+              </div>
+            </div>
+
+            <div class="comms-grid">
+              <!-- Phone -->
+              <a href="tel:+918045678900" class="comm-card">
+                <div class="cc-icon"><i class="fa-solid fa-phone"></i></div>
+                <div>
+                  <small>General Inquiries</small>
+                  <strong>+91 80 4567 8900</strong>
+                </div>
+              </a>
+
+              <!-- Toll Free -->
+              <a href="tel:18002474826" class="comm-card">
+                <div class="cc-icon"><i class="fa-solid fa-headset"></i></div>
+                <div>
+                  <small>Toll-Free Farmer Hotline</small>
+                  <strong>1800-AGRI-VANTA</strong>
+                </div>
+              </a>
+
+              <!-- Email General -->
+              <a href="mailto:hello@agrivanta.com" class="comm-card">
+                <div class="cc-icon"><i class="fa-solid fa-envelope"></i></div>
+                <div>
+                  <small>General Email</small>
+                  <strong>hello@agrivanta.com</strong>
+                </div>
+              </a>
+
+              <!-- Email Advisory -->
+              <a href="mailto:support@agrivanta.com" class="comm-card">
+                <div class="cc-icon"><i class="fa-solid fa-user-doctor"></i></div>
+                <div>
+                  <small>Agronomist Support</small>
+                  <strong>support@agrivanta.com</strong>
+                </div>
+              </a>
+            </div>
+
+            <!-- Operating Hours & Social Links -->
+            <div class="cl-footer-row">
+              <div class="operating-hours">
+                <i class="fa-regular fa-clock"></i>
+                <span><strong>Desk Hours:</strong> Mon - Sat: 8:00 AM – 8:00 PM IST (Emergency 24/7)</span>
+              </div>
+              <div class="social-links">
+                <a href="#" class="social-btn" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#" class="social-btn" title="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="#" class="social-btn" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                <a href="#" class="social-btn" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- RIGHT: Interactive Form Tab Box (General Contact vs Farmer Registration) -->
+        <div class="contact-right-column reveal-right">
+          <div class="form-container-card">
+
+            <!-- Switcher Tabs -->
+            <div class="form-switch-tabs">
+              <button class="form-tab-btn active" id="tabContactBtn" type="button">
+                <i class="fa-solid fa-envelope-open-text"></i> General Inquiry
+              </button>
+              <button class="form-tab-btn" id="tabRegisterBtn" type="button">
+                <i class="fa-solid fa-tractor"></i> Farmer Registration
+              </button>
+            </div>
+
+            <!-- FORM 1: GENERAL CONTACT FORM -->
+            <form class="active-form" id="generalContactForm">
+              <div class="form-card-intro">
+                <h4>Send Us a Message</h4>
+                <p>Have an inquiry about partnerships, equipment, or agronomy solutions?</p>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Full Name <span class="req">*</span></label>
+                  <input type="text" id="gcName" placeholder="e.g. Ramesh Patel" required />
+                </div>
+                <div class="form-group">
+                  <label>Email Address <span class="req">*</span></label>
+                  <input type="email" id="gcEmail" placeholder="you@domain.com" required />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Phone Number <span class="req">*</span></label>
+                  <input type="tel" id="gcPhone" placeholder="+91 98765 43210" required />
+                </div>
+                <div class="form-group">
+                  <label>Subject / Topic</label>
+                  <select id="gcTopic">
+                    <option value="General Inquiry">General Question</option>
+                    <option value="Demo Request">Request Platform Demo</option>
+                    <option value="Partnership">Agri-Business Partnership</option>
+                    <option value="Marketplace Seller">Become a Marketplace Seller</option>
+                    <option value="Technical Support">Technical Platform Support</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group full">
+                <label>Message <span class="req">*</span></label>
+                <textarea id="gcMessage" rows="4" placeholder="How can our agriculture team assist you?" required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full">
+                <span>Send Inquiry</span> <i class="fa-solid fa-paper-plane"></i>
+              </button>
+              
+              <div class="form-success-banner" id="gcSuccess">
+                <i class="fa-solid fa-circle-check"></i>
+                <div>
+                  <strong>Inquiry Dispatched!</strong>
+                  <span>Our regional coordinator will respond within 24 hours.</span>
+                </div>
+              </div>
+            </form>
+
+            <!-- FORM 2: FARMER REGISTRATION FORM -->
+            <form class="hidden-form" id="farmerRegisterForm">
+              <div class="form-card-intro">
+                <h4>Farmer Enrollment & Land Mapping</h4>
+                <p>Register your farm to receive free soil health profiling and customized harvest advisories.</p>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Farmer's Full Name <span class="req">*</span></label>
+                  <input type="text" id="frName" placeholder="Primary Grower Name" required />
+                </div>
+                <div class="form-group">
+                  <label>Mobile Number (For WhatsApp Alerts) <span class="req">*</span></label>
+                  <input type="tel" id="frMobile" placeholder="+91 98765 43210" required />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label>State / Region <span class="req">*</span></label>
+                  <input type="text" id="frState" placeholder="e.g. Punjab / Karnataka / Texas" required />
+                </div>
+                <div class="form-group">
+                  <label>District / Village</label>
+                  <input type="text" id="frVillage" placeholder="e.g. Ludhiana / Belgaum" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Total Farm Size <span class="req">*</span></label>
+                  <select id="frSize" required>
+                    <option value="">Select Acreage</option>
+                    <option value="Marginal (< 2.5 Acres)">Marginal (< 2.5 Acres)</option>
+                    <option value="Small (2.5 - 5 Acres)">Small (2.5 - 5 Acres)</option>
+                    <option value="Medium (5 - 20 Acres)">Medium (5 - 20 Acres)</option>
+                    <option value="Large (20 - 50 Acres)">Large (20 - 50 Acres)</option>
+                    <option value="Commercial (> 50 Acres)">Commercial Enterprise (> 50 Acres)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Primary Crop(s) Grown <span class="req">*</span></label>
+                  <select id="frCrop" required>
+                    <option value="">Select Dominant Crop</option>
+                    <option value="Paddy / Rice">Paddy / Rice</option>
+                    <option value="Wheat">Wheat</option>
+                    <option value="Vegetables (Tomato, Onion, Pepper)">Vegetables (Tomato, Onion, Pepper)</option>
+                    <option value="Fruits (Mango, Banana, Citrus)">Fruits (Mango, Banana, Citrus)</option>
+                    <option value="Pulses & Oilseeds">Pulses & Oilseeds</option>
+                    <option value="Cotton & Sugarcane">Cotton & Sugarcane</option>
+                    <option value="Certified Organic">Certified Organic Mixed</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Water Source</label>
+                  <select id="frWater">
+                    <option value="Canal / River">Canal / River Irrigation</option>
+                    <option value="Borewell / Tube well">Borewell / Tube well</option>
+                    <option value="Rainfed Only">Rainfed Only (Monsoon)</option>
+                    <option value="Drip / Micro-Sprinkler">Existing Drip / Micro-Sprinkler</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Do you have a Soil Health Card?</label>
+                  <select id="frSoilCard">
+                    <option value="Yes">Yes, recently tested</option>
+                    <option value="No, Need Testing">No, need free AgriVanta soil test</option>
+                  </select>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full">
+                <span>Complete Farmer Registration</span> <i class="fa-solid fa-arrow-right"></i>
+              </button>
+
+              <div class="form-success-banner" id="frSuccess">
+                <i class="fa-solid fa-circle-check"></i>
+                <div>
+                  <strong>Registration Successful!</strong>
+                  <span>Your Farmer ID has been generated. Our Field Officer will call you shortly.</span>
+                </div>
+              </div>
+            </form>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─────────────────────────────────────────────────── -->
+  <footer class="footer">
+    <!-- Footer Value Prop Strip -->
+    <div class="footer-pre-strip container">
+      <div class="fps-col">
+        <i class="fa-solid fa-leaf"></i>
+        <div>
+          <strong>Sustainable Practices</strong>
+          <span>Zero-waste precision agriculture</span>
+        </div>
+      </div>
+      <div class="fps-col">
+        <i class="fa-solid fa-shield-check"></i>
+        <div>
+          <strong>Data Security ISO 27001</strong>
+          <span>Encrypted farm spatial records</span>
+        </div>
+      </div>
+      <div class="fps-col">
+        <i class="fa-solid fa-award"></i>
+        <div>
+          <strong>Global AgriTech Finalist</strong>
+          <span>Recognized by UN FAO 2025</span>
+        </div>
+      </div>
+      <div class="fps-col">
+        <i class="fa-solid fa-headset"></i>
+        <div>
+          <strong>Dedicated Agronomists</strong>
+          <span>Direct telephone & WhatsApp desk</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-top container">
+      <div class="footer-brand">
+        <a class="nav-logo" href="#home">
+          <div class="logo-icon-wrap">
+            <i class="fa-solid fa-seedling"></i>
+          </div>
+          <div class="logo-text-wrap">
+            <span class="logo-name">Agri<strong>Vanta</strong></span>
+            <span class="logo-tag">Smart Agriculture OS</span>
+          </div>
+        </a>
+        <p class="footer-desc">
+          AgriVanta is the global operating system for digital agriculture. We empower growers, farm collectives, and agribusinesses with precision IoT telemetry, machine learning yield forecasts, and transparent market access.
+        </p>
+        <div class="footer-badge-row">
+          <span class="f-badge"><i class="fa-solid fa-certificate"></i> Verified AgriTech</span>
+          <span class="f-badge"><i class="fa-solid fa-globe"></i> 15 Countries</span>
+        </div>
+        <div class="social-links">
+          <a href="#" class="social-btn sm" title="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" class="social-btn sm" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" class="social-btn sm" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" class="social-btn sm" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social-btn sm" title="GitHub"><i class="fa-brands fa-github"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-links-group">
+        <h4>Agronomy Platform</h4>
+        <ul>
+          <li><a href="#about">About AgriVanta</a></li>
+          <li><a href="#cropguide">Crop Knowledge Base</a></li>
+          <li><a href="#smartfarming">AI Crop Recommendations</a></li>
+          <li><a href="#smartfarming">Weather & Climate Radar</a></li>
+          <li><a href="#smartfarming">IoT Sensor Network</a></li>
+          <li><a href="#smartfarming">Drone Aerial Surveys</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links-group">
+        <h4>Farmer Services</h4>
+        <ul>
+          <li><a href="#farmerhub">Farmer Dashboard</a></li>
+          <li><a href="#farmerhub">Farming Video Tutorials</a></li>
+          <li><a href="#farmerhub">Integrated Pest Control</a></li>
+          <li><a href="#farmerhub">Soil Health & NPK Calculator</a></li>
+          <li><a href="#farmerhub">Government Subsidies</a></li>
+          <li><a href="#farmerhub">Peer Community Circles</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links-group">
+        <h4>Marketplace & Trade</h4>
+        <ul>
+          <li><a href="#marketplace">High-Yield Certified Seeds</a></li>
+          <li><a href="#marketplace">Water-Soluble Fertilizers</a></li>
+          <li><a href="#marketplace">Smart Irrigation Equipment</a></li>
+          <li><a href="#marketplace">Organic Inputs & Bio-Neem</a></li>
+          <li><a href="#contact">Become a Supplier</a></li>
+          <li><a href="#contact">Wholesale Farm Produce</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-newsletter">
+        <h4>Weekly Agronomy Digest</h4>
+        <p>Get regional weather advisories, sowing calendars, and mandi price alerts straight to your inbox.</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" placeholder="farmer@domain.com" required />
+          <button type="submit" class="btn btn-primary btn-sm" aria-label="Subscribe">
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </form>
+        <small class="news-privacy"><i class="fa-solid fa-lock"></i> No spam. Unsubscribe with 1 click anytime.</small>
+      </div>
+    </div>
+
+    <div class="footer-bottom container">
+      <div class="footer-bottom-info">
+        <p>&copy; 2026 AgriVanta Technologies Pvt. Ltd. All rights reserved. Pioneering Sustainable Digital Agriculture.</p>
+      </div>
+      <div class="footer-legal">
+        <a href="#contact">Security & Privacy</a>
+        <a href="#contact">Terms of Service</a>
+        <a href="#contact">Cookie Preferences</a>
+        <a href="#contact">Agronomist Ethics Code</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ─── BACK TO TOP ────────────────────────────────────────────── -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="fa-solid fa-chevron-up"></i>
+  </button>
+
+  <!-- ─── AGRIVANTA AI ASSISTANT CHATBOT ──────────────────────────── -->
+  <div class="agri-chat-wrapper" id="agriChatWrapper">
+    <!-- Floating Launcher Button -->
+    <button class="agri-chat-launcher" id="agriChatLauncher" aria-label="Open AgriVanta AI Assistant">
+      <div class="launcher-pulse"></div>
+      <div class="launcher-icon-wrap">
+        <i class="fa-solid fa-seedling launcher-ico-plant"></i>
+        <i class="fa-solid fa-comments launcher-ico-chat"></i>
+        <i class="fa-solid fa-xmark launcher-ico-close"></i>
+      </div>
+      <span class="launcher-badge">AI Online</span>
+    </button>
+
+    <!-- Chat Modal Window -->
+    <div class="agri-chat-panel" id="agriChatPanel" aria-hidden="true">
+      <!-- Chat Header -->
+      <div class="agri-chat-header">
+        <div class="chat-header-profile">
+          <div class="chat-avatar">
+            <i class="fa-solid fa-robot"></i>
+            <span class="chat-status-dot"></span>
+          </div>
+          <div class="chat-header-info">
+            <div class="chat-title-row">
+              <h4>AgriVanta AI Assistant</h4>
+              <span class="badge-ai">Neural Agronomist</span>
+            </div>
+            <p class="chat-subtitle">Instant guidance on crops, pests, fertilizers & soil</p>
+          </div>
+        </div>
+        <div class="chat-header-actions">
+          <!-- Language Selector -->
+          <div class="chat-lang-dropdown">
+            <select id="chatLangSelect" title="Select Chat Language" aria-label="Chat Language">
+              <option value="en">English (EN)</option>
+              <option value="te">తెలుగు (Telugu)</option>
+              <option value="hi">हिंदी (Hindi)</option>
+            </select>
+          </div>
+          <button class="chat-header-btn" id="chatMinimizeBtn" title="Minimize Chat" aria-label="Minimize">
+            <i class="fa-solid fa-minus"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Suggestion Pills Bar -->
+      <div class="agri-chat-suggestions" id="chatSuggestions">
+        <span class="suggestions-label"><i class="fa-solid fa-wand-magic-sparkles"></i> Quick Questions:</span>
+        <div class="suggestions-scroll">
+          <button class="chat-pill" data-query="Which crop should I grow?">
+            <i class="fa-solid fa-wheat-awn"></i> Which crop should I grow?
+          </button>
+          <button class="chat-pill" data-query="How to control pests?">
+            <i class="fa-solid fa-shield-virus"></i> How to control pests?
+          </button>
+          <button class="chat-pill" data-query="Best fertilizer for my crop?">
+            <i class="fa-solid fa-flask-vial"></i> Best fertilizer for my crop?
+          </button>
+          <button class="chat-pill" data-query="Farming tips">
+            <i class="fa-solid fa-lightbulb"></i> Farming tips
+          </button>
+        </div>
+      </div>
+
+      <!-- Chat Messages Body -->
+      <div class="agri-chat-messages" id="chatMessages">
+        <div class="chat-timestamp"><span>Today • AgriVanta Field Assistant Active</span></div>
+        
+        <!-- Welcome Message -->
+        <div class="chat-msg bot-msg">
+          <div class="msg-avatar">
+            <i class="fa-solid fa-seedling"></i>
+          </div>
+          <div class="msg-bubble">
+            <div class="msg-author">AgriVanta AI</div>
+            <div class="msg-content">
+              Hello Farmer! 🌾 I am your <strong>AgriVanta AI Assistant</strong>.
+              <br><br>
+              How can I help your farm today? You can ask me about:
+              <ul>
+                <li>Best crops for your soil & season</li>
+                <li>Pest control & organic bio-pesticides</li>
+                <li>Balanced fertilizer & NPK dosages</li>
+                <li>Smart drip irrigation & water conservation</li>
+              </ul>
+              Feel free to chat with me in <strong>English</strong>, <strong>తెలుగు</strong>, or <strong>हिंदी</strong>!
+            </div>
+            <div class="msg-time" id="welcomeTime">Just now</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Typing Indicator -->
+      <div class="chat-typing-indicator" id="chatTyping" style="display: none;">
+        <div class="typing-bubble">
+          <span></span><span></span><span></span>
+        </div>
+        <small class="typing-text">AgriVanta AI is generating agronomic advice…</small>
+      </div>
+
+      <!-- Chat Input Controls -->
+      <form class="agri-chat-input-form" id="chatForm">
+        <div class="input-wrap">
+          <textarea
+            id="chatInput"
+            placeholder="Ask about crops, pests, fertilizers, soil… (English, Telugu, Hindi)"
+            rows="1"
+            maxlength="1000"
+            required
+          ></textarea>
+        </div>
+        <button type="submit" class="chat-send-btn" id="chatSendBtn" aria-label="Send message">
+          <i class="fa-solid fa-paper-plane"></i>
+        </button>
+      </form>
+      <div class="chat-footer-note">
+        <i class="fa-solid fa-shield-halved"></i> Field advisory for informational purposes. Verified with agronomy data.
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/inline-disease.js"></script>
+  <script src="js/marketplace-upgrade.js"></script>
+</body>
+</html>

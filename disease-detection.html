@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Plant Disease Detection — AgriVanta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/disease-detection.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="dd-navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">
+        <div class="nav-logo"><i class="fas fa-seedling"></i></div>
+        <span class="nav-brand-text">Agri<strong>Vanta</strong></span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html"><i class="fas fa-home"></i> Home</a>
+        <a href="crop-recommendation.html"><i class="fas fa-seedling"></i> AI Crop Advisor</a>
+        <a href="index.html#smart-farming"><i class="fas fa-tractor"></i> Smart Farming</a>
+        <a href="login.html" class="nav-btn"><i class="fas fa-user"></i> Login</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="dd-hero">
+    <div class="hero-bg-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge"><i class="fas fa-microscope"></i> Computer Vision Diagnostics</div>
+      <h1>AI Plant <span class="highlight">Disease Detection</span></h1>
+      <p>Upload a clear photo of an infected crop leaf. Our deep-learning pathology engine detects fungal, bacterial, and viral diseases in seconds with certified agronomic treatment plans.</p>
+      <div class="hero-highlights">
+        <div class="highlight-item"><i class="fas fa-bolt"></i> Instant 3-Second Diagnosis</div>
+        <div class="highlight-item"><i class="fas fa-shield-virus"></i> 95%+ Detection Accuracy</div>
+        <div class="highlight-item"><i class="fas fa-leaf"></i> Organic & Chemical Treatment</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="dd-main">
+    <div class="dd-container">
+
+      <!-- Upload Card -->
+      <section class="upload-section">
+        <div class="upload-card">
+          <div class="card-intro">
+            <h2><i class="fas fa-camera"></i> Crop Leaf Photo Scanner</h2>
+            <p>Upload a clear close-up picture of the affected leaf showing visible spots, mildew, or lesions</p>
+          </div>
+
+          <!-- Drag & Drop Zone -->
+          <div class="drop-zone" id="dropZone">
+            <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" hidden>
+            
+            <div class="drop-content" id="dropContent">
+              <div class="drop-icon">
+                <i class="fas fa-cloud-arrow-up"></i>
+              </div>
+              <h3>Drag & drop your leaf image here</h3>
+              <p>or <button type="button" class="browse-btn" onclick="document.getElementById('fileInput').click()">Browse Files</button> from your device</p>
+              <div class="drop-hints">
+                <span><i class="fas fa-check"></i> JPG, PNG, WEBP</span>
+                <span><i class="fas fa-check"></i> Max 10 MB</span>
+                <span><i class="fas fa-check"></i> Close-up leaf view</span>
+              </div>
+            </div>
+
+            <!-- Image Preview Box -->
+            <div class="preview-box" id="previewBox" style="display:none;">
+              <div class="preview-img-wrapper">
+                <img id="previewImage" alt="Leaf preview">
+                <button type="button" class="remove-btn" id="removeImgBtn" title="Remove photo">
+                  <i class="fas fa-times"></i>
+                </button>
+              </div>
+              <div class="file-details">
+                <span class="file-name" id="fileName">image.jpg</span>
+                <span class="file-size" id="fileSize">1.2 MB</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sample Leaf Templates for Quick Testing -->
+          <div class="sample-section">
+            <span class="sample-label"><i class="fas fa-flask"></i> Or test with quick demo sample leaves:</span>
+            <div class="sample-chips">
+              <button type="button" class="sample-chip" data-sample="tomato">
+                <i class="fas fa-seedling"></i> Tomato Leaf (Blight)
+              </button>
+              <button type="button" class="sample-chip" data-sample="rice">
+                <i class="fas fa-wheat-awn"></i> Rice Leaf (Blast)
+              </button>
+              <button type="button" class="sample-chip" data-sample="potato">
+                <i class="fas fa-circle-dot"></i> Potato Leaf (Late Blight)
+              </button>
+              <button type="button" class="sample-chip" data-sample="cotton">
+                <i class="fas fa-cloud"></i> Cotton Leaf (Bacterial)
+              </button>
+            </div>
+          </div>
+
+          <!-- Action Button -->
+          <div class="upload-actions">
+            <button type="button" class="diagnose-btn" id="diagnoseBtn" disabled>
+              <i class="fas fa-wand-magic-sparkles"></i> Run AI Disease Diagnosis
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- AI Analyzing Animation Section -->
+      <section class="analysis-loader" id="analysisLoader" style="display:none;">
+        <div class="loader-card">
+          <div class="scanner-container">
+            <div class="scan-target">
+              <img id="scanningImg" src="" alt="Scanning leaf">
+              <div class="scanner-line"></div>
+              <div class="scan-grid"></div>
+            </div>
+          </div>
+          <div class="loader-text">
+            <h3>Analyzing Plant Pathology...</h3>
+            <p id="analysisStep">Scanning leaf epidermal tissue patterns</p>
+            <div class="progress-bar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Diagnostic Results Dashboard -->
+      <section class="result-dashboard" id="resultDashboard" style="display:none;">
+        
+        <!-- Header Banner -->
+        <div class="result-header">
+          <div class="header-status">
+            <span class="status-badge" id="statusBadge"><i class="fas fa-check-circle"></i> Diagnosis Complete</span>
+            <span class="timestamp" id="diagTime"><i class="fas fa-clock"></i> Just now</span>
+          </div>
+          <button class="new-scan-btn" id="newScanBtn">
+            <i class="fas fa-redo"></i> Scan Another Leaf
+          </button>
+        </div>
+
+        <!-- Primary Disease Diagnosis Card -->
+        <div class="diagnosis-summary-card">
+          <div class="diag-left">
+            <div class="crop-badge" id="cropName"><i class="fas fa-leaf"></i> Tomato (Solanum lycopersicum)</div>
+            <h2 class="disease-title" id="diseaseName">Early Blight (Alternaria solani)</h2>
+            <div class="severity-pill" id="severityPill"><i class="fas fa-triangle-exclamation"></i> Moderate Severity</div>
+          </div>
+          <div class="diag-right">
+            <div class="confidence-circle">
+              <svg viewBox="0 0 36 36" class="conf-svg">
+                <path class="conf-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                <path class="conf-bar" id="confBar" stroke-dasharray="94.6, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+              </svg>
+              <div class="conf-inner">
+                <span class="conf-value" id="confValue">94.6%</span>
+                <span class="conf-label">Confidence</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detailed Breakdown Grid -->
+        <div class="details-grid">
+
+          <!-- Symptoms Observed -->
+          <div class="detail-card symptoms-card">
+            <div class="card-title">
+              <div class="icon-bubble red"><i class="fas fa-virus"></i></div>
+              <h3>Identified Symptoms</h3>
+            </div>
+            <ul class="symptom-list" id="symptomsList">
+              <!-- Rendered via JS -->
+            </ul>
+          </div>
+
+          <!-- Recommended Treatment -->
+          <div class="detail-card treatment-card">
+            <div class="card-title">
+              <div class="icon-bubble blue"><i class="fas fa-prescription-bottle-medical"></i></div>
+              <h3>Chemical Treatment Plan</h3>
+            </div>
+            <ul class="treatment-list" id="treatmentList">
+              <!-- Rendered via JS -->
+            </ul>
+          </div>
+
+          <!-- Organic Alternatives -->
+          <div class="detail-card organic-card">
+            <div class="card-title">
+              <div class="icon-bubble green"><i class="fas fa-leaf"></i></div>
+              <h3>Organic & Bio-Control Remedies</h3>
+            </div>
+            <ul class="organic-list" id="organicList">
+              <!-- Rendered via JS -->
+            </ul>
+          </div>
+
+          <!-- Preventive Measures -->
+          <div class="detail-card prevention-card">
+            <div class="card-title">
+              <div class="icon-bubble purple"><i class="fas fa-shield-halved"></i></div>
+              <h3>Preventive Agronomic Measures</h3>
+            </div>
+            <ul class="prevention-list" id="preventionList">
+              <!-- Rendered via JS -->
+            </ul>
+          </div>
+
+        </div>
+
+        <!-- Agronomist Expert Advice Note -->
+        <div class="expert-advisory" id="expertAdvisory">
+          <div class="advisory-icon"><i class="fas fa-user-doctor"></i></div>
+          <div class="advisory-content">
+            <h4>Certified Agronomist Advisory Note</h4>
+            <p id="advisoryText">Apply fungicide during the morning hours when wind speed is low. Remove heavily blighted leaves away from the plot to prevent reinfection.</p>
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="dd-footer">
+    <div class="footer-container">
+      <p>&copy; 2026 AgriVanta Smart Agriculture Platform. Diagnostic models are intended for agricultural advisory guidance.</p>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/disease-detection.js"></script>
+</body>
+</html>

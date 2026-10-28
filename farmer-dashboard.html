@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmer Command Dashboard — AgriVanta Precision AgriTech</title>
+  
+  <meta name="description" content="Comprehensive real-time farm command center for smart agriculture. Monitor soil telemetry, crop health, weather forecasts, and market orders.">
+  <meta name="keywords" content="Farmer dashboard, AgriTech command center, precision agriculture, crop health, smart irrigation, telemetry">
+  <meta name="author" content="AgriVanta Technologies">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/farmer-dashboard.css">
+</head>
+<body>
+
+  <!-- Top App Navigation -->
+  <header class="dash-topbar">
+    <div class="dash-topbar-left">
+      <a href="index.html" class="dash-brand">
+        <div class="dash-brand-icon"><i class="fa-solid fa-seedling"></i></div>
+        <span class="dash-brand-name">Agri<strong>Vanta</strong></span>
+      </a>
+      <span class="dash-env-badge"><i class="fa-solid fa-satellite-dish"></i> Live Telemetry Active</span>
+    </div>
+
+    <div class="dash-topbar-right">
+      <!-- Quick tools link -->
+      <a href="crop-recommendation.html" class="dash-quick-link" title="AI Crop Advisor">
+        <i class="fa-solid fa-wheat-awn"></i> <span>AI Advisor</span>
+      </a>
+      <a href="disease-detection.html" class="dash-quick-link" title="AI Disease Lab">
+        <i class="fa-solid fa-microscope"></i> <span>Disease Lab</span>
+      </a>
+      <a href="farm-finance.html" class="dash-quick-link" title="Farm Finance & Expense Tracker">
+        <i class="fa-solid fa-wallet"></i> <span>Finance</span>
+      </a>
+      <a href="index.html#marketplace" class="dash-quick-link" title="AgriMarketplace">
+        <i class="fa-solid fa-cart-shopping"></i> <span>Market</span>
+      </a>
+
+      <!-- Notification pill -->
+      <div class="dash-notif-pill" title="Active alerts">
+        <i class="fa-solid fa-bell"></i>
+        <span class="notif-dot"></span>
+      </div>
+
+      <!-- Farmer Profile -->
+      <div class="dash-user-pill" id="dashUserPill">
+        <div class="user-avatar"><i class="fa-solid fa-user"></i></div>
+        <div class="user-info">
+          <strong id="dashFarmerName">Ramesh Kumar</strong>
+          <small id="dashFarmLocation">Warangal, Telangana</small>
+        </div>
+        <button type="button" class="logout-icon-btn" id="dashLogoutBtn" title="Logout">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Dashboard Layout -->
+  <div class="dash-container">
+
+    <!-- Hero / Welcome Greeting Strip -->
+    <div class="dash-hero-banner">
+      <div class="dhb-content">
+        <div class="dhb-tag"><i class="fa-solid fa-shield-halved"></i> Field Station: Zone A & B</div>
+        <h1>Good afternoon, <span id="welcomeFarmer">Ramesh</span> 🌾</h1>
+        <p>Your 12-acre farm telemetry is performing at <strong>98.4% efficiency</strong>. Soil moisture is optimal for Paddy tillering. Zero pest alerts in the last 24 hours.</p>
+      </div>
+      <div class="dhb-actions">
+        <button type="button" class="btn btn-light" onclick="window.location.href='farm-finance.html'">
+          <i class="fa-solid fa-wallet"></i> Farm Finance Ledger
+        </button>
+        <button type="button" class="btn btn-outline-light" id="triggerIrrigationBtn">
+          <i class="fa-solid fa-droplet"></i> Drip Pulse
+        </button>
+        <button type="button" class="btn btn-outline-light" onclick="window.location.href='disease-detection.html'">
+          <i class="fa-solid fa-camera"></i> Scan Leaf
+        </button>
+      </div>
+    </div>
+
+    <!-- 4 High-Impact KPI Metric Cards -->
+    <div class="dash-kpi-grid">
+      <!-- KPI 1: Soil Moisture -->
+      <div class="kpi-card" style="--accent: #2d6a4f;">
+        <div class="kpi-header">
+          <span class="kpi-title">Average Soil Moisture</span>
+          <div class="kpi-icon"><i class="fa-solid fa-water"></i></div>
+        </div>
+        <div class="kpi-main">
+          <strong class="kpi-val" id="soilMoistVal">68.5%</strong>
+          <span class="kpi-badge good"><i class="fa-solid fa-arrow-up"></i> +4.2%</span>
+        </div>
+        <div class="kpi-bar-track">
+          <div class="kpi-bar-fill" style="width: 68.5%; background: #2d6a4f;"></div>
+        </div>
+        <div class="kpi-footer">
+          <small>Target: 60% – 75% for Paddy</small>
+          <span class="status-live-dot">Normal</span>
+        </div>
+      </div>
+
+      <!-- KPI 2: Live Temperature -->
+      <div class="kpi-card" style="--accent: #d97706;">
+        <div class="kpi-header">
+          <span class="kpi-title">Canopy Temperature</span>
+          <div class="kpi-icon"><i class="fa-solid fa-temperature-half"></i></div>
+        </div>
+        <div class="kpi-main">
+          <strong class="kpi-val" id="canopyTempVal">28.4°C</strong>
+          <span class="kpi-badge neutral">Stable</span>
+        </div>
+        <div class="kpi-bar-track">
+          <div class="kpi-bar-fill" style="width: 58%; background: #d97706;"></div>
+        </div>
+        <div class="kpi-footer">
+          <small>Humidity: 62% • Dew: 16°C</small>
+          <span class="status-live-dot">Live IoT</span>
+        </div>
+      </div>
+
+      <!-- KPI 3: Crop Health Index -->
+      <div class="kpi-card" style="--accent: #16a34a;">
+        <div class="kpi-header">
+          <span class="kpi-title">NDVI Crop Vigor Index</span>
+          <div class="kpi-icon"><i class="fa-solid fa-seedling"></i></div>
+        </div>
+        <div class="kpi-main">
+          <strong class="kpi-val">0.82</strong>
+          <span class="kpi-badge good"><i class="fa-solid fa-arrow-up"></i> High Vigor</span>
+        </div>
+        <div class="kpi-bar-track">
+          <div class="kpi-bar-fill" style="width: 82%; background: #16a34a;"></div>
+        </div>
+        <div class="kpi-footer">
+          <small>Chlorophyll rating: Excellent</small>
+          <span class="status-live-dot">Satellite</span>
+        </div>
+      </div>
+
+      <!-- KPI 4: Water Conserved -->
+      <div class="kpi-card" style="--accent: #0284c7;">
+        <div class="kpi-header">
+          <span class="kpi-title">Water Conserved (MTD)</span>
+          <div class="kpi-icon"><i class="fa-solid fa-droplet-slash"></i></div>
+        </div>
+        <div class="kpi-main">
+          <strong class="kpi-val">42,800 L</strong>
+          <span class="kpi-badge good"><i class="fa-solid fa-leaf"></i> 38% Saved</span>
+        </div>
+        <div class="kpi-bar-track">
+          <div class="kpi-bar-fill" style="width: 76%; background: #0284c7;"></div>
+        </div>
+        <div class="kpi-footer">
+          <small>Smart solenoid scheduling</small>
+          <span class="status-live-dot">Auto-valve</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Two-Column Analytics Layout -->
+    <div class="dash-main-grid">
+
+      <!-- LEFT COLUMN (Telemetry, Crops, Field Sensors) -->
+      <div class="dash-left-col">
+
+        <!-- Active Crop Plots Section -->
+        <div class="dash-panel">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <i class="fa-solid fa-map-location-dot"></i>
+              <h3>Active Cultivation Plots</h3>
+            </div>
+            <button type="button" class="panel-btn" onclick="window.location.href='crop-recommendation.html'">
+              <i class="fa-solid fa-plus"></i> Recommend New Crop
+            </button>
+          </div>
+
+          <div class="plots-grid">
+            <!-- Plot 1 -->
+            <div class="plot-card">
+              <div class="plot-thumb">
+                <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=400&q=80" alt="Paddy Rice">
+                <span class="plot-status-tag healthy">Healthy</span>
+              </div>
+              <div class="plot-body">
+                <div class="plot-meta">
+                  <span class="plot-id">Plot A-1 (6.5 Acres)</span>
+                  <span class="plot-stage">Tillering Stage (Day 48)</span>
+                </div>
+                <h4>Basmati Hybrid Paddy</h4>
+                <div class="plot-progress-row">
+                  <div class="progress-bar">
+                    <div class="progress-fill" style="width: 42%;"></div>
+                  </div>
+                  <small>42% of 120-Day Cycle</small>
+                </div>
+                <div class="plot-quick-stats">
+                  <div><small>Irrigation</small> <strong>AWD Pulse</strong></div>
+                  <div><small>Next Dose</small> <strong>Urea 40 kg</strong></div>
+                  <div><small>Yield Est.</small> <strong>54 Q/ha</strong></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Plot 2 -->
+            <div class="plot-card">
+              <div class="plot-thumb">
+                <img src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=400&q=80" alt="Roma Tomato">
+                <span class="plot-status-tag healthy">Healthy</span>
+              </div>
+              <div class="plot-body">
+                <div class="plot-meta">
+                  <span class="plot-id">Plot B-2 (3.5 Acres)</span>
+                  <span class="plot-stage">Flowering & Fruit Set (Day 40)</span>
+                </div>
+                <h4>F1 Hybrid Roma Tomato</h4>
+                <div class="plot-progress-row">
+                  <div class="progress-bar">
+                    <div class="progress-fill" style="width: 55%;"></div>
+                  </div>
+                  <small>55% of 80-Day Cycle</small>
+                </div>
+                <div class="plot-quick-stats">
+                  <div><small>Irrigation</small> <strong>Drip Line 2L/h</strong></div>
+                  <div><small>Next Dose</small> <strong>19:19:19 NPK</strong></div>
+                  <div><small>Yield Est.</small> <strong>420 Q/ha</strong></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Plot 3 -->
+            <div class="plot-card">
+              <div class="plot-thumb">
+                <img src="https://images.unsplash.com/photo-1605000797499-95a51c5269ae?auto=format&fit=crop&w=400&q=80" alt="Cotton">
+                <span class="plot-status-tag monitoring">Scouting Due</span>
+              </div>
+              <div class="plot-body">
+                <div class="plot-meta">
+                  <span class="plot-id">Plot C-3 (2.0 Acres)</span>
+                  <span class="plot-stage">Square Formation (Day 60)</span>
+                </div>
+                <h4>BT Hybrid Cotton</h4>
+                <div class="plot-progress-row">
+                  <div class="progress-bar">
+                    <div class="progress-fill" style="width: 35%;"></div>
+                  </div>
+                  <small>35% of 165-Day Cycle</small>
+                </div>
+                <div class="plot-quick-stats">
+                  <div><small>Irrigation</small> <strong>Furrow Ridge</strong></div>
+                  <div><small>Scout For</small> <strong>Jassids / Aphids</strong></div>
+                  <div><small>Yield Est.</small> <strong>22 Q/ha</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- IoT Sensor Telemetry Stream -->
+        <div class="dash-panel">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <i class="fa-solid fa-microchip"></i>
+              <h3>Sub-Surface Sensor Telemetry Nodes</h3>
+            </div>
+            <span class="live-pulse-badge"><span class="pulse-dot"></span> 4 Probes Transmitting</span>
+          </div>
+
+          <div class="sensors-table-wrap">
+            <table class="sensors-table">
+              <thead>
+                <tr>
+                  <th>Probe Node</th>
+                  <th>Depth</th>
+                  <th>Moisture</th>
+                  <th>EC / Salinity</th>
+                  <th>Soil Temp</th>
+                  <th>Battery</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong><i class="fa-solid fa-tower-broadcast"></i> Node A1-North</strong></td>
+                  <td>15 cm (Rootzone)</td>
+                  <td><span class="val-pill good">69.2%</span></td>
+                  <td>1.2 dS/m (Good)</td>
+                  <td>23.8°C</td>
+                  <td><i class="fa-solid fa-battery-full text-green"></i> 94%</td>
+                  <td><span class="status-chip active">Online</span></td>
+                </tr>
+                <tr>
+                  <td><strong><i class="fa-solid fa-tower-broadcast"></i> Node A2-South</strong></td>
+                  <td>30 cm (Deep)</td>
+                  <td><span class="val-pill good">72.4%</span></td>
+                  <td>1.4 dS/m (Good)</td>
+                  <td>22.5°C</td>
+                  <td><i class="fa-solid fa-battery-three-quarters text-green"></i> 88%</td>
+                  <td><span class="status-chip active">Online</span></td>
+                </tr>
+                <tr>
+                  <td><strong><i class="fa-solid fa-tower-broadcast"></i> Node B1-Tomato</strong></td>
+                  <td>15 cm (Drip bed)</td>
+                  <td><span class="val-pill good">64.1%</span></td>
+                  <td>0.9 dS/m (Good)</td>
+                  <td>25.1°C</td>
+                  <td><i class="fa-solid fa-battery-full text-green"></i> 99%</td>
+                  <td><span class="status-chip active">Online</span></td>
+                </tr>
+                <tr>
+                  <td><strong><i class="fa-solid fa-tower-broadcast"></i> Node C1-Cotton</strong></td>
+                  <td>45 cm (Sub-base)</td>
+                  <td><span class="val-pill warning">58.0%</span></td>
+                  <td>1.8 dS/m (Moderate)</td>
+                  <td>24.2°C</td>
+                  <td><i class="fa-solid fa-battery-half text-amber"></i> 72%</td>
+                  <td><span class="status-chip active">Online</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT COLUMN (Smart Weather, AI Advisor, Orders) -->
+      <div class="dash-right-col">
+
+        <!-- Hyper-Local Weather Card -->
+        <div class="dash-panel weather-summary-panel">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <i class="fa-solid fa-cloud-sun"></i>
+              <h3>Hyper-Local Weather Forecast</h3>
+            </div>
+            <span class="weather-loc-tag" id="dashWeatherCity"><i class="fa-solid fa-location-dot"></i> Warangal</span>
+          </div>
+
+          <div class="weather-main-view">
+            <div class="wm-left">
+              <div class="wm-temp-big">28°<span>C</span></div>
+              <div class="wm-condition">Scattered Clouds & Warm Breeze</div>
+              <small class="wm-feels">Feels like 30°C • Humidity 62%</small>
+            </div>
+            <div class="wm-icon-wrap">
+              <i class="fa-solid fa-cloud-sun text-gold"></i>
+            </div>
+          </div>
+
+          <div class="weather-advisory-box">
+            <i class="fa-solid fa-bullhorn"></i>
+            <div>
+              <strong>Agronomic Irrigation Advisory</strong>
+              <p>Ideal irrigation window is <strong>5:30 AM – 7:30 AM</strong> tomorrow. Light passing shower (< 2mm) possible on Thursday. Postpone foliar pesticide sprays until Friday.</p>
+            </div>
+          </div>
+
+          <!-- 4-Day Mini Forecast Strip -->
+          <div class="mini-forecast-strip">
+            <div class="mf-day">
+              <span>Today</span>
+              <i class="fa-solid fa-sun text-gold"></i>
+              <strong>28°C</strong>
+            </div>
+            <div class="mf-day">
+              <span>Tomorrow</span>
+              <i class="fa-solid fa-cloud-sun text-gold"></i>
+              <strong>27°C</strong>
+            </div>
+            <div class="mf-day">
+              <span>Thu</span>
+              <i class="fa-solid fa-cloud-rain text-blue"></i>
+              <strong>25°C</strong>
+            </div>
+            <div class="mf-day">
+              <span>Fri</span>
+              <i class="fa-solid fa-sun text-gold"></i>
+              <strong>29°C</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI Assistant Direct Launcher -->
+        <div class="dash-panel ai-copilot-panel">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <i class="fa-solid fa-robot"></i>
+              <h3>AgriVanta AI Agronomist Desk</h3>
+            </div>
+          </div>
+          <p class="ai-desc">Ask your 24/7 AI agronomist any question in <strong>English</strong>, <strong>తెలుగు</strong>, or <strong>हिंदी</strong>.</p>
+          
+          <div class="ai-quick-prompts">
+            <button type="button" class="prompt-chip" onclick="window.location.href='index.html#chatModal'">
+              <i class="fa-solid fa-sparkles"></i> When to irrigate paddy?
+            </button>
+            <button type="button" class="prompt-chip" onclick="window.location.href='index.html#chatModal'">
+              <i class="fa-solid fa-sparkles"></i> Tomato fertilizer dosage
+            </button>
+            <button type="button" class="prompt-chip" onclick="window.location.href='index.html#chatModal'">
+              <i class="fa-solid fa-sparkles"></i> Cotton pest organic spray
+            </button>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-block" onclick="window.location.href='index.html#chatModal'">
+            <i class="fa-solid fa-comment-dots"></i> Open AI Farming Chatbot
+          </button>
+        </div>
+
+        <!-- Farm Finance & Cash Flow Preview Card -->
+        <div class="dash-panel" style="border-left: 4px solid var(--agri-primary);">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <i class="fa-solid fa-coins" style="color: var(--agri-primary);"></i>
+              <h3>Farm Finance & Cash Flow</h3>
+            </div>
+            <a href="farm-finance.html" class="panel-link">Open Full Ledger <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px;">
+            <div style="background: #fef2f2; border: 1px solid #fee2e2; border-radius: var(--radius-sm); padding: 12px;">
+              <small style="color: #991b1b; font-weight: 600; display: block;">Recorded Expenses</small>
+              <strong style="font-size: 1.2rem; color: #b91c1c;">₹68,900</strong>
+              <div style="font-size: 0.72rem; color: #991b1b; margin-top: 2px;">Seeds, Fertilizer, Labour</div>
+            </div>
+            <div style="background: #ecfdf5; border: 1px solid #d1fae5; border-radius: var(--radius-sm); padding: 12px;">
+              <small style="color: #065f46; font-weight: 600; display: block;">Realized Revenue</small>
+              <strong style="font-size: 1.2rem; color: #047857;">₹1,11,500</strong>
+              <div style="font-size: 0.72rem; color: #065f46; margin-top: 2px;">Tomato Sale & Mill Advance</div>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; justify-content: space-between; font-size: 0.82rem; background: #f8faf8; padding: 10px 14px; border-radius: var(--radius-sm); border: 1px solid var(--agri-border);">
+            <span>Net Operating Margin: <strong style="color: #15803d;">+₹42,600 (Profitable)</strong></span>
+            <a href="farm-finance.html" class="btn btn-sm btn-primary" style="padding: 4px 10px; font-size: 0.75rem;">+ Add Expense</a>
+          </div>
+        </div>
+
+        <!-- Marketplace Orders & Inventory -->
+        <div class="dash-panel">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <i class="fa-solid fa-truck-fast"></i>
+              <h3>Recent Mandi & Supply Orders</h3>
+            </div>
+            <a href="index.html#marketplace" class="panel-link">Browse Market</a>
+          </div>
+
+          <div class="recent-orders-list" id="dashOrdersList">
+            <!-- Order 1 -->
+            <div class="recent-order-item">
+              <div class="roi-icon"><i class="fa-solid fa-box"></i></div>
+              <div class="roi-details">
+                <strong>Order #101 • Hybrid Paddy Seeds (2 Bags)</strong>
+                <small>Placed on Oct 11, 2026 • Cash on Delivery</small>
+              </div>
+              <div class="roi-status">
+                <span class="otc-status-badge shipped">In Transit</span>
+                <strong class="roi-amount">₹1,470</strong>
+              </div>
+            </div>
+
+            <!-- Order 2 -->
+            <div class="recent-order-item">
+              <div class="roi-icon"><i class="fa-solid fa-box"></i></div>
+              <div class="roi-details">
+                <strong>Order #102 • Bio-NPK Granules (1 Bag)</strong>
+                <small>Placed on Oct 8, 2026 • Delivered</small>
+              </div>
+              <div class="roi-status">
+                <span class="otc-status-badge delivered">Delivered</span>
+                <strong class="roi-amount">₹1,250</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="js/api.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Synchronize with logged in user
+      const user = window.AgriAPI?.getUser();
+      if (user) {
+        document.getElementById('dashFarmerName').textContent = user.name || 'Farmer';
+        document.getElementById('welcomeFarmer').textContent = (user.name || 'Farmer').split(' ')[0];
+        if (user.location) {
+          document.getElementById('dashFarmLocation').textContent = user.location;
+        }
+      }
+
+      // Logout handler
+      document.getElementById('dashLogoutBtn')?.addEventListener('click', () => {
+        if (confirm('Do you want to log out of your AgriVanta command session?')) {
+          window.AgriAPI?.logout();
+          window.location.href = 'index.html';
+        }
+      });
+
+      // Interactive irrigation trigger
+      document.getElementById('triggerIrrigationBtn')?.addEventListener('click', function() {
+        const btn = this;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Actuating Solenoid Valves…';
+        btn.disabled = true;
+
+        setTimeout(() => {
+          btn.innerHTML = '<i class="fa-solid fa-circle-check"></i> Pulse Sent: 350L Water Dispatched';
+          btn.style.background = '#15803d';
+          btn.style.color = '#fff';
+
+          setTimeout(() => {
+            btn.innerHTML = '<i class="fa-solid fa-droplet"></i> Run Drip Irrigation Pulse';
+            btn.style.background = '';
+            btn.style.color = '';
+            btn.disabled = false;
+          }, 3500);
+        }, 1200);
+      });
+    });
+  </script>
+</body>
+</html>

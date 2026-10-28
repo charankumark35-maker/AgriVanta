@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farm Finance & Expense Tracker — AgriVanta Smart AgriTech</title>
+  
+  <meta name="description" content="Precision farm accounting, seasonal expense tracking, crop profitability, cash flow monitoring and budget controls for AgriVanta farmers.">
+  <meta name="keywords" content="Farm expense tracker, farm finance, crop profitability, agriculture accounting, farm budget, crop margin, AgriTech finance">
+  <meta name="author" content="AgriVanta Technologies">
+
+  <!-- Web Fonts & Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Core Theme & Farm Finance CSS -->
+  <link rel="stylesheet" href="css/farm-finance.css">
+</head>
+<body>
+
+  <!-- ─── Topbar Navigation ──────────────────────────────────────── -->
+  <header class="finance-topbar">
+    <div class="topbar-left">
+      <a href="index.html" class="topbar-brand">
+        <div class="brand-icon-box"><i class="fa-solid fa-seedling"></i></div>
+        <span class="brand-name">Agri<strong>Vanta</strong></span>
+      </a>
+      <span class="module-badge">
+        <i class="fa-solid fa-wallet"></i> Farm Finance Hub
+      </span>
+    </div>
+
+    <div class="topbar-right">
+      <a href="farmer-dashboard.html" class="nav-shortcut" title="Farmer Dashboard">
+        <i class="fa-solid fa-gauge-high"></i> <span>Dashboard</span>
+      </a>
+      <a href="crop-recommendation.html" class="nav-shortcut" title="AI Crop Advisor">
+        <i class="fa-solid fa-wheat-awn"></i> <span>AI Advisor</span>
+      </a>
+      <a href="disease-detection.html" class="nav-shortcut" title="AI Disease Lab">
+        <i class="fa-solid fa-microscope"></i> <span>Disease Lab</span>
+      </a>
+      <a href="index.html#marketplace" class="nav-shortcut" title="AgriMarketplace">
+        <i class="fa-solid fa-cart-shopping"></i> <span>Market</span>
+      </a>
+
+      <!-- User Badge -->
+      <div class="user-badge" id="topbarUserBadge">
+        <div class="user-avatar-circle"><i class="fa-solid fa-user"></i></div>
+        <span id="topbarUserName" style="font-weight: 600; color: var(--agri-primary-dark);">Ramesh Kumar</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ─── Main Application Container ─────────────────────────────── -->
+  <main class="finance-container">
+
+    <!-- Page Title & Header Actions -->
+    <div class="page-header-row">
+      <div class="header-title-wrap">
+        <h1><i class="fa-solid fa-coins" style="color: var(--agri-primary);"></i> Farm Finance & Expense Tracker</h1>
+        <p>Real-time agronomic cost accounting, field margins, cash flow tracking, and seasonal budget controls.</p>
+      </div>
+
+      <div class="header-cta-group">
+        <button type="button" class="btn btn-expense" onclick="window.FarmFinance.openExpenseModal()">
+          <i class="fa-solid fa-minus-circle"></i> Add Expense
+        </button>
+        <button type="button" class="btn btn-income" onclick="window.FarmFinance.openIncomeModal()">
+          <i class="fa-solid fa-plus-circle"></i> Record Income
+        </button>
+        <button type="button" class="btn btn-secondary" onclick="window.FarmFinance.openBudgetModal()">
+          <i class="fa-solid fa-bullseye"></i> Set Budget
+        </button>
+        <button type="button" class="btn btn-secondary" onclick="window.FarmFinance.exportTransactionsCSV()" title="Download CSV ledger">
+          <i class="fa-solid fa-file-arrow-down"></i> Export CSV
+        </button>
+      </div>
+    </div>
+
+    <!-- Global Date Range Filter Toolbar -->
+    <div class="filter-toolbar-card">
+      <div class="filter-pills-group">
+        <span class="filter-pill-label"><i class="fa-solid fa-calendar-days"></i> Accounting Period:</span>
+        <button type="button" class="filter-pill active" data-period="this_month">This Month</button>
+        <button type="button" class="filter-pill" data-period="last_month">Last Month</button>
+        <button type="button" class="filter-pill" data-period="this_season">This Season (Kharif)</button>
+        <button type="button" class="filter-pill" data-period="this_year">This Year</button>
+        <button type="button" class="filter-pill" data-period="custom">Custom Range</button>
+
+        <div class="custom-range-inputs" id="customDateInputs" style="display: none;">
+          <input type="date" id="customStartDateInput" aria-label="Start date">
+          <span style="font-size: 0.8rem; color: var(--agri-text-muted);">to</span>
+          <input type="date" id="customEndDateInput" aria-label="End date">
+        </div>
+      </div>
+
+      <div class="filter-toolbar-actions">
+        <span style="font-size: 0.82rem; color: var(--agri-text-muted);">Currency: <strong>INR (₹)</strong></span>
+      </div>
+    </div>
+
+    <!-- ─── 4 Summary Metric Cards ──────────────────────────────── -->
+    <div class="financial-kpi-grid">
+      <!-- KPI 1: Total Expenses -->
+      <div class="finance-kpi-card" style="--kpi-accent: #dc2626; --kpi-bg: #fef2f2;">
+        <div class="kpi-top-row">
+          <span class="kpi-title-text">Total Recorded Expenses</span>
+          <div class="kpi-icon-bubble"><i class="fa-solid fa-arrow-trend-down"></i></div>
+        </div>
+        <div class="kpi-amount-val" id="kpiTotalExpenses" style="color: #b91c1c;">₹0</div>
+        <div class="kpi-sub-meta">
+          <span id="kpiExpenseMeta">0 recorded expenses</span>
+          <span class="kpi-badge loss"><i class="fa-solid fa-arrow-up"></i> Outflow</span>
+        </div>
+      </div>
+
+      <!-- KPI 2: Total Farm Income -->
+      <div class="finance-kpi-card" style="--kpi-accent: #15803d; --kpi-bg: #ecfdf5;">
+        <div class="kpi-top-row">
+          <span class="kpi-title-text">Total Realized Revenue</span>
+          <div class="kpi-icon-bubble"><i class="fa-solid fa-arrow-trend-up"></i></div>
+        </div>
+        <div class="kpi-amount-val" id="kpiTotalIncome" style="color: #15803d;">₹0</div>
+        <div class="kpi-sub-meta">
+          <span id="kpiIncomeMeta">0 received entries</span>
+          <span class="kpi-badge profit"><i class="fa-solid fa-arrow-down"></i> Inflow</span>
+        </div>
+      </div>
+
+      <!-- KPI 3: Net Profit / Loss -->
+      <div class="finance-kpi-card" style="--kpi-accent: #0284c7; --kpi-bg: #f0f9ff;">
+        <div class="kpi-top-row">
+          <span class="kpi-title-text">Net Farm Operating Margin</span>
+          <div class="kpi-icon-bubble"><i class="fa-solid fa-scale-balanced"></i></div>
+        </div>
+        <div class="kpi-amount-val" id="kpiNetProfit">₹0</div>
+        <div class="kpi-sub-meta">
+          <span>Income minus Expenses</span>
+          <span class="kpi-badge profit" id="kpiNetProfitBadge"><i class="fa-solid fa-arrow-up"></i> Profitable</span>
+        </div>
+      </div>
+
+      <!-- KPI 4: Monthly Spending -->
+      <div class="finance-kpi-card" style="--kpi-accent: #d97706; --kpi-bg: #fef3c7;">
+        <div class="kpi-top-row">
+          <span class="kpi-title-text">Monthly Farm Burn</span>
+          <div class="kpi-icon-bubble"><i class="fa-solid fa-calendar-day"></i></div>
+        </div>
+        <div class="kpi-amount-val" id="kpiMonthlySpending">₹0</div>
+        <div class="kpi-sub-meta">
+          <span>Current Calendar Month</span>
+          <span class="kpi-badge neutral">MTD Actual</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── Dynamic Budget Warning Banners ──────────────────────── -->
+    <div class="budget-alerts-container" id="budgetAlertsContainer"></div>
+
+    <!-- ─── Analytics & Charts Section ──────────────────────────── -->
+    <div class="analytics-section-grid">
+      <!-- Left Chart: Monthly Revenue vs Expenses -->
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <h3><i class="fa-solid fa-chart-column" style="color: var(--agri-primary);"></i> Monthly Cash Flow (Income vs Expenses)</h3>
+          <span style="font-size: 0.8rem; color: var(--agri-text-muted);">Last 6 Months</span>
+        </div>
+        <div class="chart-body-wrap">
+          <canvas id="incomeExpenseChartCanvas"></canvas>
+        </div>
+      </div>
+
+      <!-- Right Chart: Category Breakdown & Dynamic Insights -->
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <h3><i class="fa-solid fa-chart-pie" style="color: var(--agri-primary);"></i> Expense Breakdown</h3>
+          <span style="font-size: 0.8rem; color: var(--agri-text-muted);">By Category</span>
+        </div>
+        <div class="chart-body-wrap" style="min-height: 180px; max-height: 200px;">
+          <canvas id="categoryBreakdownChartCanvas"></canvas>
+        </div>
+
+        <!-- Dynamic Insights Feed -->
+        <div class="insights-list" id="financeInsightsContainer"></div>
+      </div>
+    </div>
+
+    <!-- ─── Crop Profitability & Budget Row ─────────────────────── -->
+    <div class="crop-budget-grid">
+      <!-- Crop-Wise Financial Analysis -->
+      <div class="table-panel">
+        <div class="panel-header-row">
+          <h3><i class="fa-solid fa-wheat-awn" style="color: var(--agri-primary);"></i> Crop Profitability Analysis</h3>
+          <span style="font-size: 0.82rem; color: var(--agri-text-muted);">Allocated Crop Revenue & Expenses</span>
+        </div>
+
+        <div style="overflow-x: auto;">
+          <table class="crop-profit-table">
+            <thead>
+              <tr>
+                <th>Crop Plot</th>
+                <th>Expenses</th>
+                <th>Revenue</th>
+                <th>Net Margin</th>
+                <th style="text-align: right;">Status</th>
+              </tr>
+            </thead>
+            <tbody id="cropProfitTbody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Farm Budgets & Limits -->
+      <div class="table-panel">
+        <div class="panel-header-row">
+          <h3><i class="fa-solid fa-bullseye" style="color: var(--agri-primary);"></i> Budget Planning & Limits</h3>
+          <button type="button" class="btn btn-sm btn-primary" onclick="window.FarmFinance.openBudgetModal()">
+            <i class="fa-solid fa-plus"></i> Set Budget
+          </button>
+        </div>
+
+        <div class="budgets-list-wrap" id="budgetsContainer">
+          <!-- Dynamically populated budget cards -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── Transaction Management Section ──────────────────────── -->
+    <div class="transactions-section">
+      <div class="tx-header-toolbar">
+        <div>
+          <h3 style="font-size: 1.2rem; font-weight: 700; color: var(--agri-primary-dark); display: flex; align-items: center; gap: 8px;">
+            <i class="fa-solid fa-list-check" style="color: var(--agri-primary);"></i> Financial Ledger & Transactions
+          </h3>
+          <small style="color: var(--agri-text-muted);" id="txTotalCount">Loading records…</small>
+        </div>
+
+        <div class="tx-search-filter-row">
+          <!-- Search input -->
+          <div class="tx-search-input-wrap">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="txSearchInput" class="tx-search-input" placeholder="Search by title, crop, vendor or notes…">
+          </div>
+
+          <!-- Type filter -->
+          <select id="txTypeFilter" class="tx-select-filter" aria-label="Filter by transaction type">
+            <option value="all">All Types</option>
+            <option value="expense">Expenses Only</option>
+            <option value="income">Income Only</option>
+          </select>
+
+          <!-- Category filter -->
+          <select id="txCategoryFilter" class="tx-select-filter" aria-label="Filter by expense category">
+            <option value="all">All Categories</option>
+            <option value="Seeds & Seedlings">Seeds & Seedlings</option>
+            <option value="Fertilizers">Fertilizers</option>
+            <option value="Pesticides & Protection">Pesticides & Crop Protection</option>
+            <option value="Labour & Wages">Labour & Wages</option>
+            <option value="Irrigation & Water">Irrigation & Water</option>
+            <option value="Fuel & Electricity">Fuel & Electricity</option>
+            <option value="Machinery & Equipment">Machinery & Equipment</option>
+            <option value="Equipment Rental">Equipment Rental</option>
+            <option value="Transport & Logistics">Transport & Logistics</option>
+            <option value="Land Rent & Lease">Land Rent & Lease</option>
+            <option value="Crop Sales">Crop Sales (Income)</option>
+            <option value="Other Expenses">Other Expenses</option>
+          </select>
+
+          <!-- Crop filter -->
+          <select id="txCropFilter" class="tx-select-filter" aria-label="Filter by crop">
+            <option value="all">All Crops</option>
+            <option value="Paddy">Paddy / Rice</option>
+            <option value="Tomato">Tomato</option>
+            <option value="Cotton">Cotton</option>
+            <option value="Wheat">Wheat</option>
+            <option value="Maize">Maize</option>
+            <option value="Chilli">Chilli</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Desktop Transactions Table -->
+      <div class="tx-table-container">
+        <table class="tx-data-table">
+          <thead>
+            <tr>
+              <th data-sort="transaction_date">Date <i class="fa-solid fa-sort"></i></th>
+              <th>Type</th>
+              <th>Description / Category</th>
+              <th>Crop Plot</th>
+              <th>Party / Method</th>
+              <th data-sort="amount" style="text-align: right;">Amount (INR) <i class="fa-solid fa-sort"></i></th>
+              <th style="text-align: right;">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="txTbody">
+            <!-- Dynamically populated -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Mobile Transaction Cards View -->
+      <div class="mobile-tx-cards" id="mobileTxCards">
+        <!-- Dynamically populated for mobile -->
+      </div>
+
+      <!-- Pagination Row -->
+      <div class="pagination-row">
+        <span id="txPageIndicator">Page 1 of 1</span>
+        <div class="pagination-btns">
+          <button type="button" class="page-btn" id="txPrevBtn" disabled><i class="fa-solid fa-chevron-left"></i> Previous</button>
+          <button type="button" class="page-btn" id="txNextBtn">Next <i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ─── MODAL: Add / Edit Expense ──────────────────────────────── -->
+  <div class="modal-overlay" id="expenseModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="expenseModalTitle"><i class="fa-solid fa-minus-circle" style="color: #b91c1c;"></i> Add Farm Expense</h3>
+        <button type="button" class="modal-close-btn" onclick="window.FarmFinance.closeModal('expenseModal')" aria-label="Close modal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="expenseForm">
+        <div class="modal-body">
+          <div class="form-grid">
+            <!-- Title -->
+            <div class="form-group full-width">
+              <label for="expenseTitleInput">Expense Title <span class="req">*</span></label>
+              <input type="text" id="expenseTitleInput" required placeholder="e.g. Urea fertilizer bag or Tractor diesel">
+            </div>
+
+            <!-- Amount -->
+            <div class="form-group">
+              <label for="expenseAmountInput">Amount (₹ INR) <span class="req">*</span></label>
+              <input type="number" id="expenseAmountInput" min="1" step="any" required placeholder="0.00">
+            </div>
+
+            <!-- Category -->
+            <div class="form-group">
+              <label for="expenseCategorySelect">Category <span class="req">*</span></label>
+              <select id="expenseCategorySelect" required>
+                <option value="Seeds & Seedlings">Seeds & Seedlings</option>
+                <option value="Fertilizers">Fertilizers</option>
+                <option value="Pesticides & Protection">Pesticides & Crop Protection</option>
+                <option value="Labour & Wages">Labour & Wages</option>
+                <option value="Irrigation & Water">Irrigation & Water</option>
+                <option value="Fuel & Electricity">Fuel & Electricity</option>
+                <option value="Machinery & Equipment">Machinery & Equipment</option>
+                <option value="Equipment Rental">Equipment Rental</option>
+                <option value="Transport & Logistics">Transport & Logistics</option>
+                <option value="Land Rent & Lease">Land Rent & Lease</option>
+                <option value="Other Expenses">Other Expenses</option>
+              </select>
+            </div>
+
+            <!-- Date -->
+            <div class="form-group">
+              <label for="expenseDateInput">Transaction Date <span class="req">*</span></label>
+              <input type="date" id="expenseDateInput" required>
+            </div>
+
+            <!-- Crop -->
+            <div class="form-group">
+              <label for="expenseCropSelect">Associated Crop</label>
+              <select id="expenseCropSelect">
+                <option value="">-- None / General Farmstead --</option>
+                <option value="Paddy">Paddy / Rice</option>
+                <option value="Tomato">Tomato</option>
+                <option value="Cotton">Cotton</option>
+                <option value="Wheat">Wheat</option>
+                <option value="Maize">Maize</option>
+                <option value="Chilli">Chilli</option>
+              </select>
+            </div>
+
+            <!-- Field -->
+            <div class="form-group">
+              <label for="expenseFieldInput">Farm Plot / Field</label>
+              <input type="text" id="expenseFieldInput" placeholder="e.g. Field A (North)">
+            </div>
+
+            <!-- Quantity & Unit -->
+            <div class="form-group">
+              <label for="expenseQtyInput">Quantity</label>
+              <input type="number" id="expenseQtyInput" step="any" placeholder="e.g. 50">
+            </div>
+            <div class="form-group">
+              <label for="expenseUnitInput">Unit of Measurement</label>
+              <input type="text" id="expenseUnitInput" placeholder="e.g. kg, liters, bags, hours">
+            </div>
+
+            <!-- Vendor & Payment Method -->
+            <div class="form-group">
+              <label for="expenseVendorInput">Vendor / Supplier</label>
+              <input type="text" id="expenseVendorInput" placeholder="e.g. IFFCO Co-op or Kisan Kendra">
+            </div>
+            <div class="form-group">
+              <label for="expensePaymentMethodSelect">Payment Method</label>
+              <select id="expensePaymentMethodSelect">
+                <option value="Cash">Cash</option>
+                <option value="UPI / Online">UPI / PhonePe / GPay</option>
+                <option value="Bank Transfer">Bank Transfer / NEFT</option>
+                <option value="Cheque">Cheque</option>
+                <option value="Credit / Udhaar">Credit / Udhaar</option>
+              </select>
+            </div>
+
+            <!-- Notes -->
+            <div class="form-group full-width">
+              <label for="expenseNotesInput">Agronomic Notes & Memo (Optional)</label>
+              <textarea id="expenseNotesInput" placeholder="Additional details, batch numbers, receipt reference…"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="window.FarmFinance.closeModal('expenseModal')">Cancel</button>
+          <button type="submit" class="btn btn-expense">Save Expense Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ─── MODAL: Add / Edit Income ───────────────────────────────── -->
+  <div class="modal-overlay" id="incomeModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="incomeModalTitle"><i class="fa-solid fa-plus-circle" style="color: #15803d;"></i> Record Farm Revenue</h3>
+        <button type="button" class="modal-close-btn" onclick="window.FarmFinance.closeModal('incomeModal')" aria-label="Close modal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="incomeForm">
+        <div class="modal-body">
+          <div class="form-grid">
+            <!-- Title -->
+            <div class="form-group full-width">
+              <label for="incomeTitleInput">Income Description <span class="req">*</span></label>
+              <input type="text" id="incomeTitleInput" required placeholder="e.g. Tomato mandi sale or Paddy procurement advance">
+            </div>
+
+            <!-- Amount -->
+            <div class="form-group">
+              <label for="incomeAmountInput">Amount Received (₹ INR) <span class="req">*</span></label>
+              <input type="number" id="incomeAmountInput" min="1" step="any" required placeholder="0.00">
+            </div>
+
+            <!-- Date -->
+            <div class="form-group">
+              <label for="incomeDateInput">Income Date <span class="req">*</span></label>
+              <input type="date" id="incomeDateInput" required>
+            </div>
+
+            <!-- Associated Crop -->
+            <div class="form-group">
+              <label for="incomeCropSelect">Associated Crop</label>
+              <select id="incomeCropSelect">
+                <option value="">-- General / Other Produce --</option>
+                <option value="Paddy">Paddy / Rice</option>
+                <option value="Tomato">Tomato</option>
+                <option value="Cotton">Cotton</option>
+                <option value="Wheat">Wheat</option>
+                <option value="Maize">Maize</option>
+                <option value="Chilli">Chilli</option>
+              </select>
+            </div>
+
+            <!-- Field -->
+            <div class="form-group">
+              <label for="incomeFieldInput">Farm Plot / Field</label>
+              <input type="text" id="incomeFieldInput" placeholder="e.g. Field B (South)">
+            </div>
+
+            <!-- Quantity Sold & Unit -->
+            <div class="form-group">
+              <label for="incomeQtyInput">Quantity Sold</label>
+              <input type="number" id="incomeQtyInput" step="any" placeholder="e.g. 150">
+            </div>
+            <div class="form-group">
+              <label for="incomeUnitInput">Unit</label>
+              <input type="text" id="incomeUnitInput" placeholder="e.g. Quintals, Crates, kg">
+            </div>
+
+            <!-- Rate per Unit -->
+            <div class="form-group">
+              <label for="incomeRateInput">Selling Price Per Unit (₹)</label>
+              <input type="number" id="incomeRateInput" step="any" placeholder="e.g. 2100">
+            </div>
+
+            <!-- Buyer / Market -->
+            <div class="form-group">
+              <label for="incomeBuyerInput">Buyer / APMC Market</label>
+              <input type="text" id="incomeBuyerInput" placeholder="e.g. Warangal APMC Mandi or Rice Mill">
+            </div>
+
+            <!-- Notes -->
+            <div class="form-group full-width">
+              <label for="incomeNotesInput">Notes & Contract Terms</label>
+              <textarea id="incomeNotesInput" placeholder="Buyer terms, bill of sale, vehicle number…"></textarea>
+            </div>
+
+            <!-- Pending / Estimate Flag -->
+            <div class="form-group full-width">
+              <label class="form-checkbox-label">
+                <input type="checkbox" id="incomeIsEstimateCheckbox">
+                <span><strong>Is Estimated / Pending Payment</strong> (Excluded from realized cash flow until payment is verified)</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="window.FarmFinance.closeModal('incomeModal')">Cancel</button>
+          <button type="submit" class="btn btn-income">Save Revenue Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ─── MODAL: Add Budget ──────────────────────────────────────── -->
+  <div class="modal-overlay" id="budgetModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-bullseye" style="color: var(--agri-primary);"></i> Establish Farm Budget Target</h3>
+        <button type="button" class="modal-close-btn" onclick="window.FarmFinance.closeModal('budgetModal')" aria-label="Close modal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="budgetForm">
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label for="budgetNameInput">Budget Target Name <span class="req">*</span></label>
+              <input type="text" id="budgetNameInput" required placeholder="e.g. Kharif Crop Inputs Cap or Fertilizer Ceiling">
+            </div>
+
+            <div class="form-group">
+              <label for="budgetTargetTypeSelect">Budget Scope <span class="req">*</span></label>
+              <select id="budgetTargetTypeSelect" required>
+                <option value="total">Total Farm Spending Cap</option>
+                <option value="category">Category-Specific Budget</option>
+                <option value="crop">Crop-Specific Cultivation Budget</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="budgetTargetValueInput">Target Filter (Category or Crop Name)</label>
+              <input type="text" id="budgetTargetValueInput" placeholder="e.g. Fertilizers or Paddy (leave blank if Total)">
+            </div>
+
+            <div class="form-group">
+              <label for="budgetAmountInput">Limit Amount (₹ INR) <span class="req">*</span></label>
+              <input type="number" id="budgetAmountInput" min="1" step="any" required placeholder="50000">
+            </div>
+
+            <div class="form-group">
+              <label for="budgetPeriodSelect">Budget Horizon</label>
+              <select id="budgetPeriodSelect">
+                <option value="this_season">This Agricultural Season</option>
+                <option value="this_month">Current Month</option>
+                <option value="this_year">Annual Budget</option>
+              </select>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="budgetThresholdInput">In-App Alert Threshold Percentage (%)</label>
+              <input type="number" id="budgetThresholdInput" value="80" min="50" max="95">
+              <small style="color: var(--agri-text-muted); display: block; margin-top: 4px;">
+                You will receive visual threshold notifications when spending reaches this level. (Default: 80%).
+              </small>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="window.FarmFinance.closeModal('budgetModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Budget Limit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ─── MODAL: Transaction Details Inspection ─────────────────── -->
+  <div class="modal-overlay" id="detailsModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-file-invoice" style="color: var(--agri-primary);"></i> Transaction Details</h3>
+        <button type="button" class="modal-close-btn" onclick="window.FarmFinance.closeModal('detailsModal')" aria-label="Close modal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="detailsModalBody">
+        <!-- Dynamically rendered -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── Toast Notifications Container ────────────────────────── -->
+  <div class="finance-toast" id="financeToast"></div>
+
+  <!-- Chart.js CDN & Application Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/farm-finance.js"></script>
+
+</body>
+</html>

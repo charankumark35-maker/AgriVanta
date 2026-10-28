@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — AgriVanta | Smart Agriculture Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="auth-bg">
+    <div class="bg-gradient"></div>
+    <div class="bg-pattern"></div>
+    <div class="floating-elements">
+      <div class="float-element leaf1"><i class="fas fa-leaf"></i></div>
+      <div class="float-element leaf2"><i class="fas fa-seedling"></i></div>
+      <div class="float-element leaf3"><i class="fas fa-leaf"></i></div>
+      <div class="float-element sun"><i class="fas fa-sun"></i></div>
+      <div class="float-element wheat"><i class="fas fa-wheat-awn"></i></div>
+      <div class="float-element cloud1"><i class="fas fa-cloud"></i></div>
+      <div class="float-element cloud2"><i class="fas fa-cloud"></i></div>
+    </div>
+  </div>
+
+  <div class="auth-container">
+    <!-- Left Panel — Branding -->
+    <div class="auth-branding">
+      <div class="branding-content">
+        <div class="brand-logo">
+          <div class="logo-icon">
+            <i class="fas fa-seedling"></i>
+          </div>
+          <h1 class="logo-text">Agri<span>Vanta</span></h1>
+        </div>
+        <h2 class="brand-tagline">Smart Agriculture,<br>Smarter Farming</h2>
+        <p class="brand-desc">Join thousands of farmers leveraging AI-powered crop recommendations, live weather insights, and a thriving farming community.</p>
+        
+        <div class="brand-features">
+          <div class="feature-item">
+            <div class="feature-icon"><i class="fas fa-robot"></i></div>
+            <div class="feature-text">
+              <strong>AI Crop Advisor</strong>
+              <span>Multilingual smart farming assistant</span>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon"><i class="fas fa-cloud-sun-rain"></i></div>
+            <div class="feature-text">
+              <strong>Live Weather</strong>
+              <span>Real-time farming advisories</span>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon"><i class="fas fa-users"></i></div>
+            <div class="feature-text">
+              <strong>Farmer Hub</strong>
+              <span>Community discussions & knowledge sharing</span>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon"><i class="fas fa-store"></i></div>
+            <div class="feature-text">
+              <strong>Marketplace</strong>
+              <span>Quality seeds, fertilizers & equipment</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="brand-stats">
+          <div class="stat-item">
+            <span class="stat-number">10K+</span>
+            <span class="stat-label">Farmers</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">50+</span>
+            <span class="stat-label">Crop Guides</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">24/7</span>
+            <span class="stat-label">AI Support</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Panel — Login Form -->
+    <div class="auth-form-panel">
+      <div class="auth-form-wrapper">
+        <!-- Mobile Logo -->
+        <div class="mobile-logo">
+          <div class="logo-icon-sm"><i class="fas fa-seedling"></i></div>
+          <span class="logo-text-sm">Agri<strong>Vanta</strong></span>
+        </div>
+
+        <div class="auth-form-header">
+          <h2>Welcome Back</h2>
+          <p>Sign in to access your farming dashboard</p>
+        </div>
+
+        <!-- Login Method Tabs -->
+        <div class="login-tabs">
+          <button class="tab-btn active" data-tab="email" id="tabEmail">
+            <i class="fas fa-envelope"></i> Email
+          </button>
+          <button class="tab-btn" data-tab="phone" id="tabPhone">
+            <i class="fas fa-phone"></i> Phone
+          </button>
+        </div>
+
+        <!-- Alert Message Area -->
+        <div class="auth-alert" id="authAlert" style="display:none;">
+          <i class="fas fa-exclamation-circle"></i>
+          <span id="alertMessage"></span>
+          <button class="alert-close" onclick="document.getElementById('authAlert').style.display='none'">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+
+        <form id="loginForm" class="auth-form" novalidate>
+          <!-- Email Login Fields -->
+          <div class="form-group" id="emailGroup">
+            <label for="loginEmail">
+              <i class="fas fa-envelope"></i> Email Address
+            </label>
+            <div class="input-wrapper">
+              <input type="email" id="loginEmail" placeholder="farmer@example.com" autocomplete="email" required>
+              <span class="input-icon"><i class="fas fa-check-circle"></i></span>
+            </div>
+            <span class="field-error" id="emailError"></span>
+          </div>
+
+          <!-- Phone Login Fields (hidden by default) -->
+          <div class="form-group" id="phoneGroup" style="display:none;">
+            <label for="loginPhone">
+              <i class="fas fa-phone"></i> Phone Number
+            </label>
+            <div class="input-wrapper">
+              <div class="phone-input-group">
+                <span class="phone-prefix">+91</span>
+                <input type="tel" id="loginPhone" placeholder="9876543210" maxlength="10" autocomplete="tel">
+              </div>
+              <span class="input-icon"><i class="fas fa-check-circle"></i></span>
+            </div>
+            <span class="field-error" id="phoneError"></span>
+          </div>
+
+          <!-- Password Field -->
+          <div class="form-group">
+            <label for="loginPassword">
+              <i class="fas fa-lock"></i> Password
+            </label>
+            <div class="input-wrapper">
+              <input type="password" id="loginPassword" placeholder="Enter your password" autocomplete="current-password" required>
+              <button type="button" class="password-toggle" onclick="togglePassword('loginPassword', this)">
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+            <span class="field-error" id="passwordError"></span>
+          </div>
+
+          <!-- Remember Me & Forgot Password -->
+          <div class="form-options">
+            <label class="checkbox-label">
+              <input type="checkbox" id="rememberMe" checked>
+              <span class="checkmark"></span>
+              Remember me
+            </label>
+            <a href="#" class="forgot-link">Forgot Password?</a>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="auth-submit-btn" id="loginBtn">
+            <span class="btn-text">Sign In</span>
+            <span class="btn-loader" style="display:none;">
+              <i class="fas fa-spinner fa-spin"></i> Signing in...
+            </span>
+            <i class="fas fa-arrow-right btn-arrow"></i>
+          </button>
+        </form>
+
+        <!-- Divider -->
+        <div class="auth-divider">
+          <span>or continue with</span>
+        </div>
+
+        <!-- Social Login Options -->
+        <div class="social-login">
+          <button class="social-btn google" title="Sign in with Google">
+            <i class="fab fa-google"></i>
+          </button>
+          <button class="social-btn facebook" title="Sign in with Facebook">
+            <i class="fab fa-facebook-f"></i>
+          </button>
+          <button class="social-btn whatsapp" title="Sign in with WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+          </button>
+        </div>
+
+        <!-- Register Link -->
+        <div class="auth-footer">
+          <p>Don't have an account? <a href="register.html" class="auth-link">Create Account <i class="fas fa-arrow-right"></i></a></p>
+        </div>
+
+        <!-- Back to Home -->
+        <div class="back-home">
+          <a href="index.html"><i class="fas fa-arrow-left"></i> Back to AgriVanta Home</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

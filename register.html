@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register — AgriVanta | Smart Agriculture Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="auth-bg">
+    <div class="bg-gradient"></div>
+    <div class="bg-pattern"></div>
+    <div class="floating-elements">
+      <div class="float-element leaf1"><i class="fas fa-leaf"></i></div>
+      <div class="float-element leaf2"><i class="fas fa-seedling"></i></div>
+      <div class="float-element leaf3"><i class="fas fa-leaf"></i></div>
+      <div class="float-element sun"><i class="fas fa-sun"></i></div>
+      <div class="float-element wheat"><i class="fas fa-wheat-awn"></i></div>
+      <div class="float-element cloud1"><i class="fas fa-cloud"></i></div>
+      <div class="float-element cloud2"><i class="fas fa-cloud"></i></div>
+    </div>
+  </div>
+
+  <div class="auth-container">
+    <!-- Left Panel — Branding -->
+    <div class="auth-branding">
+      <div class="branding-content">
+        <div class="brand-logo">
+          <div class="logo-icon">
+            <i class="fas fa-seedling"></i>
+          </div>
+          <h1 class="logo-text">Agri<span>Vanta</span></h1>
+        </div>
+        <h2 class="brand-tagline">Start Your<br>Smart Farming Journey</h2>
+        <p class="brand-desc">Create your free account and unlock AI-powered crop advisory, live weather forecasting, and a community of progressive farmers.</p>
+        
+        <div class="brand-features">
+          <div class="feature-item">
+            <div class="feature-icon"><i class="fas fa-shield-halved"></i></div>
+            <div class="feature-text">
+              <strong>Secure & Private</strong>
+              <span>Bank-grade data encryption</span>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+            <div class="feature-text">
+              <strong>Instant Setup</strong>
+              <span>Register in under 2 minutes</span>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon"><i class="fas fa-language"></i></div>
+            <div class="feature-text">
+              <strong>Multilingual</strong>
+              <span>English, తెలుగు, हिन्दी support</span>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon"><i class="fas fa-gift"></i></div>
+            <div class="feature-text">
+              <strong>100% Free</strong>
+              <span>No hidden charges ever</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="brand-testimonial">
+          <blockquote>
+            <p>"AgriVanta's AI recommendations helped me increase my paddy yield by 30% in just one season!"</p>
+            <footer>— Ramesh Kumar, Farmer, Telangana</footer>
+          </blockquote>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Panel — Registration Form -->
+    <div class="auth-form-panel register-panel">
+      <div class="auth-form-wrapper">
+        <!-- Mobile Logo -->
+        <div class="mobile-logo">
+          <div class="logo-icon-sm"><i class="fas fa-seedling"></i></div>
+          <span class="logo-text-sm">Agri<strong>Vanta</strong></span>
+        </div>
+
+        <div class="auth-form-header">
+          <h2>Create Account</h2>
+          <p>Join the smart farming revolution</p>
+        </div>
+
+        <!-- Role Selection -->
+        <div class="role-selector">
+          <label class="role-card active" data-role="farmer">
+            <input type="radio" name="userRole" value="farmer" checked>
+            <div class="role-icon"><i class="fas fa-tractor"></i></div>
+            <div class="role-info">
+              <strong>Farmer</strong>
+              <span>I grow crops & manage a farm</span>
+            </div>
+            <div class="role-check"><i class="fas fa-check-circle"></i></div>
+          </label>
+          <label class="role-card" data-role="customer">
+            <input type="radio" name="userRole" value="customer">
+            <div class="role-icon"><i class="fas fa-shopping-basket"></i></div>
+            <div class="role-info">
+              <strong>Customer</strong>
+              <span>I buy agricultural products</span>
+            </div>
+            <div class="role-check"><i class="fas fa-check-circle"></i></div>
+          </label>
+        </div>
+
+        <!-- Alert Message Area -->
+        <div class="auth-alert" id="authAlert" style="display:none;">
+          <i class="fas fa-exclamation-circle"></i>
+          <span id="alertMessage"></span>
+          <button class="alert-close" onclick="document.getElementById('authAlert').style.display='none'">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+
+        <!-- Registration Progress Steps -->
+        <div class="reg-progress">
+          <div class="progress-step active" data-step="1">
+            <div class="step-circle">1</div>
+            <span>Personal Info</span>
+          </div>
+          <div class="progress-line"></div>
+          <div class="progress-step" data-step="2">
+            <div class="step-circle">2</div>
+            <span>Farm Details</span>
+          </div>
+          <div class="progress-line"></div>
+          <div class="progress-step" data-step="3">
+            <div class="step-circle">3</div>
+            <span>Security</span>
+          </div>
+        </div>
+
+        <form id="registerForm" class="auth-form" novalidate>
+          <!-- STEP 1: Personal Information -->
+          <div class="form-step active" id="step1">
+            <div class="form-group">
+              <label for="regName">
+                <i class="fas fa-user"></i> Full Name <span class="required">*</span>
+              </label>
+              <div class="input-wrapper">
+                <input type="text" id="regName" placeholder="Enter your full name" autocomplete="name" required>
+                <span class="input-icon"><i class="fas fa-check-circle"></i></span>
+              </div>
+              <span class="field-error" id="nameError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="regEmail">
+                <i class="fas fa-envelope"></i> Email Address <span class="required">*</span>
+              </label>
+              <div class="input-wrapper">
+                <input type="email" id="regEmail" placeholder="farmer@example.com" autocomplete="email" required>
+                <span class="input-icon"><i class="fas fa-check-circle"></i></span>
+              </div>
+              <span class="field-error" id="regEmailError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="regPhone">
+                <i class="fas fa-phone"></i> Mobile Number <span class="required">*</span>
+              </label>
+              <div class="input-wrapper">
+                <div class="phone-input-group">
+                  <span class="phone-prefix">+91</span>
+                  <input type="tel" id="regPhone" placeholder="9876543210" maxlength="10" autocomplete="tel" required>
+                </div>
+                <span class="input-icon"><i class="fas fa-check-circle"></i></span>
+              </div>
+              <span class="field-error" id="regPhoneError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="regLocation">
+                <i class="fas fa-map-marker-alt"></i> Location <span class="required">*</span>
+              </label>
+              <div class="input-wrapper">
+                <input type="text" id="regLocation" placeholder="Village/Town, District, State" autocomplete="address-level2" required>
+                <span class="input-icon"><i class="fas fa-check-circle"></i></span>
+              </div>
+              <span class="field-error" id="locationError"></span>
+            </div>
+
+            <button type="button" class="auth-submit-btn next-step-btn" onclick="goToStep(2)">
+              <span class="btn-text">Next: Farm Details</span>
+              <i class="fas fa-arrow-right btn-arrow"></i>
+            </button>
+          </div>
+
+          <!-- STEP 2: Farm Details (Farmer Only) -->
+          <div class="form-step" id="step2">
+            <div class="form-group" id="farmSizeGroup">
+              <label for="regFarmSize">
+                <i class="fas fa-ruler-combined"></i> Farm Size
+              </label>
+              <div class="input-wrapper">
+                <select id="regFarmSize">
+                  <option value="">Select farm size</option>
+                  <option value="Less than 1 acre">Less than 1 acre</option>
+                  <option value="1-2 acres">1–2 acres</option>
+                  <option value="2-5 acres">2–5 acres</option>
+                  <option value="5-10 acres">5–10 acres</option>
+                  <option value="10-25 acres">10–25 acres</option>
+                  <option value="25-50 acres">25–50 acres</option>
+                  <option value="50+ acres">50+ acres</option>
+                </select>
+              </div>
+              <span class="field-error" id="farmSizeError"></span>
+            </div>
+
+            <div class="form-group" id="cropsGroup">
+              <label for="regCrops">
+                <i class="fas fa-wheat-awn"></i> Main Crops Grown
+              </label>
+              <div class="crops-selector">
+                <div class="crop-chips">
+                  <label class="crop-chip"><input type="checkbox" value="Rice"> <i class="fas fa-seedling"></i> Rice</label>
+                  <label class="crop-chip"><input type="checkbox" value="Wheat"> <i class="fas fa-wheat-awn"></i> Wheat</label>
+                  <label class="crop-chip"><input type="checkbox" value="Cotton"> <i class="fas fa-cloud"></i> Cotton</label>
+                  <label class="crop-chip"><input type="checkbox" value="Sugarcane"> <i class="fas fa-candy-cane"></i> Sugarcane</label>
+                  <label class="crop-chip"><input type="checkbox" value="Maize"> <i class="fas fa-seedling"></i> Maize</label>
+                  <label class="crop-chip"><input type="checkbox" value="Pulses"> <i class="fas fa-circle"></i> Pulses</label>
+                  <label class="crop-chip"><input type="checkbox" value="Vegetables"> <i class="fas fa-carrot"></i> Vegetables</label>
+                  <label class="crop-chip"><input type="checkbox" value="Fruits"> <i class="fas fa-apple-whole"></i> Fruits</label>
+                  <label class="crop-chip"><input type="checkbox" value="Spices"> <i class="fas fa-pepper-hot"></i> Spices</label>
+                  <label class="crop-chip"><input type="checkbox" value="Oil Seeds"> <i class="fas fa-droplet"></i> Oil Seeds</label>
+                  <label class="crop-chip"><input type="checkbox" value="Millets"> <i class="fas fa-wheat-awn"></i> Millets</label>
+                  <label class="crop-chip"><input type="checkbox" value="Flowers"> <i class="fas fa-fan"></i> Flowers</label>
+                </div>
+              </div>
+              <div class="input-wrapper" style="margin-top: 8px;">
+                <input type="text" id="regCropsOther" placeholder="Other crops (comma separated)">
+              </div>
+            </div>
+
+            <div class="step-nav-buttons">
+              <button type="button" class="auth-back-btn" onclick="goToStep(1)">
+                <i class="fas fa-arrow-left"></i> Back
+              </button>
+              <button type="button" class="auth-submit-btn next-step-btn" onclick="goToStep(3)">
+                <span class="btn-text">Next: Security</span>
+                <i class="fas fa-arrow-right btn-arrow"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 3: Password & Submit -->
+          <div class="form-step" id="step3">
+            <div class="form-group">
+              <label for="regPassword">
+                <i class="fas fa-lock"></i> Create Password <span class="required">*</span>
+              </label>
+              <div class="input-wrapper">
+                <input type="password" id="regPassword" placeholder="Min. 6 characters" autocomplete="new-password" required>
+                <button type="button" class="password-toggle" onclick="togglePassword('regPassword', this)">
+                  <i class="fas fa-eye"></i>
+                </button>
+              </div>
+              <div class="password-strength" id="passwordStrength">
+                <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+                <span class="strength-text" id="strengthText">Enter a password</span>
+              </div>
+              <span class="field-error" id="regPasswordError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="regConfirmPassword">
+                <i class="fas fa-lock"></i> Confirm Password <span class="required">*</span>
+              </label>
+              <div class="input-wrapper">
+                <input type="password" id="regConfirmPassword" placeholder="Re-enter your password" autocomplete="new-password" required>
+                <button type="button" class="password-toggle" onclick="togglePassword('regConfirmPassword', this)">
+                  <i class="fas fa-eye"></i>
+                </button>
+              </div>
+              <span class="field-error" id="confirmPasswordError"></span>
+            </div>
+
+            <!-- Terms & Conditions -->
+            <div class="form-group">
+              <label class="checkbox-label terms-label">
+                <input type="checkbox" id="agreeTerms" required>
+                <span class="checkmark"></span>
+                I agree to the <a href="#" class="auth-link">Terms of Service</a> and <a href="#" class="auth-link">Privacy Policy</a>
+              </label>
+              <span class="field-error" id="termsError"></span>
+            </div>
+
+            <div class="step-nav-buttons">
+              <button type="button" class="auth-back-btn" onclick="goToStep(2)">
+                <i class="fas fa-arrow-left"></i> Back
+              </button>
+              <button type="submit" class="auth-submit-btn" id="registerBtn">
+                <span class="btn-text"><i class="fas fa-user-plus"></i> Create Account</span>
+                <span class="btn-loader" style="display:none;">
+                  <i class="fas fa-spinner fa-spin"></i> Creating account...
+                </span>
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Divider -->
+        <div class="auth-divider">
+          <span>or register with</span>
+        </div>
+
+        <!-- Social Login Options -->
+        <div class="social-login">
+          <button class="social-btn google" title="Register with Google">
+            <i class="fab fa-google"></i>
+          </button>
+          <button class="social-btn facebook" title="Register with Facebook">
+            <i class="fab fa-facebook-f"></i>
+          </button>
+          <button class="social-btn whatsapp" title="Register with WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+          </button>
+        </div>
+
+        <!-- Login Link -->
+        <div class="auth-footer">
+          <p>Already have an account? <a href="login.html" class="auth-link">Sign In <i class="fas fa-arrow-right"></i></a></p>
+        </div>
+
+        <!-- Back to Home -->
+        <div class="back-home">
+          <a href="index.html"><i class="fas fa-arrow-left"></i> Back to AgriVanta Home</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success Modal -->
+  <div class="success-modal" id="successModal" style="display:none;">
+    <div class="success-modal-content">
+      <div class="success-icon">
+        <i class="fas fa-check-circle"></i>
+      </div>
+      <h3>Welcome to AgriVanta! 🌾</h3>
+      <p id="successMessage">Your account has been created successfully.</p>
+      <p class="redirect-text">Redirecting to your dashboard in <span id="redirectCountdown">3</span>s...</p>
+      <div class="success-loader"></div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

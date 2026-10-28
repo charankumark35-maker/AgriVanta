@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Crop Recommendation — AgriVanta | Smart Agriculture</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/crop-recommend.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="cr-navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">
+        <div class="nav-logo"><i class="fas fa-seedling"></i></div>
+        <span class="nav-brand-text">Agri<strong>Vanta</strong></span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html"><i class="fas fa-home"></i> Home</a>
+        <a href="index.html#crop-guide"><i class="fas fa-book-open"></i> Crop Guide</a>
+        <a href="index.html#smart-farming"><i class="fas fa-tractor"></i> Smart Farming</a>
+        <a href="login.html" class="nav-btn" id="navAuthBtn"><i class="fas fa-user"></i> Login</a>
+      </div>
+      <button class="mobile-menu-btn" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="cr-hero">
+    <div class="hero-bg">
+      <div class="hero-gradient"></div>
+      <div class="hero-particles">
+        <div class="particle p1"><i class="fas fa-leaf"></i></div>
+        <div class="particle p2"><i class="fas fa-seedling"></i></div>
+        <div class="particle p3"><i class="fas fa-wheat-awn"></i></div>
+        <div class="particle p4"><i class="fas fa-sun"></i></div>
+        <div class="particle p5"><i class="fas fa-cloud-sun"></i></div>
+        <div class="particle p6"><i class="fas fa-droplet"></i></div>
+      </div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge"><i class="fas fa-robot"></i> AI-Powered Agriculture Intelligence</div>
+      <h1>Smart Crop <span class="gradient-text">Recommendation</span> Engine</h1>
+      <p>Enter your field conditions and let our agronomic AI engine analyze 50+ parameters to recommend the most profitable crops with complete growing guides, yield estimates, and fertilizer schedules.</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><i class="fas fa-seedling"></i><span><strong>50+</strong> Crop Profiles</span></div>
+        <div class="hero-stat"><i class="fas fa-microscope"></i><span><strong>AI</strong> Analysis</span></div>
+        <div class="hero-stat"><i class="fas fa-chart-line"></i><span><strong>Yield</strong> Predictions</span></div>
+        <div class="hero-stat"><i class="fas fa-flask"></i><span><strong>Fertilizer</strong> Plans</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="cr-main">
+    <div class="cr-container">
+
+      <!-- Input Form Section -->
+      <section class="cr-form-section" id="formSection">
+        <div class="section-header">
+          <div class="section-icon"><i class="fas fa-sliders-h"></i></div>
+          <h2>Enter Your Field Conditions</h2>
+          <p>Provide details about your farm to receive personalized crop recommendations</p>
+        </div>
+
+        <form class="cr-form" id="cropForm" novalidate>
+          <div class="form-grid">
+
+            <!-- Soil Type -->
+            <div class="form-field">
+              <label for="soilType"><i class="fas fa-mountain"></i> Soil Type <span class="req">*</span></label>
+              <div class="select-wrapper">
+                <select id="soilType" required>
+                  <option value="">Select your soil type</option>
+                  <option value="Alluvial">Alluvial Soil</option>
+                  <option value="Black / Regur">Black / Regur (Cotton Soil)</option>
+                  <option value="Red Soil">Red Soil</option>
+                  <option value="Laterite">Laterite Soil</option>
+                  <option value="Sandy Loam">Sandy Loam</option>
+                  <option value="Clay Loam">Clay Loam</option>
+                  <option value="Sandy">Sandy Soil</option>
+                  <option value="Loamy">Loamy Soil</option>
+                  <option value="Saline / Alkaline">Saline / Alkaline</option>
+                  <option value="Peaty / Marshy">Peaty / Marshy</option>
+                </select>
+              </div>
+              <div class="field-hint"><i class="fas fa-info-circle"></i> The dominant soil type of your field</div>
+            </div>
+
+            <!-- Location -->
+            <div class="form-field">
+              <label for="location"><i class="fas fa-map-marker-alt"></i> Location <span class="req">*</span></label>
+              <input type="text" id="location" placeholder="e.g., Hyderabad, Telangana" required>
+              <div class="field-hint"><i class="fas fa-info-circle"></i> District, city or region</div>
+            </div>
+
+            <!-- Season -->
+            <div class="form-field">
+              <label for="season"><i class="fas fa-calendar-alt"></i> Growing Season <span class="req">*</span></label>
+              <div class="select-wrapper">
+                <select id="season" required>
+                  <option value="">Select season</option>
+                  <option value="Kharif (Monsoon)">Kharif (Monsoon: June–October)</option>
+                  <option value="Rabi (Winter)">Rabi (Winter: November–March)</option>
+                  <option value="Zaid (Summer)">Zaid (Summer: March–June)</option>
+                  <option value="Annual">Annual / Year-round</option>
+                </select>
+              </div>
+              <div class="field-hint"><i class="fas fa-info-circle"></i> When do you plan to plant?</div>
+            </div>
+
+            <!-- Water Availability -->
+            <div class="form-field">
+              <label for="waterAvail"><i class="fas fa-tint"></i> Water Availability <span class="req">*</span></label>
+              <div class="select-wrapper">
+                <select id="waterAvail" required>
+                  <option value="">Select water source</option>
+                  <option value="Abundant">Abundant (Canal / River irrigation)</option>
+                  <option value="Moderate">Moderate (Borewell / Tank)</option>
+                  <option value="Drip Irrigation">Drip Irrigation</option>
+                  <option value="Rainfed">Rainfed Only</option>
+                  <option value="Limited">Limited / Scarce</option>
+                </select>
+              </div>
+              <div class="field-hint"><i class="fas fa-info-circle"></i> Primary water source for irrigation</div>
+            </div>
+
+            <!-- Temperature -->
+            <div class="form-field">
+              <label for="temperature"><i class="fas fa-temperature-half"></i> Avg. Temperature (°C)</label>
+              <div class="temp-input-wrapper">
+                <input type="range" id="tempSlider" min="5" max="50" value="28" step="1">
+                <div class="temp-display">
+                  <input type="number" id="temperature" value="28" min="5" max="50" step="1">
+                  <span class="temp-unit">°C</span>
+                </div>
+              </div>
+              <div class="temp-labels">
+                <span class="temp-cold"><i class="fas fa-snowflake"></i> 5°C</span>
+                <span class="temp-hot"><i class="fas fa-fire"></i> 50°C</span>
+              </div>
+              <div class="field-hint"><i class="fas fa-info-circle"></i> Average field temperature during growing season</div>
+            </div>
+
+            <!-- Farm Size -->
+            <div class="form-field">
+              <label for="farmSize"><i class="fas fa-ruler-combined"></i> Farm Size (Acres)</label>
+              <input type="number" id="farmSize" placeholder="e.g., 5" min="0.1" max="10000" step="0.5" value="2">
+              <div class="field-hint"><i class="fas fa-info-circle"></i> Total cultivable area</div>
+            </div>
+
+          </div>
+
+          <!-- Farming Type -->
+          <div class="farming-type-selector">
+            <label class="section-label"><i class="fas fa-leaf"></i> Farming Approach</label>
+            <div class="farming-chips">
+              <label class="farming-chip active">
+                <input type="radio" name="farmingType" value="conventional" checked>
+                <i class="fas fa-tractor"></i> Conventional
+              </label>
+              <label class="farming-chip">
+                <input type="radio" name="farmingType" value="organic">
+                <i class="fas fa-leaf"></i> Organic
+              </label>
+              <label class="farming-chip">
+                <input type="radio" name="farmingType" value="horticulture">
+                <i class="fas fa-apple-whole"></i> Horticulture
+              </label>
+            </div>
+          </div>
+
+          <!-- Submit -->
+          <div class="form-actions">
+            <button type="submit" class="cr-submit-btn" id="submitBtn">
+              <span class="btn-content">
+                <i class="fas fa-robot"></i>
+                <span class="btn-label">Get AI Recommendations</span>
+              </span>
+              <span class="btn-loading" style="display:none;">
+                <div class="spinner"></div>
+                <span>Analyzing your field conditions...</span>
+              </span>
+            </button>
+            <button type="reset" class="cr-reset-btn">
+              <i class="fas fa-redo-alt"></i> Reset
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Results Section -->
+      <section class="cr-results-section" id="resultsSection" style="display:none;">
+
+        <!-- Results Header -->
+        <div class="results-header" id="resultsHeader">
+          <div class="results-title">
+            <div class="results-icon"><i class="fas fa-magic"></i></div>
+            <div>
+              <h2>AI Crop Recommendations</h2>
+              <p id="resultsSummary">Based on your field analysis</p>
+            </div>
+          </div>
+          <div class="results-meta">
+            <span class="meta-tag" id="metaId"><i class="fas fa-fingerprint"></i> ID: —</span>
+            <button class="new-analysis-btn" onclick="scrollToForm()">
+              <i class="fas fa-plus"></i> New Analysis
+            </button>
+          </div>
+        </div>
+
+        <!-- Input Summary Cards -->
+        <div class="input-summary" id="inputSummary"></div>
+
+        <!-- Crop Recommendation Cards -->
+        <div class="crop-cards-grid" id="cropCards"></div>
+
+        <!-- Expert Notice -->
+        <div class="expert-notice" id="expertNotice">
+          <div class="notice-icon"><i class="fas fa-user-tie"></i></div>
+          <div class="notice-content">
+            <strong>Expert Advisory Notice</strong>
+            <p id="noticeText"></p>
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="cr-footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <div class="footer-logo"><i class="fas fa-seedling"></i></div>
+        <span>AgriVanta — Smart Agriculture Platform</span>
+      </div>
+      <p>AI recommendations are for informational guidance. Always consult your local KVK (Krishi Vigyan Kendra) or agricultural extension officer for site-specific advice.</p>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/crop-recommend.js"></script>
+</body>
+</html>

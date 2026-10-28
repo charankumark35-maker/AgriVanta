@@ -1,0 +1,1066 @@
+/* ============================================================
+   AgriVanta — Modern UI & Layout Stylesheet (Matching Reference)
+   Pure modern white, emerald green, curved cards, and clean typography
+   ============================================================ */
+
+:root {
+  --ref-bg: #f8faf9;
+  --ref-card-bg: #ffffff;
+  --ref-green-primary: #15803d;
+  --ref-green-hover: #166534;
+  --ref-green-light: #e8f5ec;
+  --ref-green-pill: #22c55e;
+  --ref-accent: #52b788;
+  --ref-text-dark: #0f172a;
+  --ref-text-muted: #64748b;
+  --ref-border: #e2e8f0;
+  --ref-radius: 20px;
+  --ref-radius-sm: 12px;
+  --ref-radius-pill: 9999px;
+  --ref-shadow-card: 0 4px 20px rgba(0, 0, 0, 0.04);
+  --ref-shadow-hover: 0 10px 30px rgba(21, 128, 61, 0.12);
+}
+
+/* Page Background */
+body {
+  background-color: var(--ref-bg);
+  color: var(--ref-text-dark);
+}
+
+/* Clean Header Navbar */
+#navbar {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.03);
+}
+.nav-container {
+  max-width: 1280px;
+}
+.nav-logo {
+  gap: 10px;
+}
+.logo-icon-wrap {
+  background: var(--ref-green-primary);
+  color: #fff;
+  border-radius: 12px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+.logo-name {
+  font-size: 1.55rem;
+  font-family: 'Playfair Display', serif;
+  color: var(--ref-text-dark);
+}
+.logo-name strong {
+  color: var(--ref-green-primary);
+}
+.nav-links a.nav-link {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--ref-text-dark);
+  padding: 8px 16px;
+  border-radius: var(--ref-radius-pill);
+  transition: all 0.2s ease;
+}
+.nav-links a.nav-link.active,
+.nav-links a.nav-link:hover {
+  background: var(--ref-green-light);
+  color: var(--ref-green-primary);
+}
+.nav-cta-btn {
+  background: var(--ref-green-primary);
+  border-radius: var(--ref-radius-pill);
+  padding: 10px 24px;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(21, 128, 61, 0.25);
+  transition: all 0.25s ease;
+}
+.nav-cta-btn:hover {
+  background: var(--ref-green-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(21, 128, 61, 0.35);
+}
+
+/* ============================================================
+   HERO SECTION — Clean Layout
+   ============================================================ */
+.ref-hero-wrapper {
+  max-width: 1320px;
+  margin: 30px auto 40px;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 24px;
+  align-items: stretch;
+}
+
+/* Big Hero Banner */
+.ref-hero-main {
+  background: #ffffff;
+  border-radius: 28px;
+  padding: 44px 50px 36px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--ref-shadow-card);
+  border: 1px solid var(--ref-border);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.ref-hero-main-bg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 55%;
+  background: url('https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+  mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.85) 40%, rgba(0,0,0,1) 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.85) 40%, rgba(0,0,0,1) 100%);
+  pointer-events: none;
+}
+
+/* Drone floating sticker */
+.drone-sticker {
+  position: absolute;
+  top: 40px;
+  right: 360px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  padding: 8px 16px;
+  border-radius: var(--ref-radius-pill);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ref-green-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  z-index: 2;
+  animation: droneFloat 4s infinite ease-in-out;
+}
+@keyframes droneFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.ref-hero-content {
+  max-width: 560px;
+  position: relative;
+  z-index: 2;
+}
+
+.ref-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--ref-green-primary);
+  margin-bottom: 14px;
+}
+
+.ref-hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.2rem;
+  line-height: 1.15;
+  color: var(--ref-text-dark);
+  margin-bottom: 16px;
+  font-weight: 800;
+}
+.ref-hero-title span {
+  color: var(--ref-green-primary);
+}
+
+.ref-hero-subtitle {
+  font-size: 1.05rem;
+  color: var(--ref-text-muted);
+  line-height: 1.6;
+  margin-bottom: 28px;
+}
+
+.ref-hero-btns {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 40px;
+}
+.btn-ref-primary {
+  background: var(--ref-green-primary);
+  color: #fff;
+  padding: 14px 28px;
+  border-radius: var(--ref-radius-pill);
+  font-weight: 700;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 16px rgba(21, 128, 61, 0.28);
+  transition: all 0.25s ease;
+}
+.btn-ref-primary:hover {
+  background: var(--ref-green-hover);
+  transform: translateY(-2px);
+}
+.btn-ref-outline {
+  background: #ffffff;
+  color: var(--ref-text-dark);
+  border: 1.5px solid var(--ref-border);
+  padding: 13px 26px;
+  border-radius: var(--ref-radius-pill);
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+}
+.btn-ref-outline:hover {
+  background: #f1f5f9;
+}
+
+/* 4 Metrics Strip at Bottom of Hero */
+.ref-hero-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  padding-top: 24px;
+  border-top: 1px solid #f1f5f9;
+  position: relative;
+  z-index: 2;
+}
+.ref-stat-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ref-stat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--ref-green-light);
+  color: var(--ref-green-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+.ref-stat-info strong {
+  display: block;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--ref-text-dark);
+  line-height: 1.1;
+}
+.ref-stat-info small {
+  font-size: 0.78rem;
+  color: var(--ref-text-muted);
+  font-weight: 600;
+}
+
+/* Right Stacked Column */
+.ref-hero-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Green Highlight Card */
+.ref-green-card {
+  background: #e8f5ec;
+  border-radius: 24px;
+  padding: 30px 24px;
+  border: 1px solid #cce5d6;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 200px;
+  position: relative;
+  overflow: hidden;
+}
+.rgc-icon {
+  width: 42px;
+  height: 42px;
+  background: var(--ref-green-primary);
+  color: #fff;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  margin-bottom: 16px;
+}
+.rgc-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #14532d;
+  line-height: 1.25;
+  margin-bottom: 8px;
+}
+.rgc-sub {
+  font-size: 0.82rem;
+  color: #166534;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* AI Farmer Assistant Side Card */
+.ref-ai-card {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 28px 24px;
+  border: 1px solid var(--ref-border);
+  box-shadow: var(--ref-shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.rac-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.rac-bot-icon {
+  width: 42px;
+  height: 42px;
+  background: #eff6ff;
+  color: #2563eb;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+}
+.rac-header h3 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--ref-text-dark);
+  margin: 0;
+}
+.rac-p {
+  font-size: 0.88rem;
+  color: var(--ref-text-muted);
+  line-height: 1.5;
+  margin-bottom: 18px;
+}
+.btn-rac-chat {
+  background: var(--ref-green-primary);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: var(--ref-radius-pill);
+  font-weight: 700;
+  font-size: 0.88rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+.btn-rac-chat:hover {
+  background: var(--ref-green-hover);
+}
+.rac-langs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  color: var(--ref-text-muted);
+  font-weight: 600;
+  padding-top: 10px;
+  border-top: 1px solid #f1f5f9;
+}
+.rac-pills {
+  display: flex;
+  gap: 6px;
+}
+.rac-pill {
+  background: #f1f5f9;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-weight: 700;
+  color: var(--ref-text-dark);
+}
+
+/* ============================================================
+   EVERYTHING YOU NEED FOR SMART FARMING — 4 Cards + Video Box
+   ============================================================ */
+.ref-features-section {
+  max-width: 1320px;
+  margin: 40px auto 60px;
+  padding: 0 24px;
+}
+.ref-section-header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+.ref-section-tag {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--ref-green-primary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.ref-section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.3rem;
+  color: var(--ref-text-dark);
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+.ref-section-desc {
+  font-size: 0.98rem;
+  color: var(--ref-text-muted);
+}
+
+/* Feature 5-Grid (4 Cards Left, 1 Wide Media Card Right) */
+.ref-features-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr) 1.6fr;
+  gap: 18px;
+}
+
+.ref-feat-card {
+  background: #ffffff;
+  border: 1px solid var(--ref-border);
+  border-radius: 20px;
+  padding: 26px 20px;
+  box-shadow: var(--ref-shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.3s ease;
+  position: relative;
+}
+.ref-feat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--ref-shadow-hover);
+  border-color: #bbf7d0;
+}
+.rfc-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  margin-bottom: 18px;
+}
+.rfc-icon.green { background: #dcfce7; color: #15803d; }
+.rfc-icon.blue { background: #dbeafe; color: #1d4ed8; }
+.rfc-icon.teal { background: #ccfbf1; color: #0f766e; }
+.rfc-icon.amber { background: #fef3c7; color: #b45309; }
+
+.ref-feat-card h4 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--ref-text-dark);
+  margin-bottom: 8px;
+}
+.ref-feat-card p {
+  font-size: 0.82rem;
+  color: var(--ref-text-muted);
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+.rfc-arrow-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  color: var(--ref-text-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+  text-decoration: none;
+}
+.ref-feat-card:hover .rfc-arrow-btn {
+  background: var(--ref-green-primary);
+  color: #fff;
+}
+
+/* Feature 5th Card: Better Farms Happier Lives Video Banner */
+.ref-media-card {
+  border-radius: 22px;
+  background: url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=800&q=80') center/cover no-repeat;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 30px;
+  color: #ffffff;
+  box-shadow: var(--ref-shadow-card);
+}
+.ref-media-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.7) 100%);
+}
+.ref-media-card h3 {
+  font-family: 'Playfair Display', cursive, serif;
+  font-size: 1.85rem;
+  font-style: italic;
+  position: relative;
+  z-index: 2;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
+.ref-media-bottom {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  z-index: 2;
+}
+.ref-play-btn {
+  width: 44px;
+  height: 44px;
+  background: #ffffff;
+  color: var(--ref-green-primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.ref-play-btn:hover {
+  transform: scale(1.1);
+}
+.ref-media-bottom span {
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+}
+
+/* ============================================================
+   SPLIT SECTION: POPULAR CROPS & SMART FARMING TECHNOLOGY
+   ============================================================ */
+.ref-two-col-section {
+  max-width: 1320px;
+  margin: 0 auto 50px;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 28px;
+}
+
+.ref-col-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.rch-left {
+  display: flex;
+  flex-direction: column;
+}
+.rch-tag {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--ref-green-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.rch-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--ref-text-dark);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ref-see-all {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ref-green-primary);
+  background: #e8f5ec;
+  padding: 6px 14px;
+  border-radius: var(--ref-radius-pill);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
+.ref-see-all:hover {
+  background: var(--ref-green-primary);
+  color: #fff;
+}
+
+/* 4 Popular Crops Grid */
+.ref-crops-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+.ref-crop-card {
+  background: #ffffff;
+  border: 1px solid var(--ref-border);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--ref-shadow-card);
+  transition: all 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.ref-crop-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--ref-shadow-hover);
+}
+.rcc-img {
+  height: 95px;
+  width: 100%;
+  object-fit: cover;
+}
+.rcc-body {
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: space-between;
+}
+.rcc-body h5 {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--ref-text-dark);
+  margin-bottom: 4px;
+}
+.rcc-body p {
+  font-size: 0.74rem;
+  color: var(--ref-text-muted);
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+.btn-rcc-learn {
+  background: var(--ref-green-primary);
+  color: #fff;
+  border-radius: var(--ref-radius-pill);
+  padding: 6px 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.btn-rcc-learn:hover {
+  background: var(--ref-green-hover);
+}
+
+/* 4 Smart Farming Tech Cards Grid */
+.ref-tech-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.ref-tech-box {
+  background: #ffffff;
+  border: 1px solid var(--ref-border);
+  border-radius: 18px;
+  padding: 22px 12px;
+  text-align: center;
+  box-shadow: var(--ref-shadow-card);
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.ref-tech-box:hover {
+  border-color: var(--ref-green-pill);
+  transform: translateY(-3px);
+}
+.rtb-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: #e8f5ec;
+  color: var(--ref-green-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+.ref-tech-box h5 {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--ref-text-dark);
+  margin: 0;
+}
+.ref-tech-box p {
+  font-size: 0.72rem;
+  color: var(--ref-text-muted);
+  margin: 0;
+  line-height: 1.3;
+}
+
+/* ============================================================
+   BOTTOM BANNERS: Join Future + Download App
+   ============================================================ */
+.ref-banners-row {
+  max-width: 1320px;
+  margin: 0 auto 60px;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 24px;
+}
+
+/* Join the Future Banner (Dark Green Card) */
+.ref-join-banner {
+  background: linear-gradient(135deg, #14532d 0%, #15803d 100%);
+  border-radius: 24px;
+  padding: 28px 36px;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  box-shadow: 0 8px 24px rgba(20, 83, 45, 0.25);
+  position: relative;
+  overflow: hidden;
+}
+.ref-join-banner::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 45%;
+  background: url('https://images.unsplash.com/photo-1595974482597-4b8da8879bc5?auto=format&fit=crop&w=600&q=80') center/cover no-repeat;
+  mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.6) 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.6) 100%);
+  pointer-events: none;
+}
+.rjb-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  position: relative;
+  z-index: 2;
+}
+.rjb-icon {
+  width: 52px;
+  height: 52px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: #fff;
+  flex-shrink: 0;
+}
+.rjb-text h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.45rem;
+  margin: 0 0 4px;
+}
+.rjb-text p {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0;
+}
+.btn-rjb {
+  background: #ffffff;
+  color: #14532d;
+  padding: 10px 22px;
+  border-radius: var(--ref-radius-pill);
+  font-weight: 800;
+  font-size: 0.88rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+  text-decoration: none;
+}
+.btn-rjb:hover {
+  background: #f1f5f9;
+}
+
+/* Download App Banner (Clean White Card with Phone Mockup) */
+.ref-app-banner {
+  background: #ffffff;
+  border: 1px solid var(--ref-border);
+  border-radius: 24px;
+  padding: 24px 28px;
+  box-shadow: var(--ref-shadow-card);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  position: relative;
+  overflow: hidden;
+}
+.rab-left {
+  flex: 1;
+}
+.rab-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.rab-top i {
+  color: var(--ref-green-primary);
+  font-size: 1.3rem;
+}
+.rab-top h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+  margin: 0;
+  color: var(--ref-text-dark);
+}
+.rab-left p {
+  font-size: 0.82rem;
+  color: var(--ref-text-muted);
+  margin-bottom: 14px;
+}
+.rab-badges {
+  display: flex;
+  gap: 10px;
+}
+.store-pill {
+  background: #0f172a;
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
+.store-pill:hover {
+  background: #1e293b;
+}
+.rab-mockup {
+  width: 100px;
+  flex-shrink: 0;
+}
+.rab-mockup img {
+  width: 100%;
+  border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* ============================================================
+   CLEAN PROFESSIONAL FOOTER (Matching Mockup)
+   ============================================================ */
+.ref-footer {
+  background: #0f291e;
+  color: rgba(255, 255, 255, 0.75);
+  padding: 55px 24px 25px;
+  font-size: 0.88rem;
+}
+.ref-footer-container {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+.ref-footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.4fr;
+  gap: 36px;
+  margin-bottom: 40px;
+}
+.rfg-brand-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  color: #fff;
+  margin-bottom: 14px;
+  text-decoration: none;
+}
+.rfg-brand-title i {
+  color: var(--ref-green-pill);
+}
+.rfg-desc {
+  font-size: 0.84rem;
+  line-height: 1.6;
+  margin-bottom: 18px;
+  color: rgba(255, 255, 255, 0.65);
+}
+.rfg-socials {
+  display: flex;
+  gap: 10px;
+}
+.rfg-social-btn {
+  width: 32px;
+  height: 32px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+  text-decoration: none;
+}
+.rfg-social-btn:hover {
+  background: var(--ref-green-pill);
+}
+
+.ref-footer-col h5 {
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+.ref-footer-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ref-footer-col ul li a {
+  color: rgba(255, 255, 255, 0.65);
+  text-decoration: none;
+  font-size: 0.84rem;
+  transition: color 0.2s;
+}
+.ref-footer-col ul li a:hover {
+  color: #fff;
+}
+
+.rfg-contact-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  margin-bottom: 10px;
+  color: rgba(255, 255, 255, 0.75);
+}
+.rfg-contact-item i {
+  color: var(--ref-green-pill);
+}
+.ref-newsletter-row {
+  display: flex;
+  margin-top: 14px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: var(--ref-radius-pill);
+  padding: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+.ref-newsletter-row input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  padding: 8px 14px;
+  color: #fff;
+  font-size: 0.82rem;
+  outline: none;
+}
+.ref-newsletter-row input::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+.ref-newsletter-row button {
+  background: var(--ref-green-pill);
+  color: #0f291e;
+  border: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  transition: transform 0.2s;
+}
+.ref-newsletter-row button:hover {
+  transform: scale(1.08);
+}
+
+.ref-footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+.ref-footer-bottom a {
+  color: rgba(255, 255, 255, 0.5);
+  margin-left: 16px;
+  text-decoration: none;
+}
+.ref-footer-bottom a:hover {
+  color: #fff;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+  .ref-hero-wrapper {
+    grid-template-columns: 1fr;
+  }
+  .ref-features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .ref-media-card {
+    grid-column: span 2;
+    min-height: 220px;
+  }
+  .ref-two-col-section {
+    grid-template-columns: 1fr;
+  }
+  .ref-banners-row {
+    grid-template-columns: 1fr;
+  }
+  .ref-footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 768px) {
+  .ref-hero-main {
+    padding: 30px 24px;
+  }
+  .ref-hero-title {
+    font-size: 2.2rem;
+  }
+  .ref-hero-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .ref-features-grid {
+    grid-template-columns: 1fr;
+  }
+  .ref-media-card {
+    grid-column: span 1;
+  }
+  .ref-crops-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .ref-tech-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .ref-footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
