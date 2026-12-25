@@ -1,3 +1,12 @@
-backend/
+# Local dev servers & artifacts (keep backend/ available for the agrivanta-api Vercel project)
 local-server.js
 server.js
+__pycache__/
+*.py[cod]
+*.db
+*.sqlite
+*.sqlite3
+*.env
+.pytest_cache/
+backend/tests/
+_site/
