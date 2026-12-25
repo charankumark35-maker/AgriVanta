@@ -1314,20 +1314,307 @@ if (btnRunAi) {
   runAiCropRecommendation();
 }
 
-/* ─── LIVE WEATHER RANDOM MICRO-FLUCTUATIONS (Simulation) ─────── */
-function simulateLiveWeatherFluctuation() {
-  const tempElem = document.getElementById('liveTemp');
-  const rainElem = document.getElementById('liveRain');
-  if (!tempElem) return;
+/* ═══════════════════════════════════════════════════════════════
+   SMART WEATHER MONITORING DASHBOARD
+════════════════════════════════════════════════════════════════ */
+(function initSmartWeatherDashboard() {
+  const dashboard = document.getElementById('smartWeatherDashboard');
+  if (!dashboard) return;
 
-  setInterval(() => {
-    // Subtle realistic decimal drift ±0.2°C
-    const baseTemp = 26.4;
-    const drift = (Math.sin(Date.now() / 15000) * 0.4).toFixed(1);
-    tempElem.textContent = (parseFloat(baseTemp) + parseFloat(drift)).toFixed(1);
-  }, 5000);
-}
-simulateLiveWeatherFluctuation();
+  const locSelect = document.getElementById('swLocationSelect');
+  const locForm = document.getElementById('swLocationForm');
+  const customInput = document.getElementById('swCustomLocation');
+  const geoBtn = document.getElementById('swUseGeoBtn');
+  const refreshBtn = document.getElementById('swRefreshBtn');
+  const warnBanner = document.getElementById('swWarningBanner');
+  const warnDismiss = document.getElementById('swWarnDismiss');
+
+  let currentLocation = localStorage.getItem('agrivanta_weather_location') || (locSelect ? locSelect.value : 'Hyderabad');
+  if (locSelect) {
+    const hasOption = Array.from(locSelect.options).some(o => o.value.toLowerCase() === currentLocation.toLowerCase());
+    if (hasOption) locSelect.value = currentLocation;
+  }
+
+  function mapIconClass(iconCode, conditionText) {
+    const c = (conditionText || '').toLowerCase();
+    if ((iconCode || '').startsWith('10') || (iconCode || '').startsWith('09') || c.includes('rain') || c.includes('shower')) {
+      return { cls: 'fa-solid fa-cloud-showers-heavy', tone: 'rainy' };
+    }
+    if ((iconCode || '').startsWith('11') || c.includes('storm') || c.includes('thunder')) {
+      return { cls: 'fa-solid fa-cloud-bolt', tone: 'rainy' };
+    }
+    if ((iconCode || '').startsWith('03') || (iconCode || '').startsWith('04') || c.includes('overcast') || c.includes('cloud')) {
+      return { cls: 'fa-solid fa-cloud-sun', tone: 'cloudy' };
+    }
+    return { cls: 'fa-solid fa-sun', tone: '' };
+  }
+
+  function setText(id, val) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = val;
+  }
+
+  function setBadge(id, text, styleClass) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = text;
+    el.className = `sw-mc-badge ${styleClass}`;
+  }
+
+  function renderWeatherData(data) {
+    const temp = Number(data.temperature_c ?? 0);
+    const feels = Number(data.feels_like_c ?? temp);
+    const humidity = Number(data.humidity_percent ?? 0);
+    const wind = Number(data.wind_speed_kmh ?? 0);
+    const rainMm = Number(data.rainfall_mm ?? 0);
+    const rainProb = Number(data.rain_probability_percent ?? 0);
+
+    setText('swLocationTitle', data.location || currentLocation);
+    setText('swConditionText', data.condition || 'Current conditions loaded');
+    setText('swTempValue', temp.toFixed(1));
+    setText('swFeelsLike', `${feels.toFixed(1)}°C`);
+    setText('swRainProbValue', Math.round(rainProb));
+    setText('swRainfallMm', `${rainMm.toFixed(1)} mm`);
+    setText('swHumidityValue', Math.round(humidity));
+    setText('swWindValue', wind.toFixed(1));
+
+    // Legacy compatibility spans
+    setText('liveTemp', temp.toFixed(1));
+    setText('liveRain', rainMm.toFixed(1));
+
+    // Dynamic metric badges
+    if (temp >= 36) setBadge('swTempBadge', 'Heat Alert', 'danger');
+    else if (temp >= 31) setBadge('swTempBadge', 'Warm', 'warn');
+    else if (temp <= 14) setBadge('swTempBadge', 'Cool', 'info');
+    else setBadge('swTempBadge', 'Optimal', 'good');
+
+    if (rainProb >= 70 || rainMm >= 10) setBadge('swRainBadge', 'High Rain', 'danger');
+    else if (rainProb >= 40 || rainMm > 0) setBadge('swRainBadge', 'Moderate', 'warn');
+    else setBadge('swRainBadge', 'Low Risk', 'info');
+
+    if (humidity >= 80) {
+      setBadge('swHumidityBadge', 'Humid Risk', 'warn');
+      setText('swHumidityNote', 'Watch for leaf blight / mildew');
+    } else if (humidity <= 35) {
+      setBadge('swHumidityBadge', 'Dry Air', 'warn');
+      setText('swHumidityNote', 'Check mulch & soil moisture');
+    } else {
+      setBadge('swHumidityBadge', 'Balanced', 'good');
+      setText('swHumidityNote', 'Healthy transpiration range');
+    }
+
+    if (wind >= 25) {
+      setBadge('swWindBadge', 'High Wind', 'danger');
+      setText('swWindNote', 'Pause drone & boom spraying');
+    } else {
+      setBadge('swWindBadge', 'Spray Safe', 'good');
+      setText('swWindNote', 'Suitable for aerial/manual spray');
+    }
+
+    // Source badge
+    const srcBadge = document.getElementById('swSourceBadge');
+    if (srcBadge) {
+      if (data.is_live_data) {
+        srcBadge.className = 'sw-source-pill';
+        srcBadge.innerHTML = `<span class="sw-dot"></span> Live • ${escapeWeatherText(data.source || 'OpenWeatherMap')}`;
+      } else {
+        srcBadge.className = 'sw-source-pill baseline';
+        srcBadge.innerHTML = `<span class="sw-dot"></span> ${escapeWeatherText(data.source || 'Agronomic Baseline (Configure OPENWEATHER_API_KEY)')}`;
+      }
+    }
+
+    setText('swUpdatedTime', `Updated ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`);
+
+    // Farming Recommendations
+    const recs = data.farming_recommendations || {};
+    const rainLevel = (recs.rain_alert_level || 'Normal').toLowerCase();
+
+    setText('swBestIrrigationTime', recs.best_irrigation_time || 'Morning (7:00 AM - 9:30 AM)');
+    setText('swIrrigationAdvisory', recs.irrigation_advisory || data.farming_advisory || 'Standard drip cycle recommended.');
+
+    const alertLevelEl = document.getElementById('swRainAlertLevel');
+    if (alertLevelEl) {
+      alertLevelEl.textContent = recs.rain_alert_level || 'Normal';
+      alertLevelEl.className = `sw-rec-highlight level-${rainLevel}`;
+    }
+    setText('swRainAlertMessage', recs.rain_alert_message || 'Clear window for routine field operations.');
+
+    // Crop Protection Suggestions
+    const protList = document.getElementById('swCropProtectionList');
+    if (protList) {
+      const items = Array.isArray(recs.crop_protection_suggestions) && recs.crop_protection_suggestions.length
+        ? recs.crop_protection_suggestions
+        : ['Monitor lower leaf surfaces for early pest activity and maintain balanced moisture.'];
+      protList.innerHTML = items
+        .map(tip => `<li><i class="fa-solid fa-check"></i><span>${escapeWeatherText(tip)}</span></li>`)
+        .join('');
+    }
+
+    // Warning Notification Banner
+    if (warnBanner) {
+      warnBanner.style.display = 'flex';
+      warnBanner.className = `sw-warning-banner ${rainLevel === 'warning' || wind >= 25 || temp >= 36 ? 'warning' : (rainLevel === 'advisory' || humidity >= 80 ? 'advisory' : 'normal')}`;
+      const warnIcon = document.getElementById('swWarnIcon');
+      if (warnIcon) {
+        warnIcon.className = warnBanner.classList.contains('warning')
+          ? 'fa-solid fa-triangle-exclamation'
+          : (warnBanner.classList.contains('advisory') ? 'fa-solid fa-cloud-rain' : 'fa-solid fa-circle-check');
+      }
+      if (warnBanner.classList.contains('warning')) {
+        setText('swWarnTitle', 'Weather Warning Notification');
+        setText('swWarnMessage', recs.rain_alert_message || (wind >= 25 ? `High wind speed (${wind.toFixed(1)} km/h). Suspend spraying immediately.` : 'Extreme temperature alert. Protect nurseries.'));
+      } else if (warnBanner.classList.contains('advisory')) {
+        setText('swWarnTitle', 'Weather Advisory');
+        setText('swWarnMessage', recs.rain_alert_message || 'High humidity detected — inspect crops for early fungal blight.');
+      } else {
+        setText('swWarnTitle', 'All Clear — Favorable Field Conditions');
+        setText('swWarnMessage', recs.rain_alert_message || 'Dry and calm window suitable for irrigation, weeding, and spraying.');
+      }
+    }
+
+    // 5-Day Forecast Cards
+    const fcGrid = document.getElementById('swForecastGrid');
+    if (fcGrid) {
+      const forecast = Array.isArray(data.forecast) ? data.forecast : [];
+      if (forecast.length === 0) {
+        fcGrid.innerHTML = '<div class="sw-fc-card"><span class="sw-fc-cond">No forecast data returned.</span></div>';
+      } else {
+        fcGrid.innerHTML = forecast.map((day, idx) => {
+          const ico = mapIconClass(day.icon, day.condition);
+          return `
+            <div class="sw-fc-card ${idx === 0 ? 'today' : ''}">
+              <span class="sw-fc-day">${escapeWeatherText(day.day || `Day ${idx + 1}`)}</span>
+              <span class="sw-fc-date">${escapeWeatherText(day.date_str || '')}</span>
+              <i class="${ico.cls} sw-fc-ico ${ico.tone}"></i>
+              <span class="sw-fc-temp">${Number(day.temp_c ?? temp).toFixed(1)}°C</span>
+              <span class="sw-fc-cond">${escapeWeatherText(day.condition || 'Clear')}</span>
+              <span class="sw-fc-rain"><i class="fa-solid fa-droplet"></i> ${Math.round(day.rain_probability_percent ?? 0)}%</span>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+  }
+
+  function renderWeatherError(location, errMsg) {
+    setText('swLocationTitle', location);
+    setText('swConditionText', 'Weather service unreachable');
+    setText('swTempValue', '--');
+    setText('swFeelsLike', '--');
+    setText('swRainProbValue', '--');
+    setText('swRainfallMm', '--');
+    setText('swHumidityValue', '--');
+    setText('swWindValue', '--');
+    setText('swBestIrrigationTime', 'Unavailable');
+    setText('swIrrigationAdvisory', 'Start the AgriVanta backend server on localhost:8000 to retrieve weather data and farming recommendations.');
+    setText('swRainAlertMessage', errMsg || 'Unable to connect to the weather API.');
+    const srcBadge = document.getElementById('swSourceBadge');
+    if (srcBadge) {
+      srcBadge.className = 'sw-source-pill error';
+      srcBadge.innerHTML = `<span class="sw-dot"></span> Weather API offline / unavailable`;
+    }
+    if (warnBanner) {
+      warnBanner.style.display = 'flex';
+      warnBanner.className = 'sw-warning-banner advisory';
+      setText('swWarnTitle', 'Weather Data Unavailable');
+      setText('swWarnMessage', `${errMsg || 'Backend unreachable'}. No simulated values shown.`);
+    }
+  }
+
+  function escapeWeatherText(str) {
+    return String(str).replace(/[&<>'"]/g, tag => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      "'": '&#39;',
+      '"': '&quot;'
+    }[tag] || tag));
+  }
+
+  async function fetchWeather(location) {
+    const cleanLoc = (location || 'Hyderabad').trim();
+    if (!cleanLoc) return;
+    currentLocation = cleanLoc;
+    localStorage.setItem('agrivanta_weather_location', cleanLoc);
+    dashboard.classList.add('sw-loading');
+    const refreshIcon = refreshBtn?.querySelector('i');
+    refreshIcon?.classList.add('fa-spin');
+
+    try {
+      if (!window.AgriAPI || typeof window.AgriAPI.getWeather !== 'function') {
+        throw new Error('AgriAPI client not loaded');
+      }
+      const data = await window.AgriAPI.getWeather(cleanLoc);
+      renderWeatherData(data);
+    } catch (err) {
+      renderWeatherError(cleanLoc, err.message);
+    } finally {
+      dashboard.classList.remove('sw-loading');
+      refreshIcon?.classList.remove('fa-spin');
+    }
+  }
+
+  // Event bindings
+  locSelect?.addEventListener('change', () => {
+    if (customInput) customInput.value = '';
+    fetchWeather(locSelect.value);
+  });
+
+  locForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const val = customInput?.value?.trim();
+    if (val) fetchWeather(val);
+  });
+
+  refreshBtn?.addEventListener('click', () => fetchWeather(currentLocation));
+
+  warnDismiss?.addEventListener('click', () => {
+    if (warnBanner) warnBanner.style.display = 'none';
+  });
+
+  geoBtn?.addEventListener('click', () => {
+    if (!navigator.geolocation) {
+      renderWeatherError(currentLocation, 'Geolocation is not supported by this browser.');
+      return;
+    }
+    const origHtml = geoBtn.innerHTML;
+    geoBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Locating…</span>';
+    geoBtn.disabled = true;
+
+    navigator.geolocation.getCurrentPosition(
+      async (pos) => {
+        try {
+          const { latitude, longitude } = pos.coords;
+          // Reverse geocode via public nominatim if reachable, otherwise pass nearest city selection
+          const resp = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}`);
+          const geo = await resp.json();
+          const city = geo?.address?.city || geo?.address?.town || geo?.address?.state_district || geo?.address?.state || 'Hyderabad';
+          if (customInput) customInput.value = city;
+          await fetchWeather(city);
+        } catch {
+          await fetchWeather(locSelect ? locSelect.value : 'Hyderabad');
+        } finally {
+          geoBtn.innerHTML = origHtml;
+          geoBtn.disabled = false;
+        }
+      },
+      () => {
+        geoBtn.innerHTML = origHtml;
+        geoBtn.disabled = false;
+        if (warnBanner) {
+          warnBanner.style.display = 'flex';
+          warnBanner.className = 'sw-warning-banner advisory';
+          setText('swWarnTitle', 'Location Permission Denied');
+          setText('swWarnMessage', 'Please pick your region from the dropdown or search your city manually.');
+        }
+      },
+      { timeout: 8000 }
+    );
+  });
+
+  // Initial load
+  fetchWeather(currentLocation);
+})();
 
 /* ═══════════════════════════════════════════════════════════════
    FARMER HUB — DASHBOARD TABS FILTERING

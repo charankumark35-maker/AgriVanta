@@ -806,96 +806,201 @@
         </div>
       </div>
 
-      <!-- ─── MODULE 2: WEATHER MONITORING & CLIMATE INTELLIGENCE ─── -->
-      <div class="sf-section-divider">
-        <span><i class="fa-solid fa-satellite-dish"></i> Hyper-Local Weather Intelligence</span>
+      <!-- ─── MODULE 2: SMART WEATHER MONITORING SYSTEM ─── -->
+      <div class="sf-section-divider" id="weather">
+        <span><i class="fa-solid fa-satellite-dish"></i> Smart Weather Monitoring Dashboard</span>
       </div>
 
-      <div class="weather-dashboard-grid">
-        <!-- Weather Metric 1: Temperature -->
-        <div class="weather-dash-card reveal-up" style="--w-glow: #f59e0b;">
-          <div class="wdc-icon-wrap temp-glow">
-            <i class="fa-solid fa-temperature-three-quarters"></i>
-          </div>
-          <div class="wdc-meta">
-            <span class="wdc-label">Field Surface Temperature</span>
-            <div class="wdc-value-row">
-              <span class="wdc-number" id="liveTemp">26.4</span><span class="wdc-unit">°C</span>
-              <span class="wdc-badge good"><i class="fa-solid fa-circle"></i> Optimal Range</span>
-            </div>
-            <div class="wdc-submetrics">
-              <div><small>Day High</small> 31.0°C</div>
-              <div><small>Night Low</small> 19.2°C</div>
-              <div><small>Soil (10cm)</small> 24.1°C</div>
+      <div class="sw-dashboard-wrapper reveal-up" id="smartWeatherDashboard">
+        <!-- Toolbar: Location Selection & Status -->
+        <div class="sw-toolbar">
+          <div class="sw-location-heading">
+            <div class="sw-loc-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <div>
+              <h3 id="swLocationTitle">Hyderabad</h3>
+              <p id="swConditionText">Partly Cloudy • Loading meteorological feed…</p>
             </div>
           </div>
-          <div class="wdc-graph">
-            <div class="sparkline-bar" style="--h:55%"></div>
-            <div class="sparkline-bar" style="--h:65%"></div>
-            <div class="sparkline-bar" style="--h:78%"></div>
-            <div class="sparkline-bar" style="--h:86%"></div>
-            <div class="sparkline-bar" style="--h:72%"></div>
-            <div class="sparkline-bar active" style="--h:68%"></div>
-            <div class="sparkline-bar" style="--h:50%"></div>
+
+          <div class="sw-controls">
+            <div class="sw-select-wrap">
+              <i class="fa-solid fa-map-pin"></i>
+              <select id="swLocationSelect" aria-label="Select farmer location">
+                <option value="Hyderabad" selected>Hyderabad, TS</option>
+                <option value="Guntur">Guntur, AP</option>
+                <option value="Bengaluru">Bengaluru, KA</option>
+                <option value="Punjab">Punjab (Ludhiana)</option>
+                <option value="Delhi">New Delhi</option>
+                <option value="Mumbai">Mumbai, MH</option>
+                <option value="Chennai">Chennai, TN</option>
+              </select>
+            </div>
+
+            <form class="sw-search-form" id="swLocationForm">
+              <input type="text" id="swCustomLocation" placeholder="Search district or city…" aria-label="Search custom location" />
+              <button type="submit" class="sw-btn-icon" title="Check weather for location" aria-label="Search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+              </button>
+            </form>
+
+            <button type="button" class="sw-btn-geo" id="swUseGeoBtn" title="Use device location">
+              <i class="fa-solid fa-crosshairs"></i> <span>Locate</span>
+            </button>
+
+            <button type="button" class="sw-btn-icon" id="swRefreshBtn" title="Refresh weather data" aria-label="Refresh">
+              <i class="fa-solid fa-rotate"></i>
+            </button>
           </div>
         </div>
 
-        <!-- Weather Metric 2: Rainfall -->
-        <div class="weather-dash-card reveal-up delay-1" style="--w-glow: #3b82f6;">
-          <div class="wdc-icon-wrap rain-glow">
-            <i class="fa-solid fa-cloud-showers-heavy"></i>
+        <!-- Source / Status Meta Strip -->
+        <div class="sw-status-strip">
+          <span class="sw-source-pill" id="swSourceBadge">
+            <span class="sw-dot"></span> Checking weather feed…
+          </span>
+          <span class="sw-updated-text" id="swUpdatedTime">Updated just now</span>
+        </div>
+
+        <!-- Dynamic Weather Warning Notification Banner -->
+        <div class="sw-warning-banner normal" id="swWarningBanner" role="alert">
+          <div class="sw-warn-icon"><i class="fa-solid fa-bell" id="swWarnIcon"></i></div>
+          <div class="sw-warn-content">
+            <strong id="swWarnTitle">Weather Advisory</strong>
+            <span id="swWarnMessage">Monitoring regional precipitation, humidity, and wind thresholds.</span>
           </div>
-          <div class="wdc-meta">
-            <span class="wdc-label">Precipitation & Rainfall</span>
-            <div class="wdc-value-row">
-              <span class="wdc-number" id="liveRain">14.2</span><span class="wdc-unit">mm</span>
-              <span class="wdc-badge info"><i class="fa-solid fa-droplet"></i> Expected in 48h</span>
+          <button type="button" class="sw-warn-dismiss" id="swWarnDismiss" aria-label="Dismiss alert">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <!-- Primary Weather Cards (4 Core Metrics) -->
+        <div class="sw-metrics-grid">
+          <!-- Card 1: Current Temperature -->
+          <div class="sw-metric-card" style="--w-accent: #f59e0b;">
+            <div class="sw-mc-top">
+              <div class="sw-mc-icon temp"><i class="fa-solid fa-temperature-three-quarters"></i></div>
+              <span class="sw-mc-badge good" id="swTempBadge">Optimal</span>
             </div>
-            <div class="wdc-submetrics">
-              <div><small>Cumulative MTD</small> 78.5 mm</div>
-              <div><small>Relative Humidity</small> 64%</div>
-              <div><small>Dew Point</small> 17°C</div>
+            <span class="sw-mc-label">Current Temperature</span>
+            <div class="sw-mc-value">
+              <span id="swTempValue">--</span><small>°C</small>
+            </div>
+            <div class="sw-mc-foot">
+              <i class="fa-solid fa-sun-plant-wilt"></i>
+              <span>Feels like <strong id="swFeelsLike">--°C</strong></span>
             </div>
           </div>
-          <div class="wdc-graph">
-            <div class="sparkline-bar" style="--h:20%"></div>
-            <div class="sparkline-bar" style="--h:35%"></div>
-            <div class="sparkline-bar" style="--h:15%"></div>
-            <div class="sparkline-bar" style="--h:45%"></div>
-            <div class="sparkline-bar" style="--h:80%"></div>
-            <div class="sparkline-bar active" style="--h:90%"></div>
-            <div class="sparkline-bar" style="--h:30%"></div>
+
+          <!-- Card 2: Rain Probability -->
+          <div class="sw-metric-card" style="--w-accent: #38bdf8;">
+            <div class="sw-mc-top">
+              <div class="sw-mc-icon rain"><i class="fa-solid fa-cloud-showers-heavy"></i></div>
+              <span class="sw-mc-badge info" id="swRainBadge">Low Risk</span>
+            </div>
+            <span class="sw-mc-label">Rain Probability</span>
+            <div class="sw-mc-value">
+              <span id="swRainProbValue">--</span><small>%</small>
+            </div>
+            <div class="sw-mc-foot">
+              <i class="fa-solid fa-droplet"></i>
+              <span>Rainfall: <strong id="swRainfallMm">-- mm</strong></span>
+            </div>
+          </div>
+
+          <!-- Card 3: Humidity -->
+          <div class="sw-metric-card" style="--w-accent: #10b981;">
+            <div class="sw-mc-top">
+              <div class="sw-mc-icon humid"><i class="fa-solid fa-water"></i></div>
+              <span class="sw-mc-badge good" id="swHumidityBadge">Balanced</span>
+            </div>
+            <span class="sw-mc-label">Relative Humidity</span>
+            <div class="sw-mc-value">
+              <span id="swHumidityValue">--</span><small>%</small>
+            </div>
+            <div class="sw-mc-foot">
+              <i class="fa-solid fa-seedling"></i>
+              <span id="swHumidityNote">Foliar fungal risk check</span>
+            </div>
+          </div>
+
+          <!-- Card 4: Wind Speed -->
+          <div class="sw-metric-card" style="--w-accent: #a78bfa;">
+            <div class="sw-mc-top">
+              <div class="sw-mc-icon wind"><i class="fa-solid fa-wind"></i></div>
+              <span class="sw-mc-badge good" id="swWindBadge">Spray Safe</span>
+            </div>
+            <span class="sw-mc-label">Wind Speed</span>
+            <div class="sw-mc-value">
+              <span id="swWindValue">--</span><small>km/h</small>
+            </div>
+            <div class="sw-mc-foot">
+              <i class="fa-solid fa-helicopter"></i>
+              <span id="swWindNote">Drone & boom spray check</span>
+            </div>
           </div>
         </div>
 
-        <!-- Weather Metric 3: Climate Alerts -->
-        <div class="weather-dash-card climate-alert-card reveal-up delay-2" style="--w-glow: #ef4444;">
-          <div class="wdc-icon-wrap alert-glow">
-            <i class="fa-solid fa-triangle-exclamation"></i>
+        <!-- Farming Recommendations Row -->
+        <div class="sw-subheading">
+          <i class="fa-solid fa-tractor"></i>
+          <span>Actionable Farming Recommendations</span>
+        </div>
+
+        <div class="sw-recs-grid">
+          <!-- Best Time for Irrigation -->
+          <div class="sw-rec-card irr-card">
+            <div class="sw-rec-head">
+              <div class="sw-rec-ico irr"><i class="fa-solid fa-faucet-drip"></i></div>
+              <div>
+                <small>Irrigation Scheduler</small>
+                <h4>Best Time for Irrigation</h4>
+              </div>
+            </div>
+            <div class="sw-rec-highlight" id="swBestIrrigationTime">Morning (7:00 AM - 9:30 AM)</div>
+            <p id="swIrrigationAdvisory">Loading evapotranspiration and moisture guidance…</p>
           </div>
-          <div class="wdc-meta full-w">
-            <div class="flex-between">
-              <span class="wdc-label">Active Climate Alerts (Farm Coordinates: 12.97° N, 77.59° E)</span>
-              <span class="radar-ping"><i class="fa-solid fa-circle"></i> Radar Scanning</span>
-            </div>
-            <div class="climate-alerts-list">
-              <div class="alert-box alert-warn">
-                <i class="fa-solid fa-bolt"></i>
-                <div class="ab-content">
-                  <strong>Gusty Winds (38 km/h)</strong>
-                  <span>Halt drone spraying operations between 2:00 PM – 6:00 PM today.</span>
-                </div>
-              </div>
-              <div class="alert-box alert-safe">
-                <i class="fa-solid fa-circle-check"></i>
-                <div class="ab-content">
-                  <strong>Zero Frost Risk Detected</strong>
-                  <span>Overnight ambient air remains comfortably above 16°C.</span>
-                </div>
+
+          <!-- Rain Alert Card -->
+          <div class="sw-rec-card rain-card">
+            <div class="sw-rec-head">
+              <div class="sw-rec-ico rain"><i class="fa-solid fa-cloud-bolt"></i></div>
+              <div>
+                <small>Precipitation Alert</small>
+                <h4>Rain Alert Status</h4>
               </div>
             </div>
+            <div class="sw-rec-highlight level-normal" id="swRainAlertLevel">Normal</div>
+            <p id="swRainAlertMessage">Checking rain forecast for field operations and spray safety…</p>
+          </div>
+
+          <!-- Crop Protection Suggestions -->
+          <div class="sw-rec-card prot-card">
+            <div class="sw-rec-head">
+              <div class="sw-rec-ico prot"><i class="fa-solid fa-shield-halved"></i></div>
+              <div>
+                <small>Agronomy Shield</small>
+                <h4>Crop Protection Suggestions</h4>
+              </div>
+            </div>
+            <ul class="sw-protection-list" id="swCropProtectionList">
+              <li><i class="fa-solid fa-check"></i><span>Analyzing humidity, wind, and temperature risks…</span></li>
+            </ul>
           </div>
         </div>
+
+        <!-- 5-Day Weather Forecast Strip -->
+        <div class="sw-subheading">
+          <i class="fa-solid fa-calendar-days"></i>
+          <span>5-Day Farm Weather Forecast</span>
+        </div>
+
+        <div class="sw-forecast-grid" id="swForecastGrid">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <!-- Preserved element IDs for compatibility -->
+        <span id="liveTemp" hidden>28.5</span>
+        <span id="liveRain" hidden>0.0</span>
       </div>
 
       <!-- ─── MODULE 3: MODERN TECHNOLOGY SHOWCASE ─── -->
