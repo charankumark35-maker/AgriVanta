@@ -166,10 +166,15 @@
         if (window.AgriAPI && typeof window.AgriAPI.diagnoseLeafImage === 'function') {
           result = await window.AgriAPI.diagnoseLeafImage(currentFile);
         } else {
-          // Direct fallback fetch
+          // Direct fallback fetch using centralized base URL
           const formData = new FormData();
           formData.append('image', currentFile);
-          const res = await fetch('http://localhost:8000/api/v1/disease-detection/diagnose', {
+          const apiBase = window.AGRIVANTA_API_URL || (
+            ['localhost', '127.0.0.1', ''].includes(window.location.hostname)
+              ? 'http://localhost:8000/api/v1'
+              : 'https://agrivanta-ap.vercel.app/api/v1'
+          );
+          const res = await fetch(`${apiBase}/disease-detection/diagnose`, {
             method: 'POST',
             body: formData
           });

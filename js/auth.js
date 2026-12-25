@@ -102,12 +102,12 @@
     // Role-based dashboard redirection
     switch (role) {
       case 'admin':
-        return 'index.html#admin-dashboard';
+        return 'farmer-dashboard.html';
       case 'customer':
         return 'index.html#marketplace';
       case 'farmer':
       default:
-        return 'index.html#smart-farming';
+        return 'index.html#smartfarming';
     }
   }
 

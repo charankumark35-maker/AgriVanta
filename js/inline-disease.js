@@ -183,7 +183,12 @@
         } else {
           const fd = new FormData();
           fd.append('image', inlineCurrentFile);
-          const r = await fetch('http://localhost:8000/api/v1/disease-detection/diagnose', {
+          const apiBase = window.AGRIVANTA_API_URL || (
+            ['localhost', '127.0.0.1', ''].includes(window.location.hostname)
+              ? 'http://localhost:8000/api/v1'
+              : 'https://agrivanta-ap.vercel.app/api/v1'
+          );
+          const r = await fetch(`${apiBase}/disease-detection/diagnose`, {
             method: 'POST',
             body: fd
           });

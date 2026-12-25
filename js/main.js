@@ -1506,7 +1506,7 @@ if (btnRunAi) {
     setText('swHumidityValue', '--');
     setText('swWindValue', '--');
     setText('swBestIrrigationTime', 'Unavailable');
-    setText('swIrrigationAdvisory', 'Start the AgriVanta backend server on localhost:8000 to retrieve weather data and farming recommendations.');
+    setText('swIrrigationAdvisory', 'AgriVanta weather service is temporarily unreachable. Please try refreshing in a moment.');
     setText('swRainAlertMessage', errMsg || 'Unable to connect to the weather API.');
     const srcBadge = document.getElementById('swSourceBadge');
     if (srcBadge) {

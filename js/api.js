@@ -4,9 +4,15 @@
  * Handles JWT auth token caching, requests, and graceful fallback.
  */
 
-const API_BASE_URL = window.AGRIVANTA_API_URL || 'http://localhost:8000/api/v1';
+const PRODUCTION_API_URL = 'https://agrivanta-ap.vercel.app/api/v1';
+const isLocalHost = ['localhost', '127.0.0.1', ''].includes(window.location.hostname);
+const API_BASE_URL = window.AGRIVANTA_API_URL || (
+  isLocalHost ? 'http://localhost:8000/api/v1' : PRODUCTION_API_URL
+);
 
 const AgriAPI = {
+  baseUrl: API_BASE_URL,
+
   // --- Token & Auth Helpers ---
   getToken() {
     return localStorage.getItem('agrivanta_token');
