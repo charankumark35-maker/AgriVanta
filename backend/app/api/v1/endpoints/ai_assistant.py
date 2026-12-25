@@ -47,8 +47,8 @@ async def chat_with_agri_ai(req: AIChatRequest, db: Session = Depends(get_db)):
     lang = req.language.lower() if req.language in ["en", "te", "hi"] else "en"
     conv_id = req.conversation_id or str(uuid.uuid4())[:8]
 
-    # Check if external AI provider is configured
-    ai_key = settings.OPENAI_API_KEY
+    # Check if external AI provider is configured (support either env var name)
+    ai_key = settings.OPENAI_API_KEY or settings.AI_API_KEY
     if ai_key and ai_key.strip() != "":
         try:
             language_instructions = {

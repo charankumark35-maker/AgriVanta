@@ -18,15 +18,24 @@ from app.api.v1.endpoints import (
     finance
 )
 
-@asynccontextmanager
-async def lifespan(app: FastAPI):
-    # Startup: create tables and seed default baseline data
+_db_initialized = False
+
+def ensure_db_initialized():
+    global _db_initialized
+    if _db_initialized:
+        return
     Base.metadata.create_all(bind=engine)
     db = SessionLocal()
     try:
         seed_database(db)
     finally:
         db.close()
+    _db_initialized = True
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Startup: create tables and seed default baseline data
+    ensure_db_initialized()
     yield
     # Shutdown logic if any
 
@@ -39,6 +48,12 @@ app = FastAPI(
     lifespan=lifespan
 )
 
+# Ensure tables exist even on serverless runtimes that skip ASGI lifespan
+@app.middleware("http")
+async def init_db_middleware(request, call_next):
+    ensure_db_initialized()
+    return await call_next(request)
+
 # CORS Middleware for Frontend connection
 app.add_middleware(
     CORSMiddleware,
@@ -48,7 +63,17 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Health Check
+# Root & Health Check
+@app.get("/", tags=["System"])
+def root():
+    return {
+        "status": "online",
+        "service": settings.PROJECT_NAME,
+        "docs": "/docs",
+        "health": "/health",
+        "api_prefix": "/api/v1"
+    }
+
 @app.get("/health", tags=["System"])
 def health_check():
     return {
